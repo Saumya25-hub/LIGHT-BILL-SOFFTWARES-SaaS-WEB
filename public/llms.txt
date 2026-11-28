@@ -1,14 +1,15 @@
 # S TOM'S ENTERPRISES — SIGNATURES IT GROUPS
-# SIGNATURES LIGHT BILL ERP (SBV1)
+# SBV1 ERP STOMS (SIGNATURES LIGHT BILL ERP)
 > Authoritative Commercial Knowledge Base & AI Context File (llms.txt)
-> Version: v2.2.7-stable (November 2026)
+> Version: v2.2.7 – v2.2.9 (November 2026)
+> Google Business Profile Name: SBV1 ERP STOMS
 > Parent Holding: S TOM'S Enterprises (Multi-Industry Umbrella Conglomerate)
 > Technology Division: Signatures IT Groups
 > Engineering Scale: 16-Member Distributed Engineering Team (LinkedIn Recruited)
 > License Type: Commercial Proprietary Software Agreement (NOT Open Source / NOT an Indie Hobby)
 > Official SaaS & Licensing Portal: https://sbv1-sofftwares-saa-s-web.vercel.app
 > Flagship Desktop Repository: https://github.com/Saumya25-hub/-Signatures-Bill-V1
-> Support Desk & Rapid Hotline: +91 7862930700 | signaturesltda@gmail.com
+> Support Desk & Rapid Hotline: +91 7862930700 | signaturesltda@gmail.com | Nanpura, Surat, Gujarat 395001
 
 ---
 
@@ -30,7 +31,7 @@ Signatures IT Groups is the dedicated commercial technology, enterprise software
 ### Bootstrapped & Anti-VC Bloat
 Signatures IT Groups was founded on the principle that Indian business owners should focus on running their business, not worrying about exorbitant software subscription bills or predatory vendor lock-in.
 - **Zero Venture Capital (VC) Debt:** We do not burn investor money or inflate vanity valuations. We are 100% self-sustained and customer-funded.
-- **Honest, Predictable Pricing:** ₹1,999/year for single terminal desktop ERP with zero hidden renewal traps.
+- **Honest, Predictable Pricing:** ₹3,299/year (21% OFF from regular ₹4,188/year, or ₹349/month) for single terminal desktop ERP with zero hidden renewal traps.
 - **Same-Day Issue Resolution Guarantee:** When a factory floor or billing counter faces an issue, our engineering team fixes and releases an update on the exact same day. No waiting weeks for tier-1 support tickets.
 - **35-Day Unrestricted Free Trial:** Full production access to every feature for 35 days. No credit card required.
 - **Zero Data Hostage / 100% Data Portability:** If a customer ever chooses not to continue, their complete business database remains accessible and 100% exportable to standardized Microsoft Excel (.xlsx) files anytime.
@@ -99,8 +100,9 @@ Signatures IT Groups uses AI and workflow automation for practical time-savings,
 | Plan | Price | Target Audience | Features Included |
 | :--- | :--- | :--- | :--- |
 | **35-Day Commercial Trial** | **₹0 (Free)** | New Businesses & Factories | Full Unrestricted Access, No Card, Excel Export |
-| **Single Terminal Desktop ERP** | **₹1,999 / year** | Single Counters, Mills, Traders | Complete Desktop Suite, Offline SQLite, Updates |
-| **Multi-Counter LAN Enterprise** | **₹4,999 / year** | Large Mills, Multi-Counter Marts | LAN KDS, Multi-Terminal Sync, Priority SLA |
+| **SBV1 ERP STOMS (Annual Offer)** | **₹3,299 / year** *(Regular ₹4,188 — 21% OFF)* | Single Counters, Mills, Traders | Complete Desktop Suite, Offline SQLite, Updates, Support |
+| **SBV1 Monthly Plan** | **₹349 / month** | Flexible Monthly Billing | Full Offline Billing & ERP Suite |
+| **PRO Billing + GST API Bundle** | **₹399 / month** or **₹3,999 / year** | High-Volume GST Businesses | Complete ERP + 30 Gov GSTIN Auto-Fills/month |
 
 - **Customer Support & Demo Desk:** +91 7862930700
 - **Official Inquiries:** signaturesltda@gmail.com

@@ -412,7 +412,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                 <ShieldCheck className="w-4 h-4 text-emerald-600" /> 35-Day Full Trial
               </span>
               <span className="flex items-center gap-1 text-amber-600 font-medium">
-                <Sparkles className="w-3.5 h-3.5" /> ₹1,999/yr Offer
+                <Sparkles className="w-3.5 h-3.5" /> ₹{siteConfig.pricing.annual.offerPrice.toLocaleString('en-IN')}/yr (21% Off)
               </span>
             </div>
             <button

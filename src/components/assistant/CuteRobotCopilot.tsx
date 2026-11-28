@@ -262,8 +262,8 @@ Aapki ek se zyada firms hain toh aapke liye sabse bada relief:
       botResponse = `💰 **Honest & Transparent Pricing (Paisa banana nahi, value dena maksad hai!):**
 
 • **35 Days Full Free Trial:** Software ke sabhi features bina kisi restriction ke 35 din bilkul free chalte hain. Koi credit card ya payment info nahi mangte!
-• **Single Terminal Desktop License:** ₹1,999 / year (Lifetime local database + 1 year free cloud backup & updates).
-• **Multi-Counter LAN / Enterprise:** ₹4,999 / year.
+• **SBV1 ERP STOMS (Annual Offer — 21% OFF):** ₹3,299 / year (Regular ₹4,188/yr or ₹349/month). Includes local SQLite, updates & same-day support.
+• **PRO Billing + GST API Bundle:** ₹399 / month (or ₹3,999 / year) with 30 Gov GSTIN Auto-Fills/month.
 
 Aap pehle 35 din maze se use karein, jab aapko lage ki isne aapka time aur paisa bachaya hai, tabhi license lein!`;
       actions = [

@@ -347,7 +347,7 @@ export const ComponineHero: React.FC<ComponineHeroProps> = ({
             </span>
             <span className="text-amber-500/50">•</span>
             <span className="font-mono text-[10px] text-amber-200 tracking-widest uppercase">
-              Signatures Bill V1
+              SBV1 ERP STOMS
             </span>
           </div>
 

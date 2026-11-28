@@ -126,15 +126,15 @@ export const siteConfig: SiteConfig = {
     currencySymbol: "₹",
     currencyCode: "INR",
     monthly: {
-      price: 299,
+      price: 349,
       periodLabel: "/month",
     },
     annual: {
-      regularPrice: 3588,
-      offerPrice: 3200,
-      savings: 388,
+      regularPrice: 4188,
+      offerPrice: 3299,
+      savings: 889,
       periodLabel: "/year",
-      badgeText: "MOST POPULAR",
+      badgeText: "21% OFF • MOST POPULAR",
     },
     gstAddon: {
       price: 100,
@@ -143,8 +143,8 @@ export const siteConfig: SiteConfig = {
       description: "Direct Government GST API lookup. Auto-fetches Legal Name, Trade Name, Registered Address, and Filing Status with 100% accuracy.",
     },
     proCombo: {
-      monthlyPrice: 349,
-      annualPrice: 3600,
+      monthlyPrice: 399,
+      annualPrice: 3999,
       savingsPerMonth: 50,
       periodLabel: "/month",
       badgeText: "BEST VALUE BUNDLE",

@@ -107,11 +107,10 @@ export const RestaurantEcosystemSimulator: React.FC = () => {
         <div className="flex items-center gap-2.5">
           <button
             onClick={() => setIsAutoPlaying(!isAutoPlaying)}
-            className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all cursor-pointer select-none ${
-              isAutoPlaying
-                ? 'bg-sky-600 text-white shadow-md shadow-sky-600/20 hover:bg-sky-700'
-                : 'bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 shadow-xs'
-            }`}
+            className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all cursor-pointer select-none ${isAutoPlaying
+              ? 'bg-sky-600 text-white shadow-md shadow-sky-600/20 hover:bg-sky-700'
+              : 'bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 shadow-xs'
+              }`}
           >
             <Play className={`w-3.5 h-3.5 ${isAutoPlaying ? 'fill-white text-white' : 'text-slate-600'}`} />
             <span>{isAutoPlaying ? 'Auto-Cycle Active' : 'Resume Auto-Play'}</span>
@@ -138,17 +137,15 @@ export const RestaurantEcosystemSimulator: React.FC = () => {
               setCurrentStep('WAITER_ORDER');
               setIsAutoPlaying(false);
             }}
-            className={`flex items-center gap-1.5 cursor-pointer transition-colors ${
-              currentStep === 'WAITER_ORDER' || currentStep === 'LAN_DISPATCH'
-                ? 'text-sky-700 font-bold'
-                : 'text-slate-500 hover:text-slate-900'
-            }`}
+            className={`flex items-center gap-1.5 cursor-pointer transition-colors ${currentStep === 'WAITER_ORDER' || currentStep === 'LAN_DISPATCH'
+              ? 'text-sky-700 font-bold'
+              : 'text-slate-500 hover:text-slate-900'
+              }`}
           >
-            <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${
-              currentStep === 'WAITER_ORDER' || currentStep === 'LAN_DISPATCH'
-                ? 'bg-sky-600 text-white font-bold'
-                : 'bg-slate-200 text-slate-600'
-            }`}>
+            <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${currentStep === 'WAITER_ORDER' || currentStep === 'LAN_DISPATCH'
+              ? 'bg-sky-600 text-white font-bold'
+              : 'bg-slate-200 text-slate-600'
+              }`}>
               1
             </span>
             <span>1. Waiter Punches KOT</span>
@@ -161,17 +158,15 @@ export const RestaurantEcosystemSimulator: React.FC = () => {
               setCurrentStep('KITCHEN_PREP');
               setIsAutoPlaying(false);
             }}
-            className={`flex items-center gap-1.5 cursor-pointer transition-colors ${
-              currentStep === 'KITCHEN_PREP'
-                ? 'text-amber-700 font-bold'
-                : 'text-slate-500 hover:text-slate-900'
-            }`}
+            className={`flex items-center gap-1.5 cursor-pointer transition-colors ${currentStep === 'KITCHEN_PREP'
+              ? 'text-amber-700 font-bold'
+              : 'text-slate-500 hover:text-slate-900'
+              }`}
           >
-            <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${
-              currentStep === 'KITCHEN_PREP'
-                ? 'bg-amber-500 text-white font-bold'
-                : 'bg-slate-200 text-slate-600'
-            }`}>
+            <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${currentStep === 'KITCHEN_PREP'
+              ? 'bg-amber-500 text-white font-bold'
+              : 'bg-slate-200 text-slate-600'
+              }`}>
               2
             </span>
             <span>2. Kitchen Screen Alerts</span>
@@ -184,17 +179,15 @@ export const RestaurantEcosystemSimulator: React.FC = () => {
               setCurrentStep('KITCHEN_READY');
               setIsAutoPlaying(false);
             }}
-            className={`flex items-center gap-1.5 cursor-pointer transition-colors ${
-              currentStep === 'KITCHEN_READY'
-                ? 'text-emerald-700 font-bold'
-                : 'text-slate-500 hover:text-slate-900'
-            }`}
+            className={`flex items-center gap-1.5 cursor-pointer transition-colors ${currentStep === 'KITCHEN_READY'
+              ? 'text-emerald-700 font-bold'
+              : 'text-slate-500 hover:text-slate-900'
+              }`}
           >
-            <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${
-              currentStep === 'KITCHEN_READY'
-                ? 'bg-emerald-600 text-white font-bold'
-                : 'bg-slate-200 text-slate-600'
-            }`}>
+            <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${currentStep === 'KITCHEN_READY'
+              ? 'bg-emerald-600 text-white font-bold'
+              : 'bg-slate-200 text-slate-600'
+              }`}>
               3
             </span>
             <span>3. Chef Marks Ready</span>
@@ -207,17 +200,15 @@ export const RestaurantEcosystemSimulator: React.FC = () => {
               setCurrentStep('POS_SETTLE');
               setIsAutoPlaying(false);
             }}
-            className={`flex items-center gap-1.5 cursor-pointer transition-colors ${
-              currentStep === 'POS_SETTLE'
-                ? 'text-indigo-700 font-bold'
-                : 'text-slate-500 hover:text-slate-900'
-            }`}
+            className={`flex items-center gap-1.5 cursor-pointer transition-colors ${currentStep === 'POS_SETTLE'
+              ? 'text-indigo-700 font-bold'
+              : 'text-slate-500 hover:text-slate-900'
+              }`}
           >
-            <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${
-              currentStep === 'POS_SETTLE'
-                ? 'bg-indigo-600 text-white font-bold'
-                : 'bg-slate-200 text-slate-600'
-            }`}>
+            <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${currentStep === 'POS_SETTLE'
+              ? 'bg-indigo-600 text-white font-bold'
+              : 'bg-slate-200 text-slate-600'
+              }`}>
               4
             </span>
             <span>4. PC Cashier Settle</span>
@@ -411,13 +402,12 @@ export const RestaurantEcosystemSimulator: React.FC = () => {
                 <div>
                   {/* Primary Ticket: T-04 */}
                   <div
-                    className={`rounded-xl border p-3 transition-all ${
-                      currentStep === 'KITCHEN_PREP'
-                        ? 'bg-amber-950/40 border-amber-400 shadow-md shadow-amber-500/10'
-                        : currentStep === 'KITCHEN_READY' || currentStep === 'POS_SETTLE'
+                    className={`rounded-xl border p-3 transition-all ${currentStep === 'KITCHEN_PREP'
+                      ? 'bg-amber-950/40 border-amber-400 shadow-md shadow-amber-500/10'
+                      : currentStep === 'KITCHEN_READY' || currentStep === 'POS_SETTLE'
                         ? 'bg-emerald-950/30 border-emerald-400/80'
                         : 'bg-slate-900/80 border-slate-800'
-                    }`}
+                      }`}
                   >
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-2">
@@ -551,21 +541,20 @@ export const RestaurantEcosystemSimulator: React.FC = () => {
 
                     {/* Active T-04 */}
                     <div
-                      className={`p-1.5 rounded-lg border text-center transition-all ${
-                        currentStep === 'IDLE'
-                          ? 'bg-emerald-950/30 border-emerald-500/30 text-emerald-400'
-                          : currentStep === 'KITCHEN_READY'
+                      className={`p-1.5 rounded-lg border text-center transition-all ${currentStep === 'IDLE'
+                        ? 'bg-emerald-950/30 border-emerald-500/30 text-emerald-400'
+                        : currentStep === 'KITCHEN_READY'
                           ? 'bg-indigo-950/40 border-indigo-400 text-indigo-300'
                           : 'bg-amber-500/20 border-amber-400 shadow-md shadow-amber-500/20 text-white'
-                      }`}
+                        }`}
                     >
                       <div className="text-[10px] font-black">T-04</div>
                       <div className="text-[8.5px] font-bold text-amber-300">
                         {currentStep === 'IDLE'
                           ? 'Available'
                           : currentStep === 'KITCHEN_READY'
-                          ? 'Food Ready'
-                          : 'KOT Active (₹1,218)'}
+                            ? 'Food Ready'
+                            : 'KOT Active (₹1,218)'}
                       </div>
                     </div>
 

@@ -50,24 +50,24 @@ export function App() {
     window.history.pushState({}, '', path);
   };
 
-  // SEO Page Title synchronization
+  // SEO Page Title & Canonical synchronization
   useEffect(() => {
     const pageTitles: Record<string, string> = {
-      '/': `STOMS SBV1 — ${siteConfig.brand.productName} | ${siteConfig.company.masterName}`,
-      '/product': `STOMS SBV1 Features & Capabilities — ${siteConfig.brand.productName}`,
-      '/pricing': `STOMS SBV1 Pricing & 35-Day Free Trial — ${siteConfig.brand.productName}`,
-      '/demo': `STOMS SBV1 Interactive Demo Simulator — ${siteConfig.brand.productName}`,
-      '/download': `Download STOMS SBV1 Windows (.exe) — ${siteConfig.brand.productName}`,
-      '/about': `About S TOM’S Enterprises & Signatures IT Groups — STOMS SBV1`,
-      '/support': `Support & Rapid Helpdesk — ${siteConfig.brand.productName}`,
-      '/privacy': `Privacy Policy & Local Data Guarantee — ${siteConfig.brand.productName}`,
-      '/multi-counter': `1 Shop 2 Counter PCs — Real-Time Local LAN Sync | ${siteConfig.brand.productName}`,
-      '/dual-counter': `1 Shop 2 Counter PCs — Real-Time Local LAN Sync | ${siteConfig.brand.productName}`,
-      '/multi-pc': `1 Shop 2 Counter PCs — Real-Time Local LAN Sync | ${siteConfig.brand.productName}`,
-      '/restaurant': 'Restaurant & Hotel OS — Real-Time 3-Device Sync: POS + Mobile + KDS | STOMS',
-      '/hotel': 'Restaurant & Hotel OS — Real-Time 3-Device Sync: POS + Mobile + KDS | STOMS',
-      '/restaurant-pos': 'Restaurant & Hotel OS — Real-Time 3-Device Sync: POS + Mobile + KDS | STOMS',
-      '/hotel-restaurant': 'Restaurant & Hotel OS — Real-Time 3-Device Sync: POS + Mobile + KDS | STOMS',
+      '/': `SBV1 ERP STOMS — Billing & ERP Software | ${siteConfig.company.masterName}`,
+      '/product': `SBV1 ERP STOMS Features & Capabilities — ${siteConfig.brand.productName}`,
+      '/pricing': `SBV1 ERP STOMS Pricing (₹3,299/yr — 21% OFF) & 35-Day Free Trial`,
+      '/demo': `SBV1 ERP STOMS Interactive Demo Simulator — ${siteConfig.brand.productName}`,
+      '/download': `Download SBV1 ERP STOMS Windows (.exe) — ${siteConfig.brand.productName}`,
+      '/about': `About S TOM’S Enterprises & Signatures IT Groups — SBV1 ERP STOMS`,
+      '/support': `Support & Rapid Helpdesk — SBV1 ERP STOMS`,
+      '/privacy': `Privacy Policy & Local Data Guarantee — SBV1 ERP STOMS`,
+      '/multi-counter': `1 Shop 2 Counter PCs — Real-Time Local LAN Sync | SBV1 ERP STOMS`,
+      '/dual-counter': `1 Shop 2 Counter PCs — Real-Time Local LAN Sync | SBV1 ERP STOMS`,
+      '/multi-pc': `1 Shop 2 Counter PCs — Real-Time Local LAN Sync | SBV1 ERP STOMS`,
+      '/restaurant': 'Restaurant & Hotel OS — Real-Time 3-Device Sync: POS + Mobile + KDS | SBV1 ERP STOMS',
+      '/hotel': 'Restaurant & Hotel OS — Real-Time 3-Device Sync: POS + Mobile + KDS | SBV1 ERP STOMS',
+      '/restaurant-pos': 'Restaurant & Hotel OS — Real-Time 3-Device Sync: POS + Mobile + KDS | SBV1 ERP STOMS',
+      '/hotel-restaurant': 'Restaurant & Hotel OS — Real-Time 3-Device Sync: POS + Mobile + KDS | SBV1 ERP STOMS',
       '/8pm': '8 PM — Elite Pool & Snooker Club Management | By STOMS',
       '/onyx-gym': 'ONYX GYM — Elite Fitness & Athletic Club OS | STOMS',
       '/gym': 'ONYX GYM — Elite Fitness & Athletic Club OS | STOMS',
@@ -80,7 +80,13 @@ export function App() {
       '/apply': 'Developer Intake & Work Inquiry — STOMS',
     };
 
-    document.title = pageTitles[currentPath] || `${siteConfig.company.masterName} — ${siteConfig.brand.productName}`;
+    document.title = pageTitles[currentPath] || `SBV1 ERP STOMS — ${siteConfig.brand.productName}`;
+
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) {
+      const cleanPath = currentPath === '/' ? '/' : currentPath;
+      canonical.setAttribute('href', `https://sbv1-sofftwares-saa-s-web.vercel.app${cleanPath}`);
+    }
   }, [currentPath]);
 
   const renderCurrentPage = () => {

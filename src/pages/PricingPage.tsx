@@ -106,14 +106,14 @@ export const PricingPage: React.FC<PageProps> = ({ onNavigate }) => {
                   ₹{billingCycle === 'monthly' ? siteConfig.pricing.monthly.price : siteConfig.pricing.annual.offerPrice}
                 </span>
                 <span className="text-slate-500 text-xs">
-                  {billingCycle === 'monthly' ? '/month' : '/year (₹3.2k only)'}
+                  {billingCycle === 'monthly' ? '/month' : '/year (21% OFF)'}
                 </span>
               </div>
 
               {billingCycle === 'annual' && (
                 <div className="mt-1 flex items-center gap-2 text-xs">
-                  <span className="text-slate-400 line-through">Regular ₹3,588/yr</span>
-                  <span className="text-emerald-700 font-bold font-mono">Save ₹388</span>
+                  <span className="text-slate-400 line-through">Regular ₹{siteConfig.pricing.annual.regularPrice.toLocaleString('en-IN')}/yr</span>
+                  <span className="text-emerald-700 font-bold font-mono">Save ₹{siteConfig.pricing.annual.savings} (21% OFF)</span>
                 </div>
               )}
 
@@ -142,7 +142,9 @@ export const PricingPage: React.FC<PageProps> = ({ onNavigate }) => {
               fullWidth
               onClick={() => onNavigate('/support')}
             >
-              {billingCycle === 'monthly' ? 'Get Started (₹299/mo)' : 'Get Annual Plan (₹3,200)'}
+              {billingCycle === 'monthly'
+                ? `Get Started (₹${siteConfig.pricing.monthly.price}/mo)`
+                : `Get Annual Plan (₹${siteConfig.pricing.annual.offerPrice.toLocaleString('en-IN')})`}
             </Button>
           </div>
         </Card>
@@ -171,10 +173,10 @@ export const PricingPage: React.FC<PageProps> = ({ onNavigate }) => {
 
               <div className="mt-1 flex items-center gap-2 text-xs">
                 <span className="text-slate-400 line-through">
-                  Separate ₹{billingCycle === 'monthly' ? '399/mo' : '4,788/yr'}
+                  Separate ₹{billingCycle === 'monthly' ? '449/mo' : '5,388/yr'}
                 </span>
                 <span className="text-amber-800 font-bold font-mono">
-                  Save ₹{billingCycle === 'monthly' ? '50/mo' : '1,188/yr'}
+                  Save ₹{billingCycle === 'monthly' ? '50/mo' : '1,389/yr'}
                 </span>
               </div>
 
@@ -225,7 +227,9 @@ export const PricingPage: React.FC<PageProps> = ({ onNavigate }) => {
               fullWidth
               onClick={() => onNavigate('/support')}
             >
-              {billingCycle === 'monthly' ? 'Get PRO Combo (₹349/mo)' : 'Get PRO Annual (₹3,600/yr)'}
+              {billingCycle === 'monthly'
+                ? `Get PRO Combo (₹${siteConfig.pricing.proCombo.monthlyPrice}/mo)`
+                : `Get PRO Annual (₹${siteConfig.pricing.proCombo.annualPrice.toLocaleString('en-IN')}/yr)`}
             </Button>
           </div>
         </Card>
@@ -298,10 +302,10 @@ export const PricingPage: React.FC<PageProps> = ({ onNavigate }) => {
         <div>
           <h4 className="text-slate-900 font-bold text-sm flex items-center gap-1.5">
             <Sparkles className="w-4 h-4 text-amber-600" />
-            Why Choose the ₹349 PRO Combo?
+            Why Choose the ₹{siteConfig.pricing.proCombo.monthlyPrice} PRO Combo?
           </h4>
           <p className="text-xs text-slate-600 mt-1">
-            Buying Core Billing (₹299) + GST API Add-on (₹100) separately costs ₹399/mo. The PRO Combo gives you everything bundled for just <strong>₹349/month</strong> (save ₹50/mo or ₹1,188/year on annual).
+            Buying Core Billing (₹{siteConfig.pricing.monthly.price}) + GST API Add-on (₹{siteConfig.pricing.gstAddon.price}) separately costs ₹449/mo. The PRO Combo gives you everything bundled for just <strong>₹{siteConfig.pricing.proCombo.monthlyPrice}/month</strong> (save ₹50/mo or ₹1,389/year on annual).
           </p>
         </div>
         <Button
