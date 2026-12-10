@@ -43,11 +43,11 @@ export default {
         }
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
-        grotesk: ['"Space Grotesk"', 'sans-serif'],
-        editorial: ['"Playfair Display"', 'serif'],
-        display: ['"Space Grotesk"', 'Syne', 'Outfit', 'sans-serif'],
-        syne: ['Syne', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        grotesk: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'sans-serif'],
+        editorial: ['"Space Grotesk"', 'sans-serif'],
+        display: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'sans-serif'],
+        syne: ['"Space Grotesk"', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
       },
       boxShadow: {

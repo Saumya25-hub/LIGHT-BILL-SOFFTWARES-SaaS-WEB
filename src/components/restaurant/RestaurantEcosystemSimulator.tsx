@@ -81,24 +81,30 @@ export const RestaurantEcosystemSimulator: React.FC = () => {
   };
 
   return (
-    <div className="w-full relative rounded-3xl bg-white border border-slate-200/90 shadow-[0_20px_60px_rgba(15,23,42,0.08)] overflow-hidden text-slate-800 ring-1 ring-slate-900/[0.04]">
+    <div className="w-full relative rounded-3xl tk-surface border border-[var(--border-strong)] shadow-[0_25px_70px_rgba(0,0,0,0.22)] overflow-hidden tk-text backdrop-blur-2xl">
       {/* Background Subtle Executive Tech Grid */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(14,165,233,0.06),transparent_70%)] pointer-events-none" />
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#0f172a05_1px,transparent_1px),linear-gradient(to_bottom,#0f172a05_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(14,165,233,0.10),transparent_70%)] pointer-events-none" />
+      <div
+        className="absolute inset-0 pointer-events-none opacity-60"
+        style={{
+          backgroundImage: 'radial-gradient(var(--grid-dot) 1px, transparent 1px)',
+          backgroundSize: '28px 28px',
+        }}
+      />
 
       {/* Top Header & Simulation Controller */}
-      <div className="relative z-10 px-6 sm:px-10 pt-7 pb-5 border-b border-slate-200/80 bg-slate-50/70 flex flex-wrap items-center justify-between gap-4">
+      <div className="relative z-10 px-6 sm:px-10 pt-7 pb-5 border-b border-[var(--border-subtle)] tk-pill flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_10px_#10b981]" />
-            <span className="text-xs font-mono font-bold tracking-widest text-sky-700 uppercase">
+            <span className="text-xs font-mono font-bold tracking-widest tk-sky uppercase">
               LIVE 3-DEVICE LOCAL LAN SYNC SIMULATOR
             </span>
           </div>
-          <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+          <h3 className="text-xl sm:text-2xl font-grotesk font-black tk-text tracking-tight">
             Watch Orders Flow Across Phone, Kitchen Screen &amp; PC Monitor
           </h3>
-          <p className="text-xs sm:text-sm text-slate-500">
+          <p className="text-xs sm:text-sm tk-muted">
             Real-time local Wi-Fi synchronization with &lt; 18ms latency and zero internet dependency.
           </p>
         </div>
@@ -107,12 +113,12 @@ export const RestaurantEcosystemSimulator: React.FC = () => {
         <div className="flex items-center gap-2.5">
           <button
             onClick={() => setIsAutoPlaying(!isAutoPlaying)}
-            className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all cursor-pointer select-none ${isAutoPlaying
-              ? 'bg-sky-600 text-white shadow-md shadow-sky-600/20 hover:bg-sky-700'
-              : 'bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 shadow-xs'
+            className={`px-4 py-2 rounded-full text-xs font-grotesk font-bold flex items-center gap-2 transition-all cursor-pointer select-none ${isAutoPlaying
+              ? 'tk-btn-gold shadow-[0_0_20px_rgba(245,158,11,0.3)]'
+              : 'tk-btn-secondary'
               }`}
           >
-            <Play className={`w-3.5 h-3.5 ${isAutoPlaying ? 'fill-white text-white' : 'text-slate-600'}`} />
+            <Play className="w-3.5 h-3.5 fill-current" />
             <span>{isAutoPlaying ? 'Auto-Cycle Active' : 'Resume Auto-Play'}</span>
           </button>
 
@@ -121,7 +127,7 @@ export const RestaurantEcosystemSimulator: React.FC = () => {
               setCurrentStep('IDLE');
               setIsAutoPlaying(false);
             }}
-            className="p-2 rounded-xl text-xs font-bold bg-white hover:bg-slate-100 text-slate-600 border border-slate-300 shadow-xs transition-all cursor-pointer"
+            className="p-2.5 rounded-full text-xs font-bold tk-btn-secondary transition-all cursor-pointer"
             title="Reset Simulation"
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -130,7 +136,7 @@ export const RestaurantEcosystemSimulator: React.FC = () => {
       </div>
 
       {/* Step Indicator Progress Bar */}
-      <div className="relative z-10 bg-slate-100/80 border-b border-slate-200/80 px-6 sm:px-10 py-3">
+      <div className="relative z-10 tk-surface border-b border-[var(--border-subtle)] px-6 sm:px-10 py-3">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
           <div
             onClick={() => {
@@ -138,20 +144,20 @@ export const RestaurantEcosystemSimulator: React.FC = () => {
               setIsAutoPlaying(false);
             }}
             className={`flex items-center gap-1.5 cursor-pointer transition-colors ${currentStep === 'WAITER_ORDER' || currentStep === 'LAN_DISPATCH'
-              ? 'text-sky-700 font-bold'
-              : 'text-slate-500 hover:text-slate-900'
+              ? 'tk-sky font-bold'
+              : 'tk-muted hover:text-[var(--text-primary)]'
               }`}
           >
             <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${currentStep === 'WAITER_ORDER' || currentStep === 'LAN_DISPATCH'
-              ? 'bg-sky-600 text-white font-bold'
-              : 'bg-slate-200 text-slate-600'
+              ? 'tk-btn-gold font-bold'
+              : 'tk-pill tk-text'
               }`}>
               1
             </span>
             <span>1. Waiter Punches KOT</span>
           </div>
 
-          <ArrowRight className="w-3 h-3 text-slate-400 hidden sm:block" />
+          <ArrowRight className="w-3 h-3 tk-muted hidden sm:block" />
 
           <div
             onClick={() => {
@@ -159,20 +165,20 @@ export const RestaurantEcosystemSimulator: React.FC = () => {
               setIsAutoPlaying(false);
             }}
             className={`flex items-center gap-1.5 cursor-pointer transition-colors ${currentStep === 'KITCHEN_PREP'
-              ? 'text-amber-700 font-bold'
-              : 'text-slate-500 hover:text-slate-900'
+              ? 'tk-amber font-bold'
+              : 'tk-muted hover:text-[var(--text-primary)]'
               }`}
           >
             <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${currentStep === 'KITCHEN_PREP'
-              ? 'bg-amber-500 text-white font-bold'
-              : 'bg-slate-200 text-slate-600'
+              ? 'tk-btn-gold font-bold'
+              : 'tk-pill tk-text'
               }`}>
               2
             </span>
             <span>2. Kitchen Screen Alerts</span>
           </div>
 
-          <ArrowRight className="w-3 h-3 text-slate-400 hidden sm:block" />
+          <ArrowRight className="w-3 h-3 tk-muted hidden sm:block" />
 
           <div
             onClick={() => {
@@ -180,20 +186,20 @@ export const RestaurantEcosystemSimulator: React.FC = () => {
               setIsAutoPlaying(false);
             }}
             className={`flex items-center gap-1.5 cursor-pointer transition-colors ${currentStep === 'KITCHEN_READY'
-              ? 'text-emerald-700 font-bold'
-              : 'text-slate-500 hover:text-slate-900'
+              ? 'tk-green font-bold'
+              : 'tk-muted hover:text-[var(--text-primary)]'
               }`}
           >
             <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${currentStep === 'KITCHEN_READY'
-              ? 'bg-emerald-600 text-white font-bold'
-              : 'bg-slate-200 text-slate-600'
+              ? 'tk-btn-emerald font-bold'
+              : 'tk-pill tk-text'
               }`}>
               3
             </span>
             <span>3. Chef Marks Ready</span>
           </div>
 
-          <ArrowRight className="w-3 h-3 text-slate-400 hidden sm:block" />
+          <ArrowRight className="w-3 h-3 tk-muted hidden sm:block" />
 
           <div
             onClick={() => {
@@ -201,13 +207,13 @@ export const RestaurantEcosystemSimulator: React.FC = () => {
               setIsAutoPlaying(false);
             }}
             className={`flex items-center gap-1.5 cursor-pointer transition-colors ${currentStep === 'POS_SETTLE'
-              ? 'text-indigo-700 font-bold'
-              : 'text-slate-500 hover:text-slate-900'
+              ? 'tk-indigo font-bold'
+              : 'tk-muted hover:text-[var(--text-primary)]'
               }`}
           >
             <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${currentStep === 'POS_SETTLE'
-              ? 'bg-indigo-600 text-white font-bold'
-              : 'bg-slate-200 text-slate-600'
+              ? 'tk-btn-primary font-bold'
+              : 'tk-pill tk-text'
               }`}>
               4
             </span>
@@ -216,7 +222,7 @@ export const RestaurantEcosystemSimulator: React.FC = () => {
         </div>
 
         {/* Progress Track */}
-        <div className="w-full bg-slate-200 h-1.5 rounded-full mt-2.5 overflow-hidden">
+        <div className="w-full tk-pill h-1.5 rounded-full mt-2.5 overflow-hidden border border-[var(--border-subtle)]">
           <div
             className="h-full bg-gradient-to-r from-sky-500 via-amber-500 to-emerald-500 transition-all duration-500 rounded-full"
             style={{ width: `${getStepProgress()}%` }}
@@ -227,7 +233,7 @@ export const RestaurantEcosystemSimulator: React.FC = () => {
       {/* ========================================================================= */}
       {/* 3 HARDWARE DEVICES: PHONE (LEFT) + KDS SCREEN (CENTER) + PC MONITOR (RIGHT) */}
       {/* ========================================================================= */}
-      <div className="relative z-10 p-6 sm:p-8 lg:p-10 bg-slate-100/50">
+      <div className="relative z-10 p-6 sm:p-8 lg:p-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
 
           {/* ------------------------------------------------------------- */}
@@ -235,7 +241,7 @@ export const RestaurantEcosystemSimulator: React.FC = () => {
           {/* ------------------------------------------------------------- */}
           <div className="lg:col-span-4 flex flex-col items-center">
             {/* Phone Hardware Body */}
-            <div className="w-full max-w-[280px] rounded-[40px] bg-slate-950 border-[6px] border-slate-800 shadow-[0_25px_60px_rgba(0,0,0,0.35)] p-2.5 relative overflow-hidden transition-all hover:scale-[1.01] hover:border-sky-500/70">
+            <div data-surface="dark" className="theme-preserve-dark w-full max-w-[280px] rounded-[40px] bg-slate-950 border-[6px] border-slate-800 shadow-[0_25px_60px_rgba(0,0,0,0.35)] p-2.5 relative overflow-hidden transition-all hover:scale-[1.01] hover:border-sky-500/70">
               {/* Dynamic Island / Punch Hole Camera */}
               <div className="w-24 h-4 bg-slate-900 rounded-full mx-auto mb-2 flex items-center justify-center">
                 <span className="w-2 h-2 rounded-full bg-slate-950 inline-block mr-1.5 border border-slate-800" />
@@ -356,11 +362,11 @@ export const RestaurantEcosystemSimulator: React.FC = () => {
 
             {/* Device Label */}
             <div className="text-center mt-3">
-              <span className="font-bold text-sm text-slate-900 block flex items-center justify-center gap-1.5">
-                <Smartphone className="w-4 h-4 text-sky-600" />
+              <span className="font-grotesk font-bold text-sm tk-text block flex items-center justify-center gap-1.5">
+                <Smartphone className="w-4 h-4 tk-sky" />
                 <span>1. Waiter Handheld Phone</span>
               </span>
-              <span className="text-xs text-sky-600 font-medium">Android App • Offline Outbox Queue</span>
+              <span className="text-xs tk-sky font-mono font-medium">Android App • Offline Outbox Queue</span>
             </div>
           </div>
 
@@ -369,14 +375,14 @@ export const RestaurantEcosystemSimulator: React.FC = () => {
           {/* ------------------------------------------------------------- */}
           <div className="lg:col-span-4 flex flex-col items-center">
             {/* Top Stainless Steel Wall-Mount Bracket */}
-            <div className="w-28 h-4 bg-gradient-to-b from-slate-400 via-slate-500 to-slate-700 rounded-t-lg mx-auto flex items-center justify-around px-2 shadow-sm border-t border-slate-300">
-              <span className="w-2 h-2 rounded-full bg-slate-800 shadow-inner inline-block" />
-              <span className="text-[8px] font-mono font-bold text-slate-200 uppercase tracking-widest">WALL MOUNT</span>
-              <span className="w-2 h-2 rounded-full bg-slate-800 shadow-inner inline-block" />
+            <div data-surface="dark" className="theme-preserve-dark w-28 h-4 bg-gradient-to-b from-slate-500 via-slate-600 to-slate-800 rounded-t-lg mx-auto flex items-center justify-around px-2 shadow-sm border-t border-slate-400">
+              <span className="w-2 h-2 rounded-full bg-slate-900 shadow-inner inline-block" />
+              <span className="text-[8px] font-mono font-bold text-slate-100 uppercase tracking-widest">WALL MOUNT</span>
+              <span className="w-2 h-2 rounded-full bg-slate-900 shadow-inner inline-block" />
             </div>
 
             {/* Industrial Heavy-Duty Touch Screen Frame */}
-            <div className="w-full rounded-2xl bg-slate-950 border-4 border-slate-700 shadow-[0_25px_60px_rgba(0,0,0,0.35)] p-2.5 relative overflow-hidden transition-all hover:scale-[1.01] hover:border-amber-500/70">
+            <div data-surface="dark" className="theme-preserve-dark w-full rounded-2xl bg-slate-950 border-4 border-slate-700 shadow-[0_25px_60px_rgba(0,0,0,0.35)] p-2.5 relative overflow-hidden transition-all hover:scale-[1.01] hover:border-amber-500/70">
               {/* Metallic Corner Allen Bolts */}
               <div className="absolute top-2 left-2 w-1.5 h-1.5 rounded-full bg-slate-600" />
               <div className="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-slate-600" />
@@ -488,11 +494,11 @@ export const RestaurantEcosystemSimulator: React.FC = () => {
 
             {/* Device Label */}
             <div className="text-center mt-3">
-              <span className="font-bold text-sm text-slate-900 block flex items-center justify-center gap-1.5">
-                <Tv className="w-4 h-4 text-amber-600" />
+              <span className="font-grotesk font-bold text-sm tk-text block flex items-center justify-center gap-1.5">
+                <Tv className="w-4 h-4 tk-amber" />
                 <span>2. Kitchen Display System (KDS)</span>
               </span>
-              <span className="text-xs text-amber-600 font-medium">Wall-Mounted Touch Screen • Paperless Cook Line</span>
+              <span className="text-xs tk-amber font-mono font-medium">Wall-Mounted Touch Screen • Paperless Cook Line</span>
             </div>
           </div>
 
@@ -501,7 +507,7 @@ export const RestaurantEcosystemSimulator: React.FC = () => {
           {/* ------------------------------------------------------------- */}
           <div className="lg:col-span-4 flex flex-col items-center">
             {/* Monitor Screen Frame */}
-            <div className="w-full rounded-2xl bg-slate-950 border-[5px] border-slate-800 shadow-[0_25px_60px_rgba(0,0,0,0.35)] p-2.5 relative overflow-hidden transition-all hover:scale-[1.01] hover:border-indigo-500/70">
+            <div data-surface="dark" className="theme-preserve-dark w-full rounded-2xl bg-slate-950 border-[5px] border-slate-800 shadow-[0_25px_60px_rgba(0,0,0,0.35)] p-2.5 relative overflow-hidden transition-all hover:scale-[1.01] hover:border-indigo-500/70">
               {/* Windows 11 Chrome Header */}
               <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-800 px-1">
                 <div className="flex items-center gap-1.5">
@@ -631,11 +637,11 @@ export const RestaurantEcosystemSimulator: React.FC = () => {
 
             {/* Device Label */}
             <div className="text-center mt-2.5">
-              <span className="font-bold text-sm text-slate-900 block flex items-center justify-center gap-1.5">
-                <Receipt className="w-4 h-4 text-emerald-600" />
+              <span className="font-grotesk font-bold text-sm tk-text block flex items-center justify-center gap-1.5">
+                <Receipt className="w-4 h-4 tk-green" />
                 <span>3. Cashier POS Counter</span>
               </span>
-              <span className="text-xs text-emerald-600 font-medium">Windows 11 PC Monitor • Master SQLite Engine</span>
+              <span className="text-xs tk-green font-mono font-medium">Windows 11 PC Monitor • Master SQLite Engine</span>
             </div>
           </div>
 
@@ -643,20 +649,20 @@ export const RestaurantEcosystemSimulator: React.FC = () => {
       </div>
 
       {/* Network Health & Telemetry Strip */}
-      <div className="relative z-10 px-6 sm:px-10 py-3 bg-slate-50 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
+      <div className="relative z-10 px-6 sm:px-10 py-3.5 tk-pill border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3 text-xs tk-text-2">
         <div className="flex items-center gap-2">
-          <ShieldCheck className="w-4 h-4 text-emerald-600" />
-          <span><b>Zero-Trust Security:</b> HMAC-SHA256 Sessions + DPAPI Storage</span>
+          <ShieldCheck className="w-4 h-4 tk-green" />
+          <span><b className="tk-text">Zero-Trust Security:</b> HMAC-SHA256 Sessions + DPAPI Storage</span>
         </div>
 
         <div className="flex items-center gap-2">
-          <Zap className="w-4 h-4 text-sky-600" />
-          <span><b>LAN Latency:</b> &lt; 18ms (Direct Local Router Packets)</span>
+          <Zap className="w-4 h-4 tk-sky" />
+          <span><b className="tk-text">LAN Latency:</b> &lt; 18ms (Direct Local Router Packets)</span>
         </div>
 
         <div className="flex items-center gap-2">
-          <Wifi className="w-4 h-4 text-amber-600" />
-          <span><b>Internet Requirement:</b> 0% (Operates 100% Offline)</span>
+          <Wifi className="w-4 h-4 tk-amber" />
+          <span><b className="tk-text">Internet Requirement:</b> 0% (Operates 100% Offline)</span>
         </div>
       </div>
     </div>

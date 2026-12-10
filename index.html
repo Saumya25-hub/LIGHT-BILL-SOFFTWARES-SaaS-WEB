@@ -4,7 +4,23 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/assets/cube_s_master.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="theme-color" content="#07080B" />
+    <script>
+      (function () {
+        try {
+          var p = new URLSearchParams(window.location.search).get('theme');
+          var s = localStorage.getItem('sb-theme') || localStorage.getItem('signatures_hero_theme');
+          var t = (p === 'day' || p === 'night') ? p : (s === 'day' ? 'day' : 'night');
+          var r = document.documentElement;
+          r.dataset.theme = t;
+          r.classList.toggle('theme-day', t === 'day');
+          r.classList.toggle('theme-night', t === 'night');
+          r.style.colorScheme = t === 'day' ? 'light' : 'dark';
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute('content', t === 'day' ? '#F8FAFC' : '#07080B');
+        } catch (e) {}
+      })();
+    </script>
     <title>SBV1 ERP STOMS — Billing &amp; ERP Software | S TOM’S Enterprises</title>
     <meta name="description" content="SBV1 ERP STOMS (Signatures Billing &amp; ERP) by Signatures IT Groups &amp; S TOM’S Enterprises, Surat. Offline-first Windows desktop GST billing, E-Way Bill, 1-Click Send to CA, Weaving Mill Loom &amp; Taka ERP, and Restaurant 3-Device LAN Sync (POS + Waiter + KDS). ₹3,299/year (21% OFF) with 35-day free trial." />
     <meta name="keywords" content="SBV1 ERP STOMS, SBV1 STOMS ERP, SBV1 ERP, STOMS SBV1, SBV1 STOMS, STOMS ERP, Signatures Billing ERP, Signatures Light Bill ERP, SBV1 Restaurant OS, 3-Device Live Sync, Waiter Android App, Kitchen Display System KDS, Offline Billing Software Surat, Windows GST Billing Software, Weaving Mill Loom Software, Taka Roll Software, S TOM'S Enterprises, Signatures IT Groups" />
@@ -156,7 +172,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet" />
   </head>
-  <body class="bg-black text-slate-100 min-h-screen antialiased selection:bg-purple-600 selection:text-white">
+  <body class="min-h-screen antialiased selection:bg-amber-500 selection:text-black">
     <div id="root">
       <!-- Semantic Pre-Render SEO Content for Search Crawlers (Replaced Automatically on React Mount) -->
       <main style="max-width:960px;margin:40px auto;padding:24px;font-family:sans-serif;color:#f8fafc;background:#070605;">

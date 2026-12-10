@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check:colors": "node scripts/check-colors.mjs",
+    "audit:contrast": "node scripts/contrast-audit.mjs --fail"
   },
   "dependencies": {
     "@types/three": "^0.186.0",
@@ -23,6 +25,7 @@
     "@vitejs/plugin-react": "^6.1.1",
     "autoprefixer": "^10.6.0",
     "oxlint": "^1.81.0",
+    "playwright": "^1.65.2",
     "postcss": "^8.5.28",
     "tailwindcss": "^3.4.17",
     "typescript": "~6.0.2",

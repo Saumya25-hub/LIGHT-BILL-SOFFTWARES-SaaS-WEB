@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowRight, Zap } from 'lucide-react';
 import { RollingText } from '../ui/RollingText';
+import { Spatial3DCard } from '../ui/Spatial3DCard';
 
 interface ProjectItem {
   id: string;
@@ -213,135 +214,131 @@ export const ComponineProjectShowcase: React.FC<ComponineProjectShowcaseProps> =
     : projects.filter(p => p.id === activeTab);
 
   return (
-    <section id="works" className="relative w-full py-20 sm:py-28 bg-transparent text-white select-none">
+    <section id="works" className="relative w-full py-20 sm:py-28 bg-transparent tk-text select-none">
       
       {/* Background Ambience */}
       <div 
-        className="absolute inset-0 pointer-events-none opacity-40"
+        className="theme-ambient-amber-glow absolute inset-0 pointer-events-none opacity-45"
         style={{
-          background: 'radial-gradient(circle at 50% 30%, rgba(245, 158, 11, 0.12) 0%, transparent 70%)',
+          background: 'var(--glow-amber)',
         }}
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 lg:px-14">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12 sm:mb-16 border-b border-amber-500/20 pb-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-14 border-b border-[var(--border-subtle)] pb-6 sm:pb-8">
           <div>
-            <div className="flex items-center gap-2 text-xs font-mono tracking-[0.25em] text-amber-400 uppercase mb-3">
-              <span className="w-2 h-2 rounded-full bg-amber-400" />
-              FEATURED WORKS // PRODUCTION SUITE
+            <div className="flex items-center gap-2 text-xs font-mono tracking-[0.25em] tk-amber uppercase font-semibold mb-3">
+              <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" aria-hidden="true" />
+              <span>FEATURED WORKS // PRODUCTION SUITE</span>
             </div>
-            <h2 className="font-grotesk font-black text-3xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-white">
+            <h2 className="font-grotesk font-black text-2xl sm:text-4xl md:text-5xl lg:text-6xl uppercase tracking-tight tk-text leading-[1.08]">
               Engineered For Power. <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-500 glow-gold">
+              <span className="tk-gold-grad glow-gold">
                 Built For Real Business.
               </span>
             </h2>
           </div>
 
-          {/* Module Filter Pills */}
-          <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-full bg-[#121110] border border-amber-500/25">
-            {[
-              { id: 'all', label: 'All Modules' },
-              { id: 'sendtoca', label: '📧 Send to CA' },
-              { id: 'migration', label: '🔄 XML Migration' },
-              { id: 'eway', label: '🚚 E-Way Bill' },
-              { id: 'excelbulk', label: '📊 Excel Import' },
-              { id: 'aibill', label: '⚡ AI Bill Import' },
-              { id: 'billing', label: 'GST Billing' },
-              { id: 'restaurant', label: 'Restaurant POS' },
-              { id: 'multicompany', label: 'Multi-Company' },
-              { id: 'ems', label: 'Factory EMS' },
-              { id: 'catalog', label: 'Catalog Studio' },
-              { id: 'panchang', label: 'Panchang 2040' },
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id as any)}
-                className={`group px-3.5 py-1.5 rounded-full text-xs font-grotesk tracking-wide transition-all cursor-pointer ${
-                  activeTab === tab.id
-                    ? 'bg-amber-500 text-black font-bold shadow-[0_0_15px_rgba(245,158,11,0.5)]'
-                    : 'text-neutral-400 hover:text-white hover:bg-white/10 font-medium'
-                }`}
-              >
-                <RollingText text={tab.label} charClassName={activeTab === tab.id ? 'font-bold text-black' : 'font-medium'} />
-              </button>
-            ))}
+          {/* Module Filter Pills (Horizontally Scrollable on Mobile/Tablet with Smooth Scroll) */}
+          <div className="w-full lg:w-auto overflow-x-auto scrollbar-none pb-1 pt-1 -mx-1 px-1">
+            <div className="inline-flex items-center gap-1.5 p-1.5 rounded-2xl sm:rounded-full tk-surface backdrop-blur-xl border border-amber-500/35 whitespace-nowrap shadow-lg">
+              {[
+                { id: 'all', label: 'All Modules' },
+                { id: 'sendtoca', label: '📧 Send to CA' },
+                { id: 'migration', label: '🔄 XML Migration' },
+                { id: 'eway', label: '🚚 E-Way Bill' },
+                { id: 'excelbulk', label: '📊 Excel Import' },
+                { id: 'aibill', label: '⚡ AI Bill Import' },
+                { id: 'billing', label: 'GST Billing' },
+                { id: 'restaurant', label: 'Restaurant POS' },
+                { id: 'multicompany', label: 'Multi-Company' },
+                { id: 'ems', label: 'Factory EMS' },
+                { id: 'catalog', label: 'Catalog Studio' },
+                { id: 'panchang', label: 'Panchang 2040' },
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id as any)}
+                  className={`group px-3 py-1.5 rounded-xl sm:rounded-full text-xs font-grotesk tracking-wide transition-all cursor-pointer ${
+                    activeTab === tab.id
+                      ? 'tk-btn-gold shadow-[0_0_15px_rgba(245,158,11,0.45)]'
+                      : 'tk-muted hover:tk-text hover:bg-[var(--bg-pill)] font-medium'
+                  }`}
+                >
+                  <RollingText text={tab.label} charClassName={activeTab === tab.id ? 'font-black' : 'font-medium'} />
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 
-        {/* Project Grid with Componine Ornate Corner Brackets */}
-        <div className="space-y-12 sm:space-y-16">
+        {/* Project Grid with Interactive 3D Spatial Cards */}
+        <div className="space-y-10 sm:space-y-14">
           {filteredProjects.map((project) => (
-            <div
+            <Spatial3DCard
               key={project.id}
-              className="frame-corner-card rounded-2xl p-6 sm:p-10 lg:p-12 overflow-hidden group"
+              accent="amber"
+              tiltIntensity={3.5}
+              className="rounded-3xl p-5 sm:p-8 lg:p-10 overflow-hidden group tk-surface"
             >
-              {/* 4 Componine Golden Corner Ornaments */}
-              <div className="frame-corner-ornament frame-corner-top-left" />
-              <div className="frame-corner-ornament frame-corner-top-right" />
-              <div className="frame-corner-ornament frame-corner-bottom-left" />
-              <div className="frame-corner-ornament frame-corner-bottom-right" />
-
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
                 
-                {/* Visual Preview Container */}
-                <div className="lg:col-span-7 relative rounded-xl overflow-hidden bg-black/60 border border-white/10 group-hover:border-amber-400/40 transition-colors shadow-2xl">
-                  {/* Subtle golden corner highlights */}
-                  <div className="absolute top-2 left-2 px-2.5 py-1 rounded-md bg-black/80 backdrop-blur-md border border-amber-500/40 text-[10px] font-mono text-amber-300 font-semibold tracking-wider uppercase z-10">
+                {/* Visual Preview Container (Option B dark media showcase with scrim & badge) */}
+                <div data-surface="dark" className="theme-preserve-dark lg:col-span-7 relative rounded-2xl overflow-hidden bg-black border border-[var(--border-subtle)] group-hover:border-amber-400/50 transition-colors shadow-2xl">
+                  <div className="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-[#07080B]/95 backdrop-blur-md border border-amber-400/50 text-[11px] font-mono tk-amber font-bold tracking-wider uppercase z-10 shadow-md">
                     {project.badge}
                   </div>
 
                   <img
                     src={project.image}
                     alt={project.title}
-                    className="w-full h-auto object-cover transform group-hover:scale-103 transition-transform duration-700 ease-out"
+                    className="w-full h-auto object-cover transform group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                   />
                   
-                  {/* Hover ambient flare */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity" />
                 </div>
 
                 {/* Details Panel */}
-                <div className="lg:col-span-5 space-y-6">
+                <div className="lg:col-span-5 space-y-5">
                   
                   {/* Category Chip */}
-                  <div className="inline-flex items-center gap-2 text-xs font-mono text-amber-400 tracking-[0.2em] uppercase">
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-                    {project.category}
+                  <div className="inline-flex items-center gap-2 text-xs font-mono tk-amber tracking-[0.2em] uppercase font-semibold">
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-500" aria-hidden="true" />
+                    <span>{project.category}</span>
                   </div>
 
                   {/* Title & Tagline */}
                   <div>
-                    <h3 className="font-grotesk font-black text-2xl sm:text-3xl text-white group-hover:text-amber-200 transition-colors leading-tight">
+                    <h3 className="font-grotesk font-black text-2xl sm:text-3xl tk-text group-hover:tk-amber transition-colors leading-tight">
                       {project.title}
                     </h3>
-                    <p className="font-editorial italic text-amber-200/80 text-sm sm:text-base mt-2">
+                    <p className="tk-amber font-medium text-xs sm:text-sm mt-1.5">
                       {project.tagline}
                     </p>
                   </div>
 
                   {/* Description */}
-                  <p className="text-neutral-300 text-xs sm:text-sm font-light leading-relaxed">
+                  <p className="tk-text-2 text-[13px] sm:text-sm font-normal leading-relaxed">
                     {project.description}
                   </p>
 
                   {/* Metric Chips */}
-                  <div className="grid grid-cols-3 gap-3 py-3 border-y border-white/10">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 py-3 border-y border-[var(--border-subtle)]">
                     {project.metrics.map((metric, mIdx) => (
-                      <div key={mIdx} className="space-y-0.5">
-                        <div className="text-[10px] font-mono text-neutral-400 tracking-wider">
+                      <div key={mIdx} className="space-y-0.5 p-2 rounded-xl tk-pill border border-[var(--border-subtle)] sm:border-transparent sm:bg-transparent">
+                        <div className="text-[11px] font-mono tk-muted tracking-wider uppercase">
                           {metric.label}
                         </div>
-                        <div className="font-grotesk font-bold text-xs sm:text-sm text-white">
+                        <div className="font-grotesk font-bold text-xs sm:text-sm tk-text">
                           {metric.value}
                         </div>
                       </div>
                     ))}
                   </div>
 
-                  {/* Secondary Action with Rolling Text */}
+                  {/* Action Button */}
                   <button
                     onClick={() => {
                       if (project.id === '8pm' && onNavigate) {
@@ -358,7 +355,7 @@ export const ComponineProjectShowcase: React.FC<ComponineProjectShowcaseProps> =
                         onNavigate('/demo');
                       }
                     }}
-                    className="group/btn relative inline-flex items-center gap-3 px-6 py-3.5 rounded-full bg-amber-500/15 hover:bg-amber-500 text-amber-300 hover:text-black font-grotesk font-bold text-xs tracking-wider uppercase border border-amber-400/40 hover:border-amber-300 transition-all duration-300 shadow-[0_0_20px_rgba(245,158,11,0.2)] hover:shadow-[0_0_30px_rgba(245,158,11,0.6)] cursor-pointer"
+                    className="group/btn relative inline-flex items-center gap-3 px-6 py-3.5 rounded-full tk-badge-amber hover:tk-btn-gold font-grotesk font-bold text-xs tracking-wider uppercase transition-all duration-300 shadow-[0_0_20px_rgba(245,158,11,0.18)] hover:shadow-[0_0_30px_rgba(245,158,11,0.5)] cursor-pointer"
                   >
                     <Zap className="w-3.5 h-3.5 group-hover/btn:scale-110 transition-transform" />
                     <RollingText text={project.actionLabel} charClassName="font-bold" />
@@ -368,7 +365,7 @@ export const ComponineProjectShowcase: React.FC<ComponineProjectShowcaseProps> =
                 </div>
 
               </div>
-            </div>
+            </Spatial3DCard>
           ))}
         </div>
 

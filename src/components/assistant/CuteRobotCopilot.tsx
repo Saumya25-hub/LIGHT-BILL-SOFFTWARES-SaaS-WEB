@@ -30,7 +30,7 @@ export const CuteRobotCopilot: React.FC<CuteRobotCopilotProps> = ({
   const [isOpen, setIsOpen] = useState(false);
   const [scrollReaction, setScrollReaction] = useState<'idle' | 'down' | 'up'>('idle');
   const [currentSection, setCurrentSection] = useState<'hero' | 'demo' | 'works' | 'process' | 'footer'>('hero');
-  const [speechBubbleText, setSpeechBubbleText] = useState('👋 Namaste! Need help finding the right software for your business?');
+  const [speechBubbleText, setSpeechBubbleText] = useState('👋 Hello! Need help finding the right software for your business?');
   const [showSpeechBubble, setShowSpeechBubble] = useState(true);
   const [isBlinking, setIsBlinking] = useState(false);
   const [headTilt, setHeadTilt] = useState({ x: 0, y: 0 });
@@ -56,10 +56,10 @@ export const CuteRobotCopilot: React.FC<CuteRobotCopilotProps> = ({
     {
       id: 'm1',
       sender: 'bot',
-      text: '👋 Namaste! Main **Siggy**, S TOM\'S ka free business helper hoon.\n\nHum yahan software bechne nahi, **aapke business ke hisaab-kitaab aur factory floor ko easy banane me help karne** aaye hain.\n\n💼 **Aapka business kis type ka hai?** Niche select karein ya koi bhi sawal puchein:',
+      text: '👋 Hello! I am **Siggy**, S TOM\'S free business assistant.\n\nWe are not here just to sell software — we are here to help **simplify your business accounting and factory floor operations**.\n\n💼 **What type of business do you run?** Choose an option below or ask any question:',
       actions: [
-        { label: '🏭 Textile Weaving Mill / Karkhana', action: () => handleSendPrompt('Tell me about Textile Weaving Mill & Karkhana Floor features') },
-        { label: '🏪 Retail Mart / Supermarket / Kirana', action: () => handleSendPrompt('Tell me about Retail Mart & Barcode Billing') },
+        { label: '🏭 Textile Weaving Mill / Factory Floor', action: () => handleSendPrompt('Tell me about Textile Weaving Mill & Factory Floor features') },
+        { label: '🏪 Retail Mart / Supermarket / Store', action: () => handleSendPrompt('Tell me about Retail Mart & Barcode Billing') },
         { label: '📦 Wholesale Trading & Distribution', action: () => handleSendPrompt('Tell me about Wholesale Trading & Brokerage') },
         { label: '🏢 Multiple Sister Companies (Sync Pool)', action: () => handleSendPrompt('How does Selective Multi-Company Sync work?') },
         { label: '🦁 Ask Brave AI Engine', action: () => openBraveAskQuery('What is STOMS Signatures Bill V1 software and how does it help my business?') },
@@ -193,35 +193,35 @@ export const CuteRobotCopilot: React.FC<CuteRobotCopilotProps> = ({
     let botResponse = '';
     let actions: { label: string; action: () => void }[] = [];
 
-    // 1. TEXTILE WEAVING MILL & KARKHANA ADVICE
-    if (query.includes('textile') || query.includes('weaving') || query.includes('loom') || query.includes('taka') || query.includes('karkhana') || query.includes('mill') || query.includes('kapad')) {
-      botResponse = `🏭 **Aapke Textile Weaving Mill & Karkhana ke liye Signatures Bill 100% Best Fit hai!**
+    // 1. TEXTILE WEAVING MILL & FACTORY FLOOR ADVICE
+    if (query.includes('textile') || query.includes('weaving') || query.includes('loom') || query.includes('taka') || query.includes('karkhana') || query.includes('factory') || query.includes('mill') || query.includes('kapad')) {
+      botResponse = `🏭 **Signatures Bill is 100% Built for Your Textile Weaving Mill & Factory Floor!**
 
-Humne factory floor ki ground reality dekh kar ye engine banaya hai:
-• **Live Loom Monitoring Grid:** Waterjet, Airjet, Rapier ya Sulzer machines ka live status (Running, Idle, Stop, Maintenance) ek screen par dikhta hai.
-• **Warp Beam Register:** Beam Inward, Supplier Lot, Total Ends aur automated beam khatam hone ka meters forecast.
-• **Taka Production & Roll Cutter:** 1-Click me Loom se Taka cut karein. Auto Lot No + Taka No, actual meters aur average weight (g/m) density turant calculate hoti hai.
-• **Floor-to-Sales Taka Roll Picker:** Bill banate waqt Floor ke ready roll par tick lagao, roll ke meters aur lot number direct bill me aa jayenge bina dubara type kiye! Roll sell hote hi floor stock se automatically reduce ho jayega.
-• **Multilingual Floor Guide:** Hinglish, Gujarati aur English me step-by-step guidance + Practice Demo Sandbox.
+We engineered this engine around real factory floor workflows:
+• **Live Loom Monitoring Grid:** View live status (Running, Idle, Stopped, Maintenance) for Waterjet, Airjet, Rapier, or Sulzer looms on one screen.
+• **Warp Beam Register:** Track Beam Inward, Supplier Lot, Total Ends, and automated beam-runout meter forecasts.
+• **Taka Production & Roll Cutter:** Cut Taka rolls from looms in 1 click. Auto Lot No + Taka No, actual meters, and average density weight (g/m) calculate instantly.
+• **Floor-to-Sales Taka Roll Picker:** Select ready floor rolls directly while creating bills — lot numbers and meters populate automatically without retyping, and floor stock updates the moment it sells!
+• **Multilingual Floor Guide:** Step-by-step operator guidance in English & regional languages + Practice Demo Sandbox.
 
-💡 **Zero Risk Guarantee:** 35 Din ka 100% Free Trial hai. Koi credit card ya payment nahi mangte. Data aapke computer par 100% safe rahega!`;
+💡 **Zero Risk Guarantee:** Enjoy a full 35-day free trial with no credit card required. Your business data stays 100% safe on your own computer!`;
       actions = [
         { label: '📥 Download Windows Installer (Free)', action: () => onNavigate?.('/download') },
         { label: '🚀 Test Interactive Simulator', action: () => onLaunchDemo?.() },
         { label: '🦁 Ask Brave AI about Textile Mill', action: () => openBraveAskQuery('How does STOMS Signatures Bill help Textile Weaving Mills in Surat?') },
       ];
     }
-    // 2. RETAIL & KIRANA STORES
-    else if (query.includes('retail') || query.includes('kirana') || query.includes('mart') || query.includes('supermarket') || query.includes('counter')) {
-      botResponse = `🏪 **Retail Stores & Kirana Marts ke liye:**
+    // 2. RETAIL STORES & MART
+    else if (query.includes('retail') || query.includes('kirana') || query.includes('store') || query.includes('mart') || query.includes('supermarket') || query.includes('counter')) {
+      botResponse = `🏪 **For Retail Stores & Supermarkets:**
 
-Counter par bheed aur lambi line ko khatam karne ke liye:
-• **3-Second Counter Billing:** Full keyboard shortcuts (Ctrl+P se party picker, Ctrl+N se new item creation).
-• **Barcode Scanner Support:** Koi bhi handheld barcode scanner plug-and-play chalta hai.
-• **Thermal Receipt Printing:** 80mm aur 58mm thermal printers par instant 0-second auto-cut print.
-• **100% Offline SQLite:** Internet band hone par bhi billing 1 second ke liye bhi nahi rukegi!
+Built to eliminate counter queues and rush-hour delays:
+• **3-Second Counter Billing:** Full keyboard shortcuts (Ctrl+P for party picker, Ctrl+N for quick new item creation).
+• **Barcode Scanner Support:** Works plug-and-play with any handheld USB or wireless barcode scanner.
+• **Thermal Receipt Printing:** Instant 0-second auto-cut prints on 80mm and 58mm thermal printers.
+• **100% Offline SQLite:** Even if your internet goes down, billing never stops for a single second!
 
-💡 **Zero Risk:** 35 Din ka unrestricted free trial included hai.`;
+💡 **Zero Risk:** Full 35-day unrestricted free trial included.`;
       actions = [
         { label: '📥 Download Windows Installer', action: () => onNavigate?.('/download') },
         { label: '🚀 Test In-Browser Simulator', action: () => onLaunchDemo?.() },
@@ -229,14 +229,14 @@ Counter par bheed aur lambi line ko khatam karne ke liye:
     }
     // 3. WHOLESALE & DISTRIBUTION
     else if (query.includes('wholesale') || query.includes('trading') || query.includes('broker') || query.includes('distribution') || query.includes('trader')) {
-      botResponse = `📦 **Wholesale Traders & Distributors ke liye:**
+      botResponse = `📦 **For Wholesale Traders & Distributors:**
 
-• **Broker Management:** Broker assign karein aur per-item brokerage commission calculate karein.
-• **Statutory BOS E-Way Bill Engine:** 1-Click me NIC official JSON banayein aur batch dispatch karein.
-• **Universal Excel Bulk Import:** Apni 1,500 parties aur products 1 minute me Excel se import karein.
-• **Outstanding Balances & Ledgers:** Payment terms, due dates aur WhatsApp payment reminders.
+• **Broker Management:** Assign brokers and calculate per-item brokerage commissions automatically.
+• **Statutory BOS E-Way Bill Engine:** Generate official NIC JSON payloads in 1 click and process batch dispatches.
+• **Universal Excel Bulk Import:** Import up to 1,500 parties and products from Excel in under a minute.
+• **Outstanding Balances & Ledgers:** Track payment terms, due dates, and send WhatsApp payment reminders.
 
-💡 **Zero Risk:** 35 Din ka unrestricted free access shuru karein.`;
+💡 **Zero Risk:** Start with 35 days of unrestricted free access.`;
       actions = [
         { label: '📥 Download Windows Installer', action: () => onNavigate?.('/download') },
         { label: '🚚 Explore E-Way Bill & Dispatch', action: () => onNavigate?.('/product') },
@@ -244,14 +244,14 @@ Counter par bheed aur lambi line ko khatam karne ke liye:
     }
     // 4. MULTI-COMPANY SISTER CONCERNS
     else if (query.includes('multi') || query.includes('company') || query.includes('sync') || query.includes('branch') || query.includes('sister') || query.includes('firm')) {
-      botResponse = `🏢 **Multiple Sister Companies / Firms ke liye:**
+      botResponse = `🏢 **For Multiple Sister Companies / Firms:**
 
-Aapki ek se zyada firms hain toh aapke liye sabse bada relief:
-• **Selective Master Sync Pool:** 5 me se sirf unhi 3 companies ko select karein jo products & parties share karengi. Baki independent firms 100% private aur clean rahengi!
-• **Zero Data Leakage:** Invoices, stock quantities, aur bank ledgers har company ke SQLite database me 100% separate rahte hain.
-• **Instant 0ms Switcher:** Top dropdown se bina software restart kiye instant switch karein.
+A major relief when managing multiple businesses:
+• **Selective Master Sync Pool:** Choose only the specific companies (e.g., 3 out of 5 firms) that should share products and party ledgers — all other firms stay 100% private and isolated!
+• **Zero Data Leakage:** Invoices, stock quantities, and bank ledgers stay 100% separated in each company's own SQLite database.
+• **Instant 0ms Switcher:** Switch between firms instantly from the top dropdown without restarting the app.
 
-💡 **Zero Risk:** 35 Din ka unrestricted free trial included hai.`;
+💡 **Zero Risk:** Full 35-day unrestricted free trial included.`;
       actions = [
         { label: '📥 Download Windows Installer', action: () => onNavigate?.('/download') },
         { label: '🏢 Explore Multi-Company Architecture', action: () => onNavigate?.('/product') },
@@ -259,13 +259,13 @@ Aapki ek se zyada firms hain toh aapke liye sabse bada relief:
     }
     // 5. PRICING & TRUST
     else if (query.includes('pricing') || query.includes('price') || query.includes('cost') || query.includes('free') || query.includes('trial')) {
-      botResponse = `💰 **Honest & Transparent Pricing (Paisa banana nahi, value dena maksad hai!):**
+      botResponse = `💰 **Honest & Transparent Pricing (Built to deliver real value, not hidden fees):**
 
-• **35 Days Full Free Trial:** Software ke sabhi features bina kisi restriction ke 35 din bilkul free chalte hain. Koi credit card ya payment info nahi mangte!
+• **35 Days Full Free Trial:** Every feature runs with zero restrictions for 35 days. No credit card or payment info required!
 • **SBV1 ERP STOMS (Annual Offer — 21% OFF):** ₹3,299 / year (Regular ₹4,188/yr or ₹349/month). Includes local SQLite, updates & same-day support.
 • **PRO Billing + GST API Bundle:** ₹399 / month (or ₹3,999 / year) with 30 Gov GSTIN Auto-Fills/month.
 
-Aap pehle 35 din maze se use karein, jab aapko lage ki isne aapka time aur paisa bachaya hai, tabhi license lein!`;
+Try it comfortably for 35 days first — only purchase a license once it proves it saves your time and money!`;
       actions = [
         { label: '📥 Download Windows Installer (Free)', action: () => onNavigate?.('/download') },
         { label: 'View Pricing Table', action: () => onNavigate?.('/pricing') },
@@ -275,7 +275,7 @@ Aap pehle 35 din maze se use karein, jab aapko lage ki isne aapka time aur paisa
     else if (query.includes('eway') || query.includes('e-way') || query.includes('transport') || query.includes('dispatch')) {
       botResponse = `🚚 **BOS Statutory E-Way Bill Engine (v2.2.7):**
 
-Government GST Rule 138 ke anusar statutory E-Way bills banayein:
+Generate statutory E-Way bills compliant with Government GST Rule 138:
 • 1-Click official NIC JSON payload export.
 • Embedded WebView2 portal automation with captcha assistance.
 • Cryptographic SHA-256 PDF vault storage.
@@ -289,7 +289,7 @@ Government GST Rule 138 ke anusar statutory E-Way bills banayein:
     else if (query.includes('thermal') || query.includes('print')) {
       botResponse = `🖨️ **Thermal Receipt Printing:**
 
-Sabhi standard 80mm (3-inch) aur 58mm (2-inch) ESC/POS USB, Bluetooth, aur LAN printers support hote hain. Instant 0-second auto-cut blit printing aur regional font support ke sath!`;
+Supports all standard 80mm (3-inch) and 58mm (2-inch) ESC/POS USB, Bluetooth, and LAN thermal printers with instant 0-second auto-cut receipt printing and crisp regional font rendering!`;
       actions = [
         { label: '🚀 Test in Simulator', action: () => onLaunchDemo?.() },
         { label: '📥 Download Windows Installer', action: () => onNavigate?.('/download') },
@@ -301,7 +301,7 @@ Sabhi standard 80mm (3-inch) aur 58mm (2-inch) ESC/POS USB, Bluetooth, aur LAN p
       if (typeof window !== 'undefined' && (window as any).ai?.languageModel) {
         try {
           const session = await (window as any).ai.languageModel.create({
-            systemPrompt: "You are Siggy, a warm, honest, and humble business helper for S TOM\'S Signatures Light Bill ERP (SBV1 v2.2.7). The software is 100% offline desktop billing ERP with Textile Weaving Mill Looms & Taka Cutter, Selective Multi-Company Sync, BOS E-Way Bill, and 80mm thermal receipts. We offer a 35-day unrestricted free trial with zero credit card needed. Keep answers concise, helpful, and never pushy."
+            systemPrompt: "You are Siggy, a warm, honest, and humble business helper for S TOM'S Signatures Light Bill ERP (SBV1 v2.2.7). The software is 100% offline desktop billing ERP with Textile Weaving Mill Looms & Taka Cutter, Selective Multi-Company Sync, BOS E-Way Bill, and 80mm thermal receipts. We offer a 35-day unrestricted free trial with zero credit card needed. Keep answers concise, helpful, and never pushy."
           });
           const nanoReply = await session.prompt(text);
           if (nanoReply && nanoReply.trim()) {
@@ -314,15 +314,15 @@ Sabhi standard 80mm (3-inch) aur 58mm (2-inch) ESC/POS USB, Bluetooth, aur LAN p
       }
 
       if (!usedChromeAI) {
-        botResponse = `✨ **Main yahan aapki help ke liye hoon!**
+        botResponse = `✨ **I am here to help!**
 
-S TOM\'S Signatures Bill ERP (v2.2.7) har tarah ke business ke liye customized hai:
+S TOM'S Signatures Bill ERP (v2.2.7) is tailored for every commercial workflow:
 • **Textile Weaving Mill:** Looms, Beam register, Taka roll cutter & Sales picker.
-• **Retail / Kirana:** Barcode scanner, 3-second counter billing & 80mm thermal print.
+• **Retail & Supermarkets:** Barcode scanner, 3-second counter billing & 80mm thermal print.
 • **Wholesale:** Brokerage, Statutory E-Way bill & Excel bulk import.
 • **Multi-Firm:** Selective company sync pool (100% air-gapped stock & ledgers).
 
-Aap chahein toh directly **Brave AI** se bhi hamare software ke baare me pooch sakte hain!`;
+You can also ask **Brave AI** directly about our software anytime!`;
       }
 
       actions = [
@@ -364,27 +364,28 @@ Aap chahein toh directly **Brave AI** se bhi hamare software ke baare me pooch s
         {/* Contextual Speech Bubble (Reacts to Scroll & Sections) */}
         {showSpeechBubble && !isOpen && (
           <div 
-            className="mb-2 mr-1 sm:mr-2 max-w-[210px] sm:max-w-[280px] bg-[#120f0b]/95 backdrop-blur-md border border-amber-500/40 rounded-2xl p-2.5 sm:p-3 shadow-[0_10px_30px_rgba(0,0,0,0.8),0_0_15px_rgba(245,158,11,0.2)] text-[11px] sm:text-xs text-neutral-200 animate-in fade-in slide-in-from-bottom-2 duration-300 relative"
+            className="mb-2 mr-1 sm:mr-2 max-w-[220px] sm:max-w-[290px] tk-popover border border-amber-500/45 rounded-2xl p-2.5 sm:p-3 shadow-[0_10px_30px_rgba(0,0,0,0.35),0_0_15px_rgba(245,158,11,0.18)] text-xs tk-text animate-in fade-in slide-in-from-bottom-2 duration-300 relative"
           >
             <button 
               onClick={(e) => {
                 e.stopPropagation();
                 setShowSpeechBubble(false);
               }}
-              className="absolute top-1.5 right-1.5 p-0.5 text-neutral-400 hover:text-white rounded-full transition-colors cursor-pointer"
+              aria-label="Close Siggy tip"
+              className="absolute top-1.5 right-1.5 p-0.5 tk-muted hover:tk-text rounded-full transition-colors cursor-pointer"
             >
               <X className="w-3 h-3" />
             </button>
 
             <div className="flex items-start gap-2 pr-3">
-              <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping shrink-0 mt-1" />
+              <span className="w-2 h-2 rounded-full bg-amber-500 animate-ping shrink-0 mt-1" aria-hidden="true" />
               <p className="font-grotesk font-medium leading-snug">
                 {speechBubbleText}
               </p>
             </div>
 
             {/* Bubble Tail */}
-            <div className="absolute -bottom-1.5 right-8 sm:right-12 w-3 h-3 bg-[#120f0b] border-r border-b border-amber-500/40 rotate-45" />
+            <div className="absolute -bottom-1.5 right-8 sm:right-12 w-3 h-3 tk-surface border-r border-b border-t-0 border-l-0 border-amber-500/45 rotate-45" />
           </div>
         )}
 
@@ -395,11 +396,11 @@ Aap chahein toh directly **Brave AI** se bhi hamare software ke baare me pooch s
             setIsOpen(!isOpen);
             setShowSpeechBubble(false);
           }}
-          className="group relative cursor-pointer flex items-center gap-2 sm:gap-3.5 p-2 sm:pl-3.5 sm:pr-6 sm:py-2.5 rounded-full bg-[#110e0b]/98 hover:bg-[#1a1611] border border-amber-500/50 shadow-[0_15px_45px_rgba(0,0,0,0.95),0_0_30px_rgba(245,158,11,0.25)] hover:border-amber-400 hover:shadow-[0_15px_50px_rgba(0,0,0,0.98),0_0_40px_rgba(245,158,11,0.45)] transition-all duration-300 backdrop-blur-2xl"
+          className="group relative cursor-pointer flex items-center gap-2 sm:gap-3.5 p-2 sm:pl-3.5 sm:pr-6 sm:py-2.5 rounded-full tk-popover border border-amber-500/50 shadow-[0_15px_45px_rgba(0,0,0,0.35),0_0_30px_rgba(245,158,11,0.2)] hover:border-amber-400 hover:shadow-[0_15px_50px_rgba(0,0,0,0.45),0_0_40px_rgba(245,158,11,0.35)] transition-all duration-300"
           title="Signatures AI Copilot & Business Advisor"
         >
-          {/* Ambient Dark Levitation Under-Shield that blankets the watermark */}
-          <div className="absolute -inset-4 rounded-full bg-black/95 blur-md pointer-events-none -z-10" />
+          {/* Ambient Levitation Under-Shield */}
+          <div className="theme-ambient-amber-glow absolute -inset-4 rounded-full bg-black/95 blur-md pointer-events-none -z-10" />
 
           {/* Cute Robot Mini Avatar */}
           <div className="relative flex flex-col items-center">
@@ -419,7 +420,7 @@ Aap chahein toh directly **Brave AI** se bhi hamare software ke baare me pooch s
                 transform: `translate(${headTilt.x}px, ${headTilt.y}px)`,
               }}
             >
-              <div className="relative w-full h-full rounded-[14px] bg-gradient-to-b from-[#1c1813] to-[#0c0a08] flex flex-col items-center justify-center p-1 overflow-hidden border border-amber-500/20">
+              <div className="theme-preserve-dark relative w-full h-full rounded-[14px] bg-gradient-to-b from-[#1c1813] to-[#0c0a08] flex flex-col items-center justify-center p-1 overflow-hidden border border-amber-500/20">
                 {/* Ear Pods */}
                 <div className="absolute -left-0.5 w-1 h-3 rounded-full bg-amber-500/60 shadow-[0_0_6px_#f59e0b]" />
                 <div className="absolute -right-0.5 w-1 h-3 rounded-full bg-amber-500/60 shadow-[0_0_6px_#f59e0b]" />
@@ -458,15 +459,15 @@ Aap chahein toh directly **Brave AI** se bhi hamare software ke baare me pooch s
           {/* Text Info Inside Capsule Dock */}
           <div className="hidden sm:flex flex-col pr-1">
             <div className="flex items-center gap-2">
-              <span className="font-grotesk font-bold text-xs text-white tracking-wide group-hover:text-amber-300 transition-colors">
+              <span className="font-grotesk font-bold text-xs tk-text tracking-wide group-hover:tk-amber transition-colors">
                 Siggy Advisor
               </span>
-              <span className="text-[9px] font-mono px-1.5 py-0.2 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">
+              <span className="text-[11px] font-mono px-1.5 py-0.5 rounded-full tk-badge-amber">
                 AI
               </span>
             </div>
-            <div className="flex items-center gap-1.5 text-[10px] font-mono text-neutral-400">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <div className="flex items-center gap-1.5 text-[11px] font-mono tk-muted">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
               <span>Ask anything // Free Help</span>
             </div>
           </div>
@@ -478,22 +479,23 @@ Aap chahein toh directly **Brave AI** se bhi hamare software ke baare me pooch s
       {/* ========================================================================= */}
       {isOpen && (
         <div 
-          className="fixed bottom-20 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-28 z-50 w-auto sm:w-[410px] max-w-[410px] h-[520px] sm:h-[560px] max-h-[82vh] rounded-3xl bg-[#0f0d0a]/95 backdrop-blur-xl border border-amber-500/40 shadow-[0_25px_80px_rgba(0,0,0,0.9),0_0_40px_rgba(245,158,11,0.2)] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200 select-none font-grotesk text-white"
+          className="fixed bottom-20 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-28 z-50 w-auto sm:w-[410px] max-w-[410px] h-[520px] sm:h-[560px] max-h-[82vh] rounded-3xl tk-popover border border-amber-500/45 shadow-[0_25px_80px_rgba(0,0,0,0.45),0_0_40px_rgba(245,158,11,0.2)] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200 select-none font-grotesk tk-text"
         >
           {/* Header */}
-          <div className="p-3.5 border-b border-amber-500/20 bg-gradient-to-r from-amber-950/40 via-[#18140f] to-amber-950/40 flex items-center justify-between">
+          <div className="p-3.5 border-b border-[var(--border-subtle)] tk-pill flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-500 to-yellow-400 flex items-center justify-center text-black shadow-[0_0_15px_rgba(245,158,11,0.4)]">
-                <Bot className="w-4 h-4 fill-black" />
+              {/* Cute Robot Icon Avatar Box */}
+              <div className="w-8 h-8 rounded-xl tk-btn-gold flex items-center justify-center shadow-[0_0_15px_rgba(245,158,11,0.4)]">
+                <Bot className="w-4 h-4" />
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
-                  <span className="font-bold text-sm text-white">Siggy Business Helper</span>
-                  <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-amber-400/20 text-amber-300 border border-amber-400/30">v2.2.7</span>
+                  <span className="font-bold text-sm tk-text">Siggy Business Helper</span>
+                  <span className="text-[11px] font-mono px-1.5 py-0.5 rounded tk-badge-amber">v2.2.7</span>
                 </div>
-                <p className="text-[10px] font-mono text-emerald-400 flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  {hasChromeAI ? 'CHROME GEMINI NANO ACTIVE' : '100% FREE BUSINESS ADVISOR'}
+                <p className="text-[11px] font-mono tk-green flex items-center gap-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
+                  <span>{hasChromeAI ? 'CHROME GEMINI NANO ACTIVE' : '100% FREE BUSINESS ADVISOR'}</span>
                 </p>
               </div>
             </div>
@@ -502,7 +504,7 @@ Aap chahein toh directly **Brave AI** se bhi hamare software ke baare me pooch s
               {/* Quick Brave Search AI Launcher */}
               <button
                 onClick={() => openBraveAskQuery('What is S TOMS Signatures Bill V1 software?')}
-                className="p-1.5 rounded-lg border border-amber-500/30 text-amber-300 hover:text-white bg-amber-950/30 hover:bg-amber-900/40 transition-colors cursor-pointer text-[10px] font-mono flex items-center gap-1"
+                className="p-1.5 rounded-lg tk-badge-amber hover:brightness-110 transition-colors cursor-pointer text-[11px] font-mono flex items-center gap-1"
                 title="Ask Brave Search AI about STOMS"
               >
                 <span>🦁 Brave Ask</span>
@@ -513,18 +515,20 @@ Aap chahein toh directly **Brave AI** se bhi hamare software ke baare me pooch s
                 onClick={() => setSoundEnabled(!soundEnabled)}
                 className={`p-1.5 rounded-lg border transition-colors cursor-pointer ${
                   soundEnabled 
-                    ? 'border-amber-400/40 text-amber-300 bg-amber-950/40' 
-                    : 'border-white/10 text-neutral-400 hover:text-white bg-white/5'
+                    ? 'tk-badge-amber' 
+                    : 'border-[var(--border-subtle)] tk-muted hover:tk-text tk-pill'
                 }`}
                 title={soundEnabled ? 'Mute Sound FX' : 'Enable Sound FX'}
+                aria-label={soundEnabled ? 'Mute Sound FX' : 'Enable Sound FX'}
               >
                 {soundEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
               </button>
 
               <button 
                 onClick={() => setIsOpen(false)}
-                className="p-1.5 rounded-lg border border-white/10 text-neutral-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg border border-[var(--border-subtle)] tk-muted hover:tk-text tk-pill transition-colors cursor-pointer"
                 title="Minimize Helper"
+                aria-label="Minimize Helper"
               >
                 <Minimize2 className="w-4 h-4" />
               </button>
@@ -539,10 +543,10 @@ Aap chahein toh directly **Brave AI** se bhi hamare software ke baare me pooch s
                 className={`flex flex-col ${m.sender === 'user' ? 'items-end' : 'items-start'} space-y-1.5`}
               >
                 <div 
-                  className={`max-w-[88%] p-3.5 rounded-2xl leading-relaxed ${
+                  className={`max-w-[88%] p-3.5 rounded-2xl leading-relaxed text-[13px] ${
                     m.sender === 'user'
-                      ? 'bg-amber-500 text-black font-medium rounded-br-none shadow-[0_4px_15px_rgba(245,158,11,0.3)]'
-                      : 'bg-white/5 border border-white/10 text-neutral-200 rounded-bl-none shadow-md backdrop-blur-md'
+                      ? 'tk-btn-gold rounded-br-none shadow-[0_4px_15px_rgba(245,158,11,0.3)]'
+                      : 'tk-pill border border-[var(--border-subtle)] tk-text rounded-bl-none shadow-sm'
                   }`}
                 >
                   <p className="whitespace-pre-line">{m.text}</p>
@@ -555,7 +559,7 @@ Aap chahein toh directly **Brave AI** se bhi hamare software ke baare me pooch s
                       <button
                         key={i}
                         onClick={act.action}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500/15 hover:bg-amber-500/30 border border-amber-400/40 text-amber-300 hover:text-white text-[11px] font-semibold transition-all cursor-pointer shadow-sm"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full tk-badge-amber hover:brightness-110 text-[11px] font-semibold transition-all cursor-pointer shadow-sm"
                       >
                         <span>{act.label}</span>
                         <ArrowRight className="w-3 h-3" />
@@ -564,41 +568,41 @@ Aap chahein toh directly **Brave AI** se bhi hamare software ke baare me pooch s
                   </div>
                 )}
 
-                <span className="text-[9px] font-mono text-neutral-500 px-1">{m.time}</span>
+                <span className="text-[11px] font-mono tk-muted px-1">{m.time}</span>
               </div>
             ))}
             <div ref={messagesEndRef} />
           </div>
 
           {/* Quick Business Selector Chips */}
-          <div className="px-3 py-2 border-t border-white/5 bg-[#14100c] flex gap-1.5 overflow-x-auto no-scrollbar">
+          <div className="px-3 py-2 border-t border-[var(--border-subtle)] tk-pill flex flex-wrap gap-1.5">
             <button 
-              onClick={() => handleSendPrompt('Tell me about Textile Weaving Mill & Karkhana Floor features')}
-              className="shrink-0 px-2.5 py-1 rounded-full bg-white/5 hover:bg-amber-400/20 text-neutral-300 hover:text-amber-200 border border-white/10 text-[10px] font-mono transition-colors cursor-pointer flex items-center gap-1"
+              onClick={() => handleSendPrompt('Tell me about Textile Weaving Mill & Factory Floor features')}
+              className="shrink-0 px-2.5 py-1 rounded-full tk-surface hover:border-amber-500/50 tk-text-2 border border-[var(--border-subtle)] text-[11px] font-mono transition-colors cursor-pointer flex items-center gap-1"
             >
               <span>🏭 Textile Mill</span>
             </button>
             <button 
               onClick={() => handleSendPrompt('Tell me about Retail Mart & Barcode Billing')}
-              className="shrink-0 px-2.5 py-1 rounded-full bg-white/5 hover:bg-amber-400/20 text-neutral-300 hover:text-amber-200 border border-white/10 text-[10px] font-mono transition-colors cursor-pointer flex items-center gap-1"
+              className="shrink-0 px-2.5 py-1 rounded-full tk-surface hover:border-amber-500/50 tk-text-2 border border-[var(--border-subtle)] text-[11px] font-mono transition-colors cursor-pointer flex items-center gap-1"
             >
-              <span>🏪 Retail / Kirana</span>
+              <span>🏪 Retail / Store</span>
             </button>
             <button 
               onClick={() => handleSendPrompt('Tell me about Wholesale Trading & Brokerage')}
-              className="shrink-0 px-2.5 py-1 rounded-full bg-white/5 hover:bg-amber-400/20 text-neutral-300 hover:text-amber-200 border border-white/10 text-[10px] font-mono transition-colors cursor-pointer flex items-center gap-1"
+              className="shrink-0 px-2.5 py-1 rounded-full tk-surface hover:border-amber-500/50 tk-text-2 border border-[var(--border-subtle)] text-[11px] font-mono transition-colors cursor-pointer flex items-center gap-1"
             >
               <span>📦 Wholesale</span>
             </button>
             <button 
               onClick={() => handleSendPrompt('How does Selective Multi-Company Sync work?')}
-              className="shrink-0 px-2.5 py-1 rounded-full bg-white/5 hover:bg-amber-400/20 text-neutral-300 hover:text-amber-200 border border-white/10 text-[10px] font-mono transition-colors cursor-pointer flex items-center gap-1"
+              className="shrink-0 px-2.5 py-1 rounded-full tk-surface hover:border-amber-500/50 tk-text-2 border border-[var(--border-subtle)] text-[11px] font-mono transition-colors cursor-pointer flex items-center gap-1"
             >
               <span>🏢 Multi-Firm</span>
             </button>
             <button 
               onClick={() => openBraveAskQuery('What features are included in Signatures Bill v2.2.7 ERP?')}
-              className="shrink-0 px-2.5 py-1 rounded-full bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 hover:text-white border border-amber-500/40 text-[10px] font-mono transition-colors cursor-pointer flex items-center gap-1"
+              className="shrink-0 px-2.5 py-1 rounded-full tk-badge-amber text-[11px] font-mono transition-colors cursor-pointer flex items-center gap-1"
             >
               <span>🦁 Ask Brave</span>
             </button>
@@ -607,19 +611,20 @@ Aap chahein toh directly **Brave AI** se bhi hamare software ke baare me pooch s
           {/* Input Footer */}
           <form 
             onSubmit={handleUserSubmit}
-            className="p-3 border-t border-amber-500/20 bg-black/40 flex items-center gap-2"
+            className="p-3 border-t border-[var(--border-subtle)] tk-surface flex items-center gap-2"
           >
             <input 
               type="text"
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
               placeholder="Ask anything about how SBV1 helps your business..."
-              className="flex-1 bg-white/5 border border-white/15 focus:border-amber-400/60 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder:text-neutral-500 outline-none transition-colors"
+              className="flex-1 tk-pill border border-[var(--border-strong)] focus:border-amber-500 rounded-xl px-3.5 py-2.5 text-xs tk-text outline-none transition-colors"
             />
             <button
               type="submit"
               disabled={!inputText.trim()}
-              className="w-9 h-9 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-40 disabled:hover:bg-amber-500 flex items-center justify-center text-black font-bold transition-all cursor-pointer shrink-0 shadow-[0_0_15px_rgba(245,158,11,0.3)]"
+              aria-label="Send message"
+              className="w-9 h-9 rounded-xl tk-btn-gold disabled:opacity-40 flex items-center justify-center font-bold transition-all cursor-pointer shrink-0 shadow-[0_0_15px_rgba(245,158,11,0.3)]"
             >
               <Send className="w-4 h-4" />
             </button>

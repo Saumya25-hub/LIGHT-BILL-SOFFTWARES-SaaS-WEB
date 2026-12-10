@@ -7,7 +7,12 @@ interface MarqueeItem {
   icon: React.ElementType;
 }
 
-export const ClientLogoMarquee: React.FC = () => {
+export interface ClientLogoMarqueeProps {
+  heroTheme?: 'day' | 'night';
+}
+
+export const ClientLogoMarquee: React.FC<ClientLogoMarqueeProps> = ({ heroTheme = 'night' }) => {
+  const isDay = heroTheme === 'day';
   const partners: MarqueeItem[] = [
     { name: 'SURAT TEXTILE HUB', category: 'Enterprise Weaving & Trading', icon: Building2 },
     { name: 'SQLITE 3.45 ENGINE', category: '0ms Offline Storage', icon: Database },
@@ -23,11 +28,21 @@ export const ClientLogoMarquee: React.FC = () => {
   const displayList = [...partners, ...partners];
 
   return (
-    <div className="relative w-full overflow-hidden py-4 sm:py-6 border-y border-amber-500/20 bg-[#080706]/95 select-none">
+    <div
+      className="relative w-full overflow-hidden py-4 sm:py-6 border-y border-[var(--border-subtle)] tk-popover select-none transition-colors duration-300"
+    >
       
       {/* Left/Right Edge Feather Fades */}
-      <div className="absolute left-0 top-0 bottom-0 w-24 sm:w-40 bg-gradient-to-r from-[#070605] to-transparent z-10 pointer-events-none" />
-      <div className="absolute right-0 top-0 bottom-0 w-24 sm:w-40 bg-gradient-to-l from-[#070605] to-transparent z-10 pointer-events-none" />
+      <div
+        className={`absolute left-0 top-0 bottom-0 w-24 sm:w-40 bg-gradient-to-r to-transparent z-10 pointer-events-none ${
+          isDay ? 'from-[#FFFFFF]' : 'from-[#0D1119]'
+        }`}
+      />
+      <div
+        className={`absolute right-0 top-0 bottom-0 w-24 sm:w-40 bg-gradient-to-l to-transparent z-10 pointer-events-none ${
+          isDay ? 'from-[#FFFFFF]' : 'from-[#0D1119]'
+        }`}
+      />
 
       {/* Marquee Track */}
       <div className="animate-marquee flex items-center gap-8 sm:gap-12">
@@ -36,16 +51,16 @@ export const ClientLogoMarquee: React.FC = () => {
           return (
             <div
               key={idx}
-              className="flex items-center gap-3 px-4 py-2 rounded-xl bg-white/[0.03] border border-white/5 hover:border-amber-400/30 hover:bg-amber-500/[0.05] transition-all duration-300 group cursor-default shrink-0"
+              className="flex items-center gap-3 px-4 py-2 rounded-xl tk-surface border border-[var(--border-subtle)] hover:border-amber-500/40 transition-all duration-300 group cursor-default shrink-0"
             >
-              <div className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 group-hover:scale-110 transition-transform">
+              <div className="w-8 h-8 rounded-lg tk-badge-amber flex items-center justify-center group-hover:scale-110 transition-transform">
                 <Icon className="w-4 h-4" />
               </div>
               <div className="flex flex-col">
-                <span className="font-grotesk font-bold tracking-wider text-xs sm:text-sm text-neutral-200 group-hover:text-amber-200 transition-colors uppercase">
+                <span className="font-grotesk font-bold tracking-wider text-xs sm:text-sm tk-text group-hover:tk-amber transition-colors uppercase">
                   {item.name}
                 </span>
-                <span className="text-[10px] font-mono text-neutral-400 tracking-wider">
+                <span className="text-[11px] font-mono tk-text-2 tracking-wider">
                   {item.category}
                 </span>
               </div>

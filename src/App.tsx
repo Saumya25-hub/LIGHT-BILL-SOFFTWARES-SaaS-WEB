@@ -14,9 +14,23 @@ import { DeveloperPolicyPage } from './pages/DeveloperPolicyPage';
 import { DeveloperRegistrationPage } from './pages/DeveloperRegistrationPage';
 import { MultiCounterPage } from './pages/MultiCounterPage';
 import { RestaurantHotelPage } from './pages/RestaurantHotelPage';
+import { InventoryProPage } from './pages/InventoryProPage';
 import { CosmicWarpSplash } from './components/cinema/CosmicWarpSplash';
 import { LuxuryCustomCursor } from './components/ui/LuxuryCustomCursor';
 import { siteConfig } from './config/siteConfig';
+
+export type SiteTheme = 'day' | 'night';
+
+function getInitialSiteTheme(): SiteTheme {
+  try {
+    const param = new URLSearchParams(window.location.search).get('theme')?.toLowerCase();
+    if (param === 'day' || param === 'night') return param;
+    const saved = localStorage.getItem('sb-theme') ?? localStorage.getItem('signatures_hero_theme');
+    return saved === 'day' ? 'day' : 'night';
+  } catch {
+    return 'night';
+  }
+}
 
 export function App() {
   const getInitialPath = () => {
@@ -30,6 +44,46 @@ export function App() {
   const [currentPath, setCurrentPath] = useState<string>(getInitialPath);
   const [isWarping, setIsWarping] = useState(false);
   const [warpTarget, setWarpTarget] = useState<string>('/demo');
+  const [heroTheme, setHeroTheme] = useState<SiteTheme>(getInitialSiteTheme);
+
+  const setHeroThemeMode = (next: SiteTheme) => {
+    setHeroTheme(next);
+    try {
+      localStorage.setItem('sb-theme', next);
+    } catch {
+      // Ignore storage errors
+    }
+  };
+
+  const toggleHeroTheme = () => {
+    setHeroTheme((prev) => {
+      const next: SiteTheme = prev === 'day' ? 'night' : 'day';
+      try {
+        localStorage.setItem('sb-theme', next);
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
+  };
+
+  // Global Day / Night theme synchronization across html, body, and meta theme-color
+  useEffect(() => {
+    const root = document.documentElement;
+    root.dataset.theme = heroTheme;
+    root.classList.toggle('theme-day', heroTheme === 'day');
+    root.classList.toggle('theme-night', heroTheme === 'night');
+    root.style.colorScheme = heroTheme === 'day' ? 'light' : 'dark';
+
+    document.body.dataset.theme = heroTheme;
+    document.body.classList.toggle('theme-day', heroTheme === 'day');
+    document.body.classList.toggle('theme-night', heroTheme === 'night');
+
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', heroTheme === 'day' ? '#F8FAFC' : '#07080B');
+    }
+  }, [heroTheme]);
 
   const triggerWarpToDemo = (target = '/demo') => {
     setWarpTarget(target);
@@ -72,6 +126,9 @@ export function App() {
       '/onyx-gym': 'ONYX GYM — Elite Fitness & Athletic Club OS | STOMS',
       '/gym': 'ONYX GYM — Elite Fitness & Athletic Club OS | STOMS',
       '/onyx': 'ONYX GYM — Elite Fitness & Athletic Club OS | STOMS',
+      '/inventory-pro': 'Inventory Pro — Warehouse, Barcode & Multi-Godown ERP | STOMS',
+      '/inventory': 'Inventory Pro — Warehouse, Barcode & Multi-Godown ERP | STOMS',
+      '/warehouse': 'Inventory Pro — Warehouse, Barcode & Multi-Godown ERP | STOMS',
       '/developer-policy': 'Developer Policy & Engineering Standards — STOMS',
       '/policy': 'Company Engineering & Code Policy — STOMS',
       '/engineering-policy': 'Engineering Standards & IP Protection — STOMS',
@@ -93,35 +150,39 @@ export function App() {
     switch (currentPath) {
       case '/':
         return (
-          <HomePage 
-            onNavigate={handleNavigate} 
-            onLaunchDemo={() => triggerWarpToDemo('/demo')} 
+          <HomePage
+            onNavigate={handleNavigate}
+            onLaunchDemo={() => triggerWarpToDemo('/demo')}
+            heroTheme={heroTheme}
+            onToggleHeroTheme={toggleHeroTheme}
+            onSetHeroTheme={setHeroThemeMode}
           />
         );
       case '/product':
         return (
-          <ProductPage 
-            onNavigate={handleNavigate} 
-            onLaunchDemo={() => triggerWarpToDemo('/demo')} 
+          <ProductPage
+            onNavigate={handleNavigate}
+            onLaunchDemo={() => triggerWarpToDemo('/demo')}
+            heroTheme={heroTheme}
           />
         );
       case '/pricing':
-        return <PricingPage onNavigate={handleNavigate} />;
+        return <PricingPage onNavigate={handleNavigate} heroTheme={heroTheme} />;
       case '/demo':
-        return <DemoPage onNavigate={handleNavigate} />;
+        return <DemoPage onNavigate={handleNavigate} heroTheme={heroTheme} />;
       case '/download':
-        return <DownloadPage onNavigate={handleNavigate} />;
+        return <DownloadPage onNavigate={handleNavigate} heroTheme={heroTheme} />;
       case '/about':
-        return <AboutPage onNavigate={handleNavigate} />;
+        return <AboutPage onNavigate={handleNavigate} heroTheme={heroTheme} />;
       case '/support':
-        return <SupportPage onNavigate={handleNavigate} />;
+        return <SupportPage onNavigate={handleNavigate} heroTheme={heroTheme} />;
       case '/multi-counter':
       case '/dual-counter':
       case '/multi-pc':
         return (
-          <MultiCounterPage 
-            onNavigate={handleNavigate} 
-            onLaunchDemo={() => triggerWarpToDemo('/demo')} 
+          <MultiCounterPage
+            onNavigate={handleNavigate}
+            onLaunchDemo={() => triggerWarpToDemo('/demo')}
           />
         );
       case '/restaurant':
@@ -129,34 +190,59 @@ export function App() {
       case '/restaurant-pos':
       case '/hotel-restaurant':
         return (
-          <RestaurantHotelPage 
-            onNavigate={handleNavigate} 
-            onLaunchDemo={() => triggerWarpToDemo('/demo')} 
+          <RestaurantHotelPage
+            onNavigate={handleNavigate}
+            onLaunchDemo={() => triggerWarpToDemo('/demo')}
           />
         );
       case '/privacy':
-        return <PrivacyPage onNavigate={handleNavigate} />;
+        return <PrivacyPage onNavigate={handleNavigate} heroTheme={heroTheme} />;
       case '/8pm':
-        return <EightPmPoolPage onNavigate={handleNavigate} />;
+        return (
+          <EightPmPoolPage
+            onNavigate={handleNavigate}
+            heroTheme={heroTheme}
+            onToggleHeroTheme={toggleHeroTheme}
+          />
+        );
       case '/onyx-gym':
       case '/gym':
       case '/onyx':
-        return <OnyxGymPage onNavigate={handleNavigate} />;
+        return (
+          <OnyxGymPage
+            onNavigate={handleNavigate}
+            heroTheme={heroTheme}
+            onToggleHeroTheme={toggleHeroTheme}
+          />
+        );
+      case '/inventory-pro':
+      case '/inventory':
+      case '/warehouse':
+        return (
+          <InventoryProPage
+            onNavigate={handleNavigate}
+            onLaunchDemo={() => triggerWarpToDemo('/demo')}
+            heroTheme={heroTheme}
+          />
+        );
       case '/developer-policy':
       case '/policy':
       case '/engineering-policy':
       case '/company-policy':
-        return <DeveloperPolicyPage onNavigate={handleNavigate} />;
+        return <DeveloperPolicyPage onNavigate={handleNavigate} heroTheme={heroTheme} />;
       case '/developer-registration':
       case '/join-team':
       case '/apply':
       case '/careers':
-        return <DeveloperRegistrationPage onNavigate={handleNavigate} />;
+        return <DeveloperRegistrationPage onNavigate={handleNavigate} heroTheme={heroTheme} />;
       default:
         return (
-          <HomePage 
-            onNavigate={handleNavigate} 
-            onLaunchDemo={() => triggerWarpToDemo('/demo')} 
+          <HomePage
+            onNavigate={handleNavigate}
+            onLaunchDemo={() => triggerWarpToDemo('/demo')}
+            heroTheme={heroTheme}
+            onToggleHeroTheme={toggleHeroTheme}
+            onSetHeroTheme={setHeroThemeMode}
           />
         );
     }
@@ -167,7 +253,13 @@ export function App() {
       {/* Awwwards-grade Luxury Fluid Magnetic Custom Cursor */}
       <LuxuryCustomCursor />
 
-      <Layout currentPath={currentPath} onNavigate={handleNavigate}>
+      <Layout
+        currentPath={currentPath}
+        onNavigate={handleNavigate}
+        onLaunchDemo={() => triggerWarpToDemo('/demo')}
+        heroTheme={heroTheme}
+        onToggleHeroTheme={toggleHeroTheme}
+      >
         {renderCurrentPage()}
       </Layout>
 

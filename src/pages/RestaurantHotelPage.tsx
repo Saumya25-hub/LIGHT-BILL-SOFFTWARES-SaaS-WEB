@@ -26,6 +26,8 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { Button } from '../components/ui/Button';
+import { Spatial3DCard } from '../components/ui/Spatial3DCard';
+import { RevealSection } from '../components/ui/RevealSection';
 import { RestaurantEcosystemSimulator } from '../components/restaurant/RestaurantEcosystemSimulator';
 
 export interface RestaurantHotelPageProps {
@@ -174,634 +176,475 @@ export const RestaurantHotelPage: React.FC<RestaurantHotelPageProps> = ({
   ];
 
   return (
-    <div className="w-full bg-slate-50 text-slate-900 pb-24 font-sans selection:bg-sky-500 selection:text-white">
-      {/* Subtle Ambient Sky Glows */}
+    <div className="w-full tk-text pb-24 font-sans selection:bg-amber-500 selection:text-black">
       <div className="relative overflow-hidden">
-        <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[900px] h-[450px] bg-gradient-to-b from-sky-200/40 via-blue-100/20 to-transparent blur-[120px] pointer-events-none" />
+        {/* 1. HERO SECTION */}
+        <RevealSection>
+          <section className="relative pt-10 pb-14 sm:pt-16 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
+            <div className="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full tk-badge-sky text-xs font-mono font-semibold tracking-wide mb-6">
+              <Sparkles className="w-4 h-4 tk-sky animate-pulse" />
+              <span>STOMS SBV1 • Restaurant &amp; Hotel Ecosystem OS</span>
+              <span className="tk-muted" aria-hidden="true">•</span>
+              <span className="tk-green font-bold">100% Offline LAN Sync</span>
+            </div>
 
-        {/* ======================================================== */}
-        {/* 1. HERO SECTION                                          */}
-        {/* ======================================================== */}
-        <section className="relative pt-12 pb-14 sm:pt-20 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
-          {/* Top Status Pill */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-sky-800 text-xs font-semibold tracking-wide mb-6 shadow-xs">
-            <Sparkles className="w-4 h-4 text-sky-600 animate-pulse" />
-            <span>STOMS SBV1 • Restaurant &amp; Hotel Ecosystem OS</span>
-            <span className="text-slate-300">•</span>
-            <span className="text-emerald-700 font-bold">100% Offline LAN Sync</span>
-          </div>
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-grotesk font-black tk-text tracking-tight leading-[1.08] uppercase mb-6">
+              1 Restaurant Floor. <br />
+              <span className="tk-gold-grad">
+                3 Perfectly Synchronized Screens.
+              </span>
+            </h1>
 
-          {/* Main Title */}
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.12] mb-6">
-            1 Restaurant Floor. <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-600 via-blue-700 to-indigo-700">
-              3 Perfectly Synchronized Screens.
-            </span>
-          </h1>
+            <p className="max-w-3xl mx-auto text-sm sm:text-lg tk-text-2 leading-relaxed mb-8 font-normal">
+              Equip your dining room with an intelligent real-time network. Waiters punch on{' '}
+              <span className="tk-sky font-semibold">Android mobile phones</span>, chefs cook from a live{' '}
+              <span className="tk-amber font-semibold">Kitchen Display Screen (KDS)</span>, and cashiers settle
+              bills on the <span className="tk-green font-semibold">Windows PC Monitor</span>—all synchronized
+              over local Wi-Fi in under 18 milliseconds.
+            </p>
 
-          {/* Subtitle */}
-          <p className="max-w-3xl mx-auto text-base sm:text-xl text-slate-600 leading-relaxed mb-8 font-normal">
-            Equip your dining room with an intelligent real-time network. Waiters punch on{' '}
-            <span className="text-sky-700 font-semibold">Android mobile phones</span>, chefs cook from a live{' '}
-            <span className="text-amber-700 font-semibold">Kitchen Display Screen (KDS)</span>, and cashiers settle
-            bills on the <span className="text-emerald-700 font-semibold">Windows PC Monitor</span>—all synchronized
-            over local Wi-Fi in under 18 milliseconds.
-          </p>
-
-          {/* Action CTAs */}
-          <div className="flex flex-wrap items-center justify-center gap-4 mb-12">
-            <Button
-              size="lg"
-              variant="primary"
-              onClick={() => onNavigate('/download')}
-              className="flex items-center gap-2 shadow-lg shadow-sky-600/25 px-8 py-3.5 text-sm font-bold bg-sky-600 hover:bg-sky-700 text-white rounded-xl cursor-pointer"
-            >
-              <UtensilsCrossed className="w-4 h-4 text-sky-100" />
-              <span>Download 35-Day Free Trial</span>
-              <ArrowRight className="w-4 h-4" />
-            </Button>
-
-            <a
-              href="/docs/Signatures_Bill_Restaurant_Hotel_OS_Guide.pdf"
-              download
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 shadow-xs hover:border-slate-400 transition-all cursor-pointer"
-            >
-              <FileText className="w-4 h-4 text-sky-600" />
-              <span>Download System Guide (PDF)</span>
-            </a>
-
-            {onLaunchDemo && (
-              <Button
-                size="lg"
-                variant="outline"
-                onClick={onLaunchDemo}
-                className="flex items-center gap-2 px-6 py-3.5 text-sm font-semibold rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 shadow-xs cursor-pointer"
-              >
-                <Zap className="w-4 h-4 text-amber-500" />
-                <span>Launch Interactive Demo</span>
+            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-12">
+              <Button size="lg" variant="gold" onClick={() => onNavigate('/download')}>
+                <UtensilsCrossed className="w-4 h-4" />
+                <span>Download 35-Day Free Trial</span>
+                <ArrowRight className="w-4 h-4" />
               </Button>
-            )}
-          </div>
 
-          {/* Key Metrics Strip */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto text-left">
-            <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs">
-              <div className="flex items-center gap-2 text-sky-600 mb-1">
-                <Zap className="w-4 h-4" />
-                <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-500">Sync Speed</span>
-              </div>
-              <div className="text-2xl font-black text-slate-900">&lt; 18 ms</div>
-              <div className="text-xs text-slate-500 mt-0.5">Instant local LAN packets</div>
+              <a
+                href="/docs/Signatures_Bill_Restaurant_Hotel_OS_Guide.pdf"
+                download
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3.5 text-xs sm:text-sm font-grotesk font-bold rounded-full tk-btn-secondary transition-all cursor-pointer"
+              >
+                <FileText className="w-4 h-4 tk-sky" />
+                <span>Download System Guide (PDF)</span>
+              </a>
+
+              {onLaunchDemo && (
+                <Button size="lg" variant="secondary" onClick={onLaunchDemo}>
+                  <Zap className="w-4 h-4 tk-amber" />
+                  <span>Launch Interactive Demo</span>
+                </Button>
+              )}
             </div>
 
-            <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs">
-              <div className="flex items-center gap-2 text-emerald-600 mb-1">
-                <Wifi className="w-4 h-4" />
-                <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-500">Internet Req.</span>
-              </div>
-              <div className="text-2xl font-black text-slate-900">0% Needed</div>
-              <div className="text-xs text-slate-500 mt-0.5">Operates 100% offline</div>
+            {/* Key Metrics Strip */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto text-left">
+              {[
+                { icon: Zap, color: 'tk-sky', label: 'Sync Speed', val: '< 18 ms', sub: 'Instant local LAN packets', accent: 'sky' as const },
+                { icon: Wifi, color: 'tk-green', label: 'Internet Req.', val: '0% Needed', sub: 'Operates 100% offline', accent: 'emerald' as const },
+                { icon: Receipt, color: 'tk-amber', label: 'Cloud Rent', val: '₹0 / mo', sub: 'One-time ownership', accent: 'amber' as const },
+                { icon: ShieldCheck, color: 'tk-indigo', label: 'Data Privacy', val: 'Zero Trust', sub: 'Encrypted inside venue', accent: 'indigo' as const },
+              ].map((m, idx) => {
+                const Icon = m.icon;
+                return (
+                  <Spatial3DCard key={idx} accent={m.accent} className="p-4 sm:p-5 tk-surface">
+                    <div className={`flex items-center gap-2 ${m.color} mb-1.5`}>
+                      <Icon className="w-4 h-4" />
+                      <span className="text-[11px] font-mono font-bold uppercase tracking-wider tk-muted">{m.label}</span>
+                    </div>
+                    <div className="text-xl sm:text-2xl font-grotesk font-black tk-text">{m.val}</div>
+                    <div className="text-xs tk-muted mt-0.5">{m.sub}</div>
+                  </Spatial3DCard>
+                );
+              })}
+            </div>
+          </section>
+        </RevealSection>
+
+        {/* 2. INTERACTIVE 3-DEVICE SIMULATOR */}
+        <RevealSection delayMs={60}>
+          <section className="py-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div className="text-center max-w-3xl mx-auto mb-8">
+              <span className="text-xs font-mono font-bold tracking-widest tk-badge-sky uppercase px-3.5 py-1 rounded-full inline-block">
+                INTERACTIVE 3-SCREEN SYSTEM EXPERIENCE
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-grotesk font-black tk-text mt-3 uppercase">
+                Watch an Order Travel Across the Dining Room
+              </h2>
+              <p className="tk-text-2 text-sm sm:text-base mt-2">
+                From the instant a server enters customer preferences at the table to kitchen preparation and cashier settlement.
+              </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs">
-              <div className="flex items-center gap-2 text-amber-600 mb-1">
-                <Receipt className="w-4 h-4" />
-                <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-500">Cloud Rent</span>
-              </div>
-              <div className="text-2xl font-black text-slate-900">₹0 / month</div>
-              <div className="text-xs text-slate-500 mt-0.5">One-time license ownership</div>
+            <RestaurantEcosystemSimulator />
+          </section>
+        </RevealSection>
+
+        {/* 3. THREE-DEVICE BREAKDOWN */}
+        <RevealSection delayMs={100}>
+          <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div className="text-center max-w-2xl mx-auto mb-12">
+              <span className="text-xs font-mono font-bold tracking-widest tk-green uppercase">
+                THE 3 PILLARS OF RESTAURANT SPEED
+              </span>
+              <h2 className="text-3xl font-grotesk font-black tk-text mt-2 uppercase">
+                Engineered Specifically for Food &amp; Beverage
+              </h2>
+              <p className="tk-text-2 text-sm sm:text-base mt-2">
+                Every screen has a dedicated purpose designed to remove dining room bottlenecks.
+              </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs">
-              <div className="flex items-center gap-2 text-indigo-600 mb-1">
-                <ShieldCheck className="w-4 h-4" />
-                <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-500">Data Privacy</span>
-              </div>
-              <div className="text-2xl font-black text-slate-900">Zero Trust</div>
-              <div className="text-xs text-slate-500 mt-0.5">Encrypted inside restaurant</div>
-            </div>
-          </div>
-        </section>
-
-        {/* ======================================================== */}
-        {/* 2. FLAGSHIP INTERACTIVE 3-DEVICE SIMULATOR               */}
-        {/* ======================================================== */}
-        <section className="py-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-          <div className="text-center max-w-3xl mx-auto mb-8">
-            <span className="text-xs font-mono font-bold tracking-widest text-sky-700 uppercase bg-sky-100/80 border border-sky-300 px-3 py-1 rounded-full">
-              INTERACTIVE 3-SCREEN SYSTEM EXPERIENCE
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3">
-              Watch an Order Travel Across the Dining Room
-            </h2>
-            <p className="text-slate-600 text-sm sm:text-base mt-2">
-              From the instant a server enters customer preferences at the table to kitchen preparation and cashier settlement.
-              Step through the stages below or let it auto-play.
-            </p>
-          </div>
-
-          {/* Embedded High-Fidelity Simulator */}
-          <RestaurantEcosystemSimulator />
-        </section>
-
-        {/* ======================================================== */}
-        {/* 3. THREE-DEVICE BREAKDOWN (PC + MOBILE + KDS)            */}
-        {/* ======================================================== */}
-        <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-mono font-bold tracking-widest text-emerald-700 uppercase">
-              THE 3 PILLARS OF RESTAURANT SPEED
-            </span>
-            <h2 className="text-3xl font-extrabold text-slate-900 mt-2">
-              Engineered Specifically for Food &amp; Beverage
-            </h2>
-            <p className="text-slate-600 text-sm sm:text-base mt-2">
-              Every screen has a dedicated purpose designed to remove dining room bottlenecks.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {/* Screen 1: Mobile Waiter App */}
-            <div className="group rounded-3xl bg-white border border-slate-200/90 p-8 shadow-sm hover:shadow-xl hover:border-sky-400 transition-all flex flex-col justify-between">
-              <div>
-                <div className="w-14 h-14 rounded-2xl bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-600 mb-6 group-hover:scale-105 transition-transform">
-                  <Smartphone className="w-7 h-7" />
-                </div>
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 border border-sky-200">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+              {/* Screen 1 */}
+              <Spatial3DCard accent="sky" className="p-7 sm:p-8 flex flex-col justify-between">
+                <div>
+                  <div className="w-14 h-14 rounded-2xl tk-badge-sky flex items-center justify-center mb-6">
+                    <Smartphone className="w-7 h-7" />
+                  </div>
+                  <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full tk-badge-sky inline-block mb-3">
                     Device 1 • Floor Staff
                   </span>
+                  <h3 className="text-xl font-grotesk font-bold tk-text mb-3">Android Waiter App</h3>
+                  <p className="text-[13px] sm:text-sm tk-text-2 leading-relaxed mb-6">
+                    Equip your floor team with the mobile app on standard Android phones. Waiters browse dishes, customize cooking notes, and punch orders directly at tables.
+                  </p>
+                  <ul className="space-y-2.5 text-[13px] tk-text-2">
+                    {[
+                      'Visual floor map with live vacant/occupied tables',
+                      'Instant KOT punching with course & cooking notes',
+                      'Works offline with automatic outbox delivery',
+                      'Haptic vibration alert when dishes are ready',
+                    ].map((t, i) => (
+                      <li key={i} className="flex items-center gap-2">
+                        <CheckCircle2 className="w-4 h-4 tk-sky shrink-0" />
+                        <span>{t}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-3">Android Waiter App</h3>
-                <p className="text-sm text-slate-600 leading-relaxed mb-6">
-                  Equip your floor team with the mobile app on standard budget Android phones. Waiters browse dishes with live
-                  photos, customize food specifications, and punch orders directly at customer tables without running back and
-                  forth.
-                </p>
-
-                <ul className="space-y-2.5 text-xs text-slate-700">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-sky-600 shrink-0" />
-                    <span>Visual floor map with live vacant/occupied tables</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-sky-600 shrink-0" />
-                    <span>Instant KOT punching with course &amp; cooking notes</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-sky-600 shrink-0" />
-                    <span>Works offline with automatic outbox delivery</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-sky-600 shrink-0" />
-                    <span>Haptic vibration alert when dishes are ready</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="mt-8 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-                <span>Runs on Android 8.0+</span>
-                <span className="text-sky-700 font-bold">Zero per-waiter fee</span>
-              </div>
-            </div>
-
-            {/* Screen 2: KDS Kitchen Display */}
-            <div className="group rounded-3xl bg-white border border-slate-200/90 p-8 shadow-sm hover:shadow-xl hover:border-amber-400 transition-all flex flex-col justify-between">
-              <div>
-                <div className="w-14 h-14 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 mb-6 group-hover:scale-105 transition-transform">
-                  <ChefHat className="w-7 h-7" />
+                <div className="mt-8 pt-4 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs tk-muted font-mono">
+                  <span>Android 8.0+</span>
+                  <span className="tk-sky font-bold">Zero per-waiter fee</span>
                 </div>
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+              </Spatial3DCard>
+
+              {/* Screen 2 */}
+              <Spatial3DCard accent="amber" className="p-7 sm:p-8 flex flex-col justify-between">
+                <div>
+                  <div className="w-14 h-14 rounded-2xl tk-badge-amber flex items-center justify-center mb-6">
+                    <ChefHat className="w-7 h-7" />
+                  </div>
+                  <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full tk-badge-amber inline-block mb-3">
                     Device 2 • Head Chef &amp; Line
                   </span>
+                  <h3 className="text-xl font-grotesk font-bold tk-text mb-3">Kitchen Display (KDS)</h3>
+                  <p className="text-[13px] sm:text-sm tk-text-2 leading-relaxed mb-6">
+                    Eliminate lost, greased paper slips. Orders flash in real-time on a kitchen monitor with clear item quantities, special instructions, and color-coded timers.
+                  </p>
+                  <ul className="space-y-2.5 text-[13px] tk-text-2">
+                    {[
+                      'High-contrast cards readable across hot kitchens',
+                      'Audible chime for incoming new tickets',
+                      'One-touch "Item Ready" notifies waiter phone',
+                      'Station routing (Kitchen, Bar, Grill, Bakery)',
+                    ].map((t, i) => (
+                      <li key={i} className="flex items-center gap-2">
+                        <CheckCircle2 className="w-4 h-4 tk-amber shrink-0" />
+                        <span>{t}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-3">Kitchen Display (KDS)</h3>
-                <p className="text-sm text-slate-600 leading-relaxed mb-6">
-                  Eliminate lost, greased, and unreadable paper order slips. Orders flash in real-time on a large kitchen monitor
-                  with clear item quantities, guest special instructions, and color-coded timers to prevent delayed food service.
-                </p>
-
-                <ul className="space-y-2.5 text-xs text-slate-700">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-amber-600 shrink-0" />
-                    <span>High-contrast cards readable across hot kitchens</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-amber-600 shrink-0" />
-                    <span>Audible chime for incoming new tickets</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-amber-600 shrink-0" />
-                    <span>One-touch "Item Ready" notifies waiter phone</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-amber-600 shrink-0" />
-                    <span>Station routing (Kitchen, Bar, Grill, Bakery)</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="mt-8 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-                <span>Runs on any TV or Tablet</span>
-                <span className="text-amber-700 font-bold">Paperless kitchen</span>
-              </div>
-            </div>
-
-            {/* Screen 3: Desktop POS Counter */}
-            <div className="group rounded-3xl bg-white border border-slate-200/90 p-8 shadow-sm hover:shadow-xl hover:border-emerald-400 transition-all flex flex-col justify-between">
-              <div>
-                <div className="w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 mb-6 group-hover:scale-105 transition-transform">
-                  <Monitor className="w-7 h-7" />
+                <div className="mt-8 pt-4 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs tk-muted font-mono">
+                  <span>Any TV or Tablet</span>
+                  <span className="tk-amber font-bold">Paperless kitchen</span>
                 </div>
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
+              </Spatial3DCard>
+
+              {/* Screen 3 */}
+              <Spatial3DCard accent="emerald" className="p-7 sm:p-8 flex flex-col justify-between">
+                <div>
+                  <div className="w-14 h-14 rounded-2xl tk-badge-green flex items-center justify-center mb-6">
+                    <Monitor className="w-7 h-7" />
+                  </div>
+                  <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full tk-badge-green inline-block mb-3">
                     Device 3 • Cashier &amp; Manager
                   </span>
+                  <h3 className="text-xl font-grotesk font-bold tk-text mb-3">Windows POS Counter</h3>
+                  <p className="text-[13px] sm:text-sm tk-text-2 leading-relaxed mb-6">
+                    The central brain of your restaurant. Monitor live floor activity, authorize staff with zero-trust security, print thermal bills, and audit daily sales.
+                  </p>
+                  <ul className="space-y-2.5 text-[13px] tk-text-2">
+                    {[
+                      'Complete table overview (Available, KOT, Billed)',
+                      'Dynamic UPI QR code on bill or display',
+                      'Table shifting, bill splitting & discount rules',
+                      'Perpetual local SQLite data security',
+                    ].map((t, i) => (
+                      <li key={i} className="flex items-center gap-2">
+                        <CheckCircle2 className="w-4 h-4 tk-green shrink-0" />
+                        <span>{t}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-3">Windows POS Counter</h3>
-                <p className="text-sm text-slate-600 leading-relaxed mb-6">
-                  The central brain of your restaurant. Monitor live floor activity, authorize employee access with zero-trust
-                  encryption, print thermal bills, accept split payments, and audit daily sales without external cloud latency.
-                </p>
-
-                <ul className="space-y-2.5 text-xs text-slate-700">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span>Complete table overview (Available, KOT, Billed)</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span>Dynamic UPI QR code on bill or customer display</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span>Table shifting, bill splitting, and discount rules</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span>Perpetual local SQLite data security</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="mt-8 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-                <span>Windows 10 / 11 PC</span>
-                <span className="text-emerald-700 font-bold">Master SQLite Hub</span>
-              </div>
+                <div className="mt-8 pt-4 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs tk-muted font-mono">
+                  <span>Windows 10 / 11 PC</span>
+                  <span className="tk-green font-bold">Master SQLite Hub</span>
+                </div>
+              </Spatial3DCard>
             </div>
-          </div>
-        </section>
+          </section>
+        </RevealSection>
 
-        {/* ======================================================== */}
-        {/* 4. STEP-BY-STEP LIVE ORDER FLOW WORKFLOW                 */}
-        {/* ======================================================== */}
-        <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-xs font-mono font-bold tracking-widest text-indigo-700 uppercase">
-              ORDER LIFECYCLE
-            </span>
-            <h2 className="text-3xl font-extrabold text-slate-900 mt-2">
-              From Dining Table to Kitchen Line to Cashier
-            </h2>
-            <p className="text-slate-600 text-sm sm:text-base mt-2">
-              Explore how each terminal interacts during peak dining rush hours.
-            </p>
-          </div>
+        {/* 4. STEP-BY-STEP WORKFLOW */}
+        <RevealSection delayMs={140}>
+          <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div className="text-center max-w-2xl mx-auto mb-10">
+              <span className="text-xs font-mono font-bold tracking-widest tk-amber uppercase">
+                ORDER LIFECYCLE
+              </span>
+              <h2 className="text-3xl font-grotesk font-black tk-text mt-2 uppercase">
+                From Dining Table to Kitchen Line to Cashier
+              </h2>
+              <p className="tk-text-2 text-sm sm:text-base mt-2">
+                Explore how each terminal interacts during peak dining rush hours.
+              </p>
+            </div>
 
-          {/* Workflow Interactive Tabs */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
-            {workflowSteps.map((step) => {
-              const Icon = step.icon;
-              const isActive = activeWorkflowTab === step.id;
-              return (
-                <button
-                  key={step.id}
-                  onClick={() => setActiveWorkflowTab(step.id)}
-                  className={`p-4 rounded-2xl text-left transition-all border cursor-pointer select-none ${
-                    isActive
-                      ? 'bg-white border-sky-500 shadow-md ring-2 ring-sky-500/10'
-                      : 'bg-white/70 border-slate-200 hover:bg-white text-slate-600'
-                  }`}
-                >
-                  <div className="flex items-center justify-between mb-2">
-                    <Icon className={`w-5 h-5 ${isActive ? 'text-sky-600' : 'text-slate-400'}`} />
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-bold">
-                      Step {step.id + 1}
-                    </span>
-                  </div>
-                  <div className={`text-sm font-bold ${isActive ? 'text-slate-900' : 'text-slate-600'}`}>
-                    {step.title.split('. ')[1]}
-                  </div>
-                  <div className="text-xs text-slate-500 mt-0.5">{step.badge}</div>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Active Step Deep-Dive Card */}
-          {(() => {
-            const step = workflowSteps[activeWorkflowTab];
-            const Icon = step.icon;
-            return (
-              <div className="rounded-3xl bg-white border border-slate-200/90 p-8 sm:p-12 shadow-md relative overflow-hidden">
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
-                  <div className="lg:col-span-2 space-y-4">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-800 text-xs font-semibold">
-                      <Icon className="w-3.5 h-3.5 text-sky-600" />
-                      <span>{step.device}</span>
-                    </div>
-
-                    <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900">{step.title}</h3>
-
-                    <p className="text-slate-600 text-base leading-relaxed">{step.description}</p>
-
-                    <div className="pt-2 space-y-2.5">
-                      {step.specs.map((spec, i) => (
-                        <div key={i} className="flex items-center gap-3 text-sm text-slate-700">
-                          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                          <span>{spec}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="rounded-2xl bg-slate-50 border border-slate-200 p-6 flex flex-col items-center justify-center text-center space-y-4">
-                    <div className="w-16 h-16 rounded-2xl bg-sky-100 border border-sky-300 flex items-center justify-center text-sky-600 shadow-xs">
-                      <Icon className="w-8 h-8" />
-                    </div>
-                    <div>
-                      <div className="text-xs font-mono text-slate-500 uppercase tracking-widest font-bold">Target Latency</div>
-                      <div className="text-3xl font-black text-emerald-600 mt-1">&lt; 18ms</div>
-                      <div className="text-xs text-slate-500 mt-0.5">Zero cloud route required</div>
-                    </div>
-                    <div className="w-full pt-4 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600">
-                      <span>Status</span>
-                      <span className="text-emerald-700 font-bold flex items-center gap-1.5">
-                        <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                        Active LAN Link
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+              {workflowSteps.map((step) => {
+                const Icon = step.icon;
+                const isActive = activeWorkflowTab === step.id;
+                return (
+                  <button
+                    key={step.id}
+                    onClick={() => setActiveWorkflowTab(step.id)}
+                    className={`p-4 rounded-2xl text-left transition-all border cursor-pointer select-none ${
+                      isActive
+                        ? 'tk-surface border-amber-500/80 shadow-[0_0_25px_rgba(245,158,11,0.2)]'
+                        : 'tk-pill border-[var(--border-subtle)] hover:border-[var(--border-strong)] tk-text-2'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between mb-2">
+                      <Icon className={`w-5 h-5 ${isActive ? 'tk-amber' : 'tk-muted'}`} />
+                      <span className="text-[11px] font-mono px-2 py-0.5 rounded-full tk-pill border border-[var(--border-subtle)] tk-text-2 font-bold">
+                        Step {step.id + 1}
                       </span>
                     </div>
-                  </div>
-                </div>
-              </div>
-            );
-          })()}
-        </section>
-
-        {/* ======================================================== */}
-        {/* 5. ARCHITECTURAL COMPARISON: LOCAL LAN VS CLOUD POS       */}
-        {/* ======================================================== */}
-        <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-          <div className="text-center max-w-3xl mx-auto mb-12">
-            <span className="text-xs font-mono font-bold tracking-widest text-sky-700 uppercase">
-              THE HARD TRUTH ABOUT RESTAURANT SOFTWARE
-            </span>
-            <h2 className="text-3xl font-extrabold text-slate-900 mt-2">
-              Why Cloud-Only POS Systems Fail at 8:30 PM
-            </h2>
-            <p className="text-slate-600 text-sm sm:text-base mt-2">
-              When Friday night dinner rush hits and tables are full, you cannot afford a 3-second lag on every single dish or a
-              complete shutdown when the street broadband fiber cable is cut.
-            </p>
-          </div>
-
-          <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-md">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm border-collapse">
-                <thead>
-                  <tr className="border-b border-slate-200 bg-slate-50 text-xs font-bold text-slate-600 uppercase tracking-wider">
-                    <th className="py-4 px-6">Operational Metric</th>
-                    <th className="py-4 px-6 text-rose-600">Typical Cloud-Based POS</th>
-                    <th className="py-4 px-6 text-emerald-700 bg-emerald-50/60">STOMS SBV1 Restaurant OS</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
-                  {comparisonRows.map((row, index) => (
-                    <tr key={index} className="hover:bg-slate-50/80 transition-colors">
-                      <td className="py-4 px-6 font-semibold text-slate-900">
-                        {row.feature}
-                      </td>
-                      <td className="py-4 px-6 text-slate-600">
-                        <div className="flex items-start gap-2">
-                          <X className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
-                          <span>{row.cloud}</span>
-                        </div>
-                      </td>
-                      <td className="py-4 px-6 text-slate-900 font-medium bg-emerald-50/30">
-                        <div className="flex items-start gap-2">
-                          <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                          <span className="text-emerald-950 font-semibold">{row.signatures}</span>
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        {/* ======================================================== */}
-        {/* 6. ADVANCED HOSPITALITY FEATURES                         */}
-        {/* ======================================================== */}
-        <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-mono font-bold tracking-widest text-amber-700 uppercase">
-              BUILT FOR REAL HOSPITALITY ENVIRONMENTS
-            </span>
-            <h2 className="text-3xl font-extrabold text-slate-900 mt-2">
-              Ready for the Chaos of a Busy Dining Floor
-            </h2>
-            <p className="text-slate-600 text-sm sm:text-base mt-2">
-              Sophisticated restaurant workflows handled smoothly with zero technical complexity.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div className="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:border-slate-300 transition-all">
-              <div className="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center mb-4">
-                <Layers className="w-5 h-5" />
-              </div>
-              <h4 className="text-base font-bold text-slate-900 mb-2">Table Shift &amp; Merge</h4>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Guests moved from Table 2 to Table 8? Or two large parties joined together? Transfer or merge active KOTs with
-                one tap. Both the kitchen screen and the POS counter update instantly.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:border-slate-300 transition-all">
-              <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
-                <Clock className="w-5 h-5" />
-              </div>
-              <h4 className="text-base font-bold text-slate-900 mb-2">Multi-Course Pacing</h4>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Take the entire meal order upfront. Fire Batch 1 (Starters &amp; Beverages) right away, and release Batch 2 (Main
-                Course) with a single click when the starters are cleared.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:border-slate-300 transition-all">
-              <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4">
-                <Building2 className="w-5 h-5" />
-              </div>
-              <h4 className="text-base font-bold text-slate-900 mb-2">Split Billing &amp; Hotel Room Folio</h4>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Split bills equally among guests or item-by-item. In hotels, resorts, and guest houses, charge restaurant dining
-                straight to the guest room number for single-invoice checkout.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:border-slate-300 transition-all">
-              <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-4">
-                <Flame className="w-5 h-5" />
-              </div>
-              <h4 className="text-base font-bold text-slate-900 mb-2">Multi-Station Kitchen Routing</h4>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Beverages route to the bar screen, tandoor items to the clay oven station, and desserts to the pastry chef. No
-                more shouting across sections or missed food items.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:border-slate-300 transition-all">
-              <div className="w-10 h-10 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center mb-4">
-                <Users className="w-5 h-5" />
-              </div>
-              <h4 className="text-base font-bold text-slate-900 mb-2">EMS Staff &amp; Shift Management</h4>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Track waiter sales performance, shift tip allocations, and attendance seamlessly with integrated Employee
-                Management System (EMS) modules.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:border-slate-300 transition-all">
-              <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center mb-4">
-                <Lock className="w-5 h-5" />
-              </div>
-              <h4 className="text-base font-bold text-slate-900 mb-2">Zero-Trust LAN Pairing</h4>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Prevent rogue devices from accessing your restaurant network. Phones must be paired via a time-limited 6-digit
-                OTP and authenticated with SHA-256 HMAC tokens.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* ======================================================== */}
-        {/* 7. FREQUENTLY ASKED QUESTIONS                            */}
-        {/* ======================================================== */}
-        <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
-          <div className="text-center mb-10">
-            <span className="text-xs font-mono font-bold tracking-widest text-sky-700 uppercase">
-              HAVE QUESTIONS?
-            </span>
-            <h2 className="text-3xl font-extrabold text-slate-900 mt-2">Frequently Asked Questions</h2>
-            <p className="text-slate-600 text-sm mt-1">
-              Everything you need to know about setting up the 3-device restaurant network.
-            </p>
-          </div>
-
-          <div className="space-y-3">
-            {faqs.map((faq, index) => {
-              const isOpen = activeFaq === index;
-              return (
-                <div
-                  key={index}
-                  className="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-xs transition-all"
-                >
-                  <button
-                    onClick={() => toggleFaq(index)}
-                    className="w-full py-4 px-6 text-left flex items-center justify-between gap-4 font-semibold text-slate-900 hover:text-sky-700 transition-colors cursor-pointer select-none"
-                  >
-                    <span className="text-sm sm:text-base">{faq.q}</span>
-                    {isOpen ? (
-                      <ChevronUp className="w-5 h-5 text-sky-600 shrink-0" />
-                    ) : (
-                      <ChevronDown className="w-5 h-5 text-slate-400 shrink-0" />
-                    )}
-                  </button>
-                  {isOpen && (
-                    <div className="px-6 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-                      {faq.a}
+                    <div className="text-sm font-grotesk font-bold tk-text">
+                      {step.title.split('. ')[1]}
                     </div>
-                  )}
-                </div>
+                    <div className="text-xs tk-muted mt-0.5">{step.badge}</div>
+                  </button>
+                );
+              })}
+            </div>
+
+            {(() => {
+              const step = workflowSteps[activeWorkflowTab];
+              const Icon = step.icon;
+              return (
+                <Spatial3DCard accent="sky" className="p-6 sm:p-10 tk-surface">
+                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+                    <div className="lg:col-span-2 space-y-4">
+                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full tk-badge-sky text-xs font-mono font-semibold">
+                        <Icon className="w-3.5 h-3.5 tk-sky" />
+                        <span>{step.device}</span>
+                      </div>
+
+                      <h3 className="text-2xl sm:text-3xl font-grotesk font-black tk-text">{step.title}</h3>
+                      <p className="tk-text-2 text-sm sm:text-base leading-relaxed">{step.description}</p>
+
+                      <div className="pt-2 space-y-2.5">
+                        {step.specs.map((spec, i) => (
+                          <div key={i} className="flex items-center gap-3 text-xs sm:text-sm tk-text-2">
+                            <CheckCircle2 className="w-4 h-4 tk-green shrink-0" />
+                            <span>{spec}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="rounded-2xl tk-pill border border-[var(--border-subtle)] p-6 flex flex-col items-center justify-center text-center space-y-4">
+                      <div className="w-16 h-16 rounded-2xl tk-badge-sky flex items-center justify-center">
+                        <Icon className="w-8 h-8" />
+                      </div>
+                      <div>
+                        <div className="text-xs font-mono tk-muted uppercase tracking-widest font-bold">Target Latency</div>
+                        <div className="text-3xl font-grotesk font-black tk-green mt-1">&lt; 18ms</div>
+                        <div className="text-xs tk-muted mt-0.5">Zero cloud route required</div>
+                      </div>
+                      <div className="w-full pt-4 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs tk-text-2 font-mono">
+                        <span>Status</span>
+                        <span className="tk-green font-bold flex items-center gap-1.5">
+                          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
+                          <span>Active LAN Link</span>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </Spatial3DCard>
               );
-            })}
-          </div>
-        </section>
+            })()}
+          </section>
+        </RevealSection>
 
-        {/* ======================================================== */}
-        {/* 8. HIGH-IMPACT BOTTOM CTA BANNER (Polished Contrast)      */}
-        {/* ======================================================== */}
-        <section className="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-          <div className="relative rounded-3xl bg-gradient-to-r from-slate-900 via-slate-900 to-slate-950 border border-slate-800 p-8 sm:p-14 text-center overflow-hidden shadow-2xl text-white">
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.18),transparent_70%)] pointer-events-none" />
-
-            <div className="relative z-10 max-w-3xl mx-auto space-y-6">
-              <span className="text-xs font-mono font-bold tracking-widest text-sky-300 uppercase px-3 py-1 rounded-full bg-sky-950 border border-sky-800">
-                GET STARTED IN UNDER 5 MINUTES
+        {/* 5. ARCHITECTURAL COMPARISON */}
+        <RevealSection delayMs={160}>
+          <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div className="text-center max-w-3xl mx-auto mb-12">
+              <span className="text-xs font-mono font-bold tracking-widest tk-sky uppercase">
+                THE HARD TRUTH ABOUT RESTAURANT SOFTWARE
               </span>
-
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
-                Upgrade Your Restaurant to Instant 3-Device Sync Today
+              <h2 className="text-3xl font-grotesk font-black tk-text mt-2 uppercase">
+                Why Cloud-Only POS Systems Fail at 8:30 PM
               </h2>
-
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                Download the Windows POS counter and connect your first waiter phone and kitchen display right away. No credit card
-                required. Includes full 35-day trial with all restaurant &amp; hotel features enabled.
+              <p className="tk-text-2 text-sm sm:text-base mt-2">
+                When Friday night dinner rush hits, you cannot afford a 3-second lag on every dish or a shutdown when fiber broadband drops.
               </p>
+            </div>
 
-              {/* Action Buttons: Crystal-clear contrast & zero invisible text */}
-              <div className="flex flex-wrap items-center justify-center gap-4 pt-3">
-                <button
-                  onClick={() => onNavigate('/download')}
-                  className="flex items-center gap-2.5 px-8 py-4 bg-sky-500 hover:bg-sky-400 text-white font-extrabold text-sm rounded-xl shadow-lg shadow-sky-500/30 transition-all hover:scale-105 cursor-pointer"
-                >
-                  <Download className="w-4 h-4 text-white" />
-                  <span>Download Windows (.exe) Installer</span>
-                  <ArrowRight className="w-4 h-4 text-white" />
-                </button>
-
-                <button
-                  onClick={() => onNavigate('/pricing')}
-                  className="flex items-center gap-2 px-7 py-4 border border-slate-700 bg-slate-800/90 hover:bg-slate-800 text-white font-semibold text-sm rounded-xl transition-all cursor-pointer"
-                >
-                  <Receipt className="w-4 h-4 text-emerald-400" />
-                  <span>View Pricing &amp; License Plans</span>
-                </button>
-
-                <a
-                  href="/docs/Signatures_Bill_Restaurant_Hotel_OS_Guide.pdf"
-                  download
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-6 py-4 border border-sky-500/40 bg-sky-950/60 hover:bg-sky-900/80 text-sky-200 font-semibold text-sm rounded-xl transition-all cursor-pointer"
-                >
-                  <FileText className="w-4 h-4 text-sky-400" />
-                  <span>System Architecture Guide (PDF)</span>
-                </a>
+            <div className="overflow-hidden rounded-3xl border border-[var(--border-subtle)] tk-surface shadow-2xl">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs sm:text-sm border-collapse">
+                  <thead>
+                    <tr className="border-b border-[var(--border-subtle)] tk-pill text-xs font-grotesk font-bold tk-text uppercase tracking-wider">
+                      <th className="py-4 px-6">Operational Metric</th>
+                      <th className="py-4 px-6 tk-rose">Typical Cloud-Based POS</th>
+                      <th className="py-4 px-6 tk-green">STOMS SBV1 Restaurant OS</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[var(--border-subtle)]">
+                    {comparisonRows.map((row, index) => (
+                      <tr key={index} className="hover:bg-[var(--bg-pill)] transition-colors">
+                        <td className="py-4 px-6 font-semibold tk-text">{row.feature}</td>
+                        <td className="py-4 px-6 tk-muted">
+                          <div className="flex items-start gap-2">
+                            <X className="w-4 h-4 tk-rose shrink-0 mt-0.5" />
+                            <span>{row.cloud}</span>
+                          </div>
+                        </td>
+                        <td className="py-4 px-6 tk-green font-semibold">
+                          <div className="flex items-start gap-2">
+                            <Check className="w-4 h-4 tk-green shrink-0 mt-0.5" />
+                            <span>{row.signatures}</span>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
+            </div>
+          </section>
+        </RevealSection>
 
-              <div className="flex flex-wrap items-center justify-center gap-6 pt-4 text-xs text-slate-400 font-medium">
-                <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                  <span>35-Day Full-Featured Trial</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                  <span>No Monthly Subscription</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                  <span>Works 100% Offline</span>
+        {/* 6. ADVANCED HOSPITALITY FEATURES */}
+        <RevealSection delayMs={180}>
+          <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div className="text-center max-w-2xl mx-auto mb-12">
+              <span className="text-xs font-mono font-bold tracking-widest tk-amber uppercase">
+                BUILT FOR REAL HOSPITALITY ENVIRONMENTS
+              </span>
+              <h2 className="text-3xl font-grotesk font-black tk-text mt-2 uppercase">
+                Ready for the Chaos of a Busy Dining Floor
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[
+                { icon: Layers, color: 'tk-badge-sky', title: 'Table Shift & Merge', desc: 'Guests moved from Table 2 to Table 8? Transfer or merge active KOTs with one tap. Both KDS and POS update instantly.' },
+                { icon: Clock, color: 'tk-badge-green', title: 'Multi-Course Pacing', desc: 'Take the entire meal order upfront. Fire Starters right away, and release Main Course with a single click when cleared.' },
+                { icon: Building2, color: 'tk-badge-amber', title: 'Split Billing & Room Folio', desc: 'Split bills equally or item-by-item. In hotels & resorts, charge dining straight to guest room folios.' },
+                { icon: Flame, color: 'tk-badge-purple', title: 'Multi-Station Kitchen Routing', desc: 'Beverages route to bar, tandoor items to clay oven, and desserts to pastry chef with zero missed items.' },
+                { icon: Users, color: 'tk-badge-sky', title: 'EMS Staff & Shift Management', desc: 'Track waiter sales performance, shift tip allocations, and attendance with integrated EMS modules.' },
+                { icon: Lock, color: 'tk-badge-amber', title: 'Zero-Trust LAN Pairing', desc: 'Phones pair via time-limited 6-digit OTP and authenticate every ticket using SHA-256 HMAC tokens.' },
+              ].map((item, idx) => {
+                const Icon = item.icon;
+                return (
+                  <Spatial3DCard key={idx} accent="amber" className="p-6">
+                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center mb-4 ${item.color}`}>
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <h4 className="text-base font-grotesk font-bold tk-text mb-2">{item.title}</h4>
+                    <p className="text-[13px] tk-text-2 leading-relaxed">{item.desc}</p>
+                  </Spatial3DCard>
+                );
+              })}
+            </div>
+          </section>
+        </RevealSection>
+
+        {/* 7. FAQ */}
+        <RevealSection delayMs={200}>
+          <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+            <div className="text-center mb-10">
+              <span className="text-xs font-mono font-bold tracking-widest tk-sky uppercase">HAVE QUESTIONS?</span>
+              <h2 className="text-3xl font-grotesk font-black tk-text mt-2 uppercase">Frequently Asked Questions</h2>
+            </div>
+
+            <div className="space-y-3">
+              {faqs.map((faq, index) => {
+                const isOpen = activeFaq === index;
+                return (
+                  <div key={index} className="rounded-2xl border border-[var(--border-subtle)] tk-surface overflow-hidden transition-all">
+                    <button
+                      onClick={() => toggleFaq(index)}
+                      className="w-full py-4 px-6 text-left flex items-center justify-between gap-4 font-grotesk font-bold tk-text hover:tk-amber transition-colors cursor-pointer select-none"
+                    >
+                      <span className="text-sm sm:text-base">{faq.q}</span>
+                      {isOpen ? <ChevronUp className="w-5 h-5 tk-amber shrink-0" /> : <ChevronDown className="w-5 h-5 tk-muted shrink-0" />}
+                    </button>
+                    {isOpen && (
+                      <div className="px-6 pb-5 text-[13px] sm:text-sm tk-text-2 leading-relaxed border-t border-[var(--border-subtle)] pt-3 tk-pill">
+                        {faq.a}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        </RevealSection>
+
+        {/* 8. BOTTOM CTA */}
+        <RevealSection delayMs={220}>
+          <section className="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div className="relative rounded-3xl tk-surface border border-amber-500/40 p-8 sm:p-14 text-center overflow-hidden shadow-2xl backdrop-blur-xl">
+              <div className="relative z-10 max-w-3xl mx-auto space-y-6">
+                <span className="text-xs font-mono font-bold tracking-widest tk-badge-sky uppercase px-3 py-1 rounded-full inline-block">
+                  GET STARTED IN UNDER 5 MINUTES
+                </span>
+
+                <h2 className="text-2xl sm:text-4xl lg:text-5xl font-grotesk font-black tk-text tracking-tight uppercase">
+                  Upgrade Your Restaurant to Instant 3-Device Sync Today
+                </h2>
+
+                <p className="tk-text-2 text-sm sm:text-base leading-relaxed">
+                  Download the Windows POS counter and connect your first waiter phone and kitchen display right away. No credit card required.
+                </p>
+
+                <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+                  <Button size="lg" variant="gold" onClick={() => onNavigate('/download')}>
+                    <Download className="w-4 h-4" />
+                    <span>Download Windows (.exe)</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Button>
+
+                  <Button size="lg" variant="secondary" onClick={() => onNavigate('/pricing')}>
+                    <Receipt className="w-4 h-4 tk-green" />
+                    <span>View Pricing Plans</span>
+                  </Button>
+
+                  <a
+                    href="/docs/Signatures_Bill_Restaurant_Hotel_OS_Guide.pdf"
+                    download
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-6 py-3.5 tk-badge-sky hover:brightness-110 font-grotesk font-bold text-xs sm:text-sm rounded-full transition-all cursor-pointer"
+                  >
+                    <FileText className="w-4 h-4 tk-sky" />
+                    <span>Architecture Guide (PDF)</span>
+                  </a>
                 </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
+        </RevealSection>
       </div>
     </div>
   );

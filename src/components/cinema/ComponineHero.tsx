@@ -1,16 +1,31 @@
-import React, { useEffect, useRef } from 'react';
-import { ArrowRight, Zap, CheckCircle2, Monitor, Sparkles, Download } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  ArrowRight,
+  Zap,
+  CheckCircle2,
+  Monitor,
+  Download,
+  ShieldCheck,
+  Sparkles,
+  Play,
+  Database,
+} from 'lucide-react';
 import { RollingText } from '../ui/RollingText';
+import { Spatial3DCard } from '../ui/Spatial3DCard';
 import { ClientLogoMarquee } from './ClientLogoMarquee';
+import { FestivalManager, type FestivalSnapshot } from '../../festival/FestivalManager';
+import { FestivalGreetingChip } from '../../festival/FestivalGreetingChip';
+import { FestivalDevPanel } from '../../festival/FestivalDevPanel';
 
 interface ComponineHeroProps {
   onNavigate?: (path: string) => void;
   onLaunchDemo?: () => void;
   onExploreClick?: () => void;
+  heroTheme?: 'day' | 'night';
+  onSetHeroTheme?: (theme: 'day' | 'night') => void;
 }
 
-// Ultra-Realistic Skyshot Fireworks Canvas Particle Engine
-const FireworksCanvas: React.FC = () => {
+const AmbientSparksCanvas: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -30,257 +45,65 @@ const FireworksCanvas: React.FC = () => {
     };
     window.addEventListener('resize', handleResize);
 
-    interface Particle {
+    interface Spark {
       x: number;
       y: number;
       vx: number;
       vy: number;
-      alpha: number;
-      decay: number;
-      color: string;
       radius: number;
-      gravity: number;
-      flicker: number;
-      isWillow: boolean;
-      trail: { x: number; y: number; a: number }[];
-    }
-
-    interface Rocket {
-      x: number;
-      y: number;
-      startX: number;
-      startY: number;
-      targetX: number;
-      targetY: number;
-      progress: number;
+      alpha: number;
+      maxAlpha: number;
+      color: string;
       speed: number;
-      color: string;
-      palette: string[];
-      trail: { x: number; y: number }[];
     }
 
-    interface Flash {
-      x: number;
-      y: number;
-      radius: number;
-      maxRadius: number;
-      alpha: number;
-      color: string;
+    const sparks: Spark[] = [];
+    const colors = ['#F59E0B', '#38BDF8', '#10B981', '#FCD34D'];
+
+    for (let i = 0; i < 36; i++) {
+      sparks.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: -0.15 - Math.random() * 0.35,
+        radius: 1 + Math.random() * 1.4,
+        alpha: Math.random() * 0.5,
+        maxAlpha: 0.25 + Math.random() * 0.4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speed: 0.004 + Math.random() * 0.008,
+      });
     }
 
-    const particles: Particle[] = [];
-    const rockets: Rocket[] = [];
-    const flashes: Flash[] = [];
-
-    const PALETTES = [
-      ['#FFD700', '#FFA500', '#FFE4B5', '#FFF8DC', '#F59E0B'], // Pure Gold & Champagne
-      ['#FF8C00', '#FF4500', '#FFD700', '#FFFFFF', '#FCD34D'], // Festive Saffron & Gold
-      ['#00FFFF', '#20B2AA', '#E0FFFF', '#FFD700', '#67E8F9'], // Cyan Electric & Gold
-      ['#FF1493', '#DA70D6', '#FFD700', '#FFFFFF', '#F472B6'], // Royal Ruby & Champagne
-      ['#00FF7F', '#7FFFD4', '#FFD700', '#FFFFFF', '#34D399'], // Emerald & Gold Brocade
-      ['#C084FC', '#A855F7', '#FFD700', '#FFFFFF', '#E9D5FF'], // Imperial Violet
-    ];
-
-    const spawnSkyshot = (targetX?: number, targetY?: number) => {
-      // Skyshots burst in the upper open night sky (6% to 26% height)
-      const tx = targetX ?? (width * 0.10 + Math.random() * width * 0.80);
-      const ty = targetY ?? (height * 0.06 + Math.random() * height * 0.20);
-      
-      // Launch from behind the city skyline & horizon (46% to 54% height)
-      const sx = tx + (Math.random() - 0.5) * 80;
-      const sy = height * 0.50 + Math.random() * 35;
-
-      const palette = PALETTES[Math.floor(Math.random() * PALETTES.length)];
-      const color = palette[0];
-
-      rockets.push({
-        x: sx,
-        y: sy,
-        startX: sx,
-        startY: sy,
-        targetX: tx,
-        targetY: ty,
-        progress: 0,
-        speed: 0.045 + Math.random() * 0.015,
-        color,
-        palette,
-        trail: []
-      });
-    };
-
-    const explodeSkyshot = (x: number, y: number, palette: string[]) => {
-      // 1. Soft sky illumination flash at moment of burst
-      flashes.push({
-        x,
-        y,
-        radius: 15,
-        maxRadius: 130 + Math.random() * 50,
-        alpha: 0.45,
-        color: palette[0]
-      });
-
-      // 2. Burst particles: Authentic Slow-Blooming Pyrotechnic Stars
-      const isWillow = Math.random() > 0.35;
-      const count = isWillow ? 140 + Math.floor(Math.random() * 40) : 100 + Math.floor(Math.random() * 30);
-
-      for (let i = 0; i < count; i++) {
-        const angle = Math.random() * Math.PI * 2;
-        // Natural spherical shell ejection speed
-        const speed = isWillow ? (2.0 + Math.random() * 6.5) : (1.8 + Math.random() * 5.2);
-        particles.push({
-          x,
-          y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          alpha: 1,
-          // Slow burn: 2.5 to 3.5 seconds hang time!
-          decay: isWillow ? (0.005 + Math.random() * 0.004) : (0.007 + Math.random() * 0.005),
-          color: palette[Math.floor(Math.random() * palette.length)],
-          radius: isWillow ? (1.5 + Math.random() * 1.5) : (1.3 + Math.random() * 1.4),
-          // Gentle floating gravity
-          gravity: isWillow ? 0.022 : 0.016,
-          flicker: Math.random() * 10,
-          isWillow,
-          trail: []
-        });
-      }
-    };
-
-    // User click anywhere launches a custom skyshot
-    const handleCanvasClick = (e: MouseEvent) => {
-      const rect = canvas.getBoundingClientRect();
-      const clickX = e.clientX - rect.left;
-      const clickY = e.clientY - rect.top;
-      spawnSkyshot(clickX, Math.min(clickY, height * 0.32));
-    };
-    window.addEventListener('click', handleCanvasClick);
-
-    // Initial festive burst
-    setTimeout(() => spawnSkyshot(width * 0.28, height * 0.16), 200);
-
-    let lastLaunchTime = 0;
-    const cadence = 2400; // Realistic cadence: 1 grand skyshot every ~2.4s
-
-    const render = (time: number) => {
+    const render = () => {
       ctx.clearRect(0, 0, width, height);
 
-      // Auto-launch periodic skyshots
-      if (time - lastLaunchTime > cadence) {
-        spawnSkyshot();
-        lastLaunchTime = time;
-      }
+      for (const s of sparks) {
+        s.x += s.vx;
+        s.y += s.vy;
+        s.alpha += s.speed;
 
-      ctx.globalCompositeOperation = 'lighter';
-
-      // 1. Draw Sky Flashes
-      for (let i = flashes.length - 1; i >= 0; i--) {
-        const f = flashes[i];
-        f.radius += (f.maxRadius - f.radius) * 0.3;
-        f.alpha -= 0.06;
-
-        if (f.alpha <= 0) {
-          flashes.splice(i, 1);
-          continue;
+        if (s.alpha > s.maxAlpha || s.alpha < 0.05) {
+          s.speed = -s.speed;
+        }
+        if (s.y < 0) {
+          s.y = height + 10;
+          s.x = Math.random() * width;
         }
 
-        const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.radius);
-        grad.addColorStop(0, 'rgba(255, 255, 255, ' + f.alpha * 0.8 + ')');
-        grad.addColorStop(0.3, f.color + Math.floor(f.alpha * 180).toString(16).padStart(2, '0'));
-        grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-        ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // 2. Update & Draw Ascending Rockets
-      for (let i = rockets.length - 1; i >= 0; i--) {
-        const r = rockets[i];
-        r.progress += r.speed;
-
-        // Current position
-        const p = Math.min(1, r.progress);
-        const curX = r.startX + (r.targetX - r.startX) * p;
-        // Subtle natural arc
-        const curY = r.startY + (r.targetY - r.startY) * p;
-
-        r.x = curX;
-        r.y = curY;
-
-        r.trail.push({ x: curX, y: curY });
-        if (r.trail.length > 10) r.trail.shift();
-
-        // Draw golden spark head
-        ctx.beginPath();
-        ctx.arc(curX, curY, 2.5, 0, Math.PI * 2);
-        ctx.fillStyle = '#FFFFFF';
+        ctx.arc(s.x, s.y, s.radius * 2.4, 0, Math.PI * 2);
+        ctx.fillStyle = s.color;
+        ctx.globalAlpha = Math.max(0, Math.min(1, s.alpha * 0.22));
         ctx.fill();
 
-        // Draw rocket tail
-        for (let t = 0; t < r.trail.length; t++) {
-          const pt = r.trail[t];
-          const trAlpha = (t / r.trail.length) * 0.7;
-          ctx.beginPath();
-          ctx.arc(pt.x, pt.y, 1.8, 0, Math.PI * 2);
-          ctx.fillStyle = r.color;
-          ctx.globalAlpha = trAlpha;
-          ctx.fill();
-        }
-        ctx.globalAlpha = 1;
-
-        if (r.progress >= 1) {
-          explodeSkyshot(r.targetX, r.targetY, r.palette);
-          rockets.splice(i, 1);
-        }
-      }
-
-      // 3. Update & Draw Fireworks Sparks (Realistic Willow & Brocade Physics)
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.trail.push({ x: p.x, y: p.y, a: p.alpha });
-        const maxTrail = p.isWillow ? 16 : 8;
-        if (p.trail.length > maxTrail) p.trail.shift();
-
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += p.gravity;
-        // Natural air resistance
-        p.vx *= 0.968;
-        p.vy *= 0.968;
-        p.alpha -= p.decay;
-        p.flicker += 0.22;
-
-        if (p.alpha <= 0) {
-          particles.splice(i, 1);
-          continue;
-        }
-
-        // Strobe twinkle effect in the last half of particle life
-        const twinkle = p.alpha > 0.4 ? 1.0 : (0.6 + 0.4 * Math.sin(p.flicker));
-        const currentAlpha = Math.max(0, p.alpha * twinkle);
-
-        // Long cascading spark tail
-        for (let t = 0; t < p.trail.length; t++) {
-          const tr = p.trail[t];
-          const trA = (t / p.trail.length) * currentAlpha * 0.55;
-          ctx.beginPath();
-          ctx.arc(tr.x, tr.y, p.radius * 0.75, 0, Math.PI * 2);
-          ctx.fillStyle = p.color;
-          ctx.globalAlpha = trA;
-          ctx.fill();
-        }
-
-        // Particle head
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius * currentAlpha, 0, Math.PI * 2);
-        ctx.fillStyle = p.color;
-        ctx.globalAlpha = currentAlpha;
+        ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+        ctx.fillStyle = s.color;
+        ctx.globalAlpha = Math.max(0, Math.min(1, s.alpha));
         ctx.fill();
       }
 
       ctx.globalAlpha = 1;
-      ctx.globalCompositeOperation = 'source-over';
-
       animationId = requestAnimationFrame(render);
     };
 
@@ -289,14 +112,13 @@ const FireworksCanvas: React.FC = () => {
     return () => {
       cancelAnimationFrame(animationId);
       window.removeEventListener('resize', handleResize);
-      window.removeEventListener('click', handleCanvasClick);
     };
   }, []);
 
   return (
     <canvas
       ref={canvasRef}
-      className="absolute inset-0 w-full h-full pointer-events-none z-10"
+      className="absolute inset-0 w-full h-full pointer-events-none z-10 opacity-65"
       aria-hidden="true"
     />
   );
@@ -305,146 +127,300 @@ const FireworksCanvas: React.FC = () => {
 export const ComponineHero: React.FC<ComponineHeroProps> = ({
   onNavigate,
   onLaunchDemo,
-  onExploreClick: _onExploreClick,
+  onExploreClick,
+  heroTheme = 'day',
+  onSetHeroTheme,
 }) => {
+  const isDay = heroTheme === 'day';
+  const heroStageRef = useRef<HTMLDivElement | null>(null);
+  const initialThemeRef = useRef(heroTheme);
+  const festivalManager = useMemo(() => new FestivalManager({ leadDays: 5 }), []);
+  const [festivalSnapshot, setFestivalSnapshot] = useState<FestivalSnapshot>(() =>
+    festivalManager.getSnapshot()
+  );
+
+  useEffect(() => {
+    return festivalManager.subscribe(setFestivalSnapshot);
+  }, [festivalManager]);
+
+  useEffect(() => {
+    const stageEl = heroStageRef.current;
+    if (!stageEl) return;
+    festivalManager.mount(stageEl, {
+      theme: initialThemeRef.current,
+      soundEnabled: false,
+    });
+    return () => {
+      festivalManager.unmount();
+    };
+  }, [festivalManager]);
+
+  useEffect(() => {
+    festivalManager.setTheme(heroTheme);
+  }, [festivalManager, heroTheme]);
+
   return (
-    <section className="relative w-full min-h-screen flex flex-col justify-between overflow-hidden bg-[#070605] text-white select-none pt-24 sm:pt-28">
-      
-      {/* 0. Authentic Wide Surat Highway Light Trails & Night Sky Video Background */}
-      <div className="absolute inset-0 w-full h-full pointer-events-none z-0 overflow-hidden">
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          poster="/assets/diwali_sbv1.jpg"
-          className="w-full h-full object-cover object-top opacity-90 scale-100 transition-opacity duration-1000"
-        >
-          <source src="/assets/diwali_sbv1.mp4" type="video/mp4" />
-        </video>
-
-        {/* Cinematic Vignette Overlay: Preserves the entire upper sky, Indian Flag, and moon while highlighting light trails */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#070605]/40 via-transparent to-[#070605]/85 pointer-events-none" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,#070605_95%)] pointer-events-none" />
+    <section
+      className="theme-surface-root relative w-full min-h-screen flex flex-col justify-between overflow-hidden tk-text select-none"
+    >
+      {/* 0. Home Hero Section Background Images (Anchored to Top so Indian Flag is never cut, Brightened for Day & Night) */}
+      <div className="theme-preserve-dark absolute inset-0 w-full h-full pointer-events-none z-0 overflow-hidden">
+        {/* Day Image */}
+        <img
+          src="/assets/home_hero_surat_day.jpg"
+          alt="Surat Day Highway Skyline & Indian Flag"
+          className={`absolute inset-0 w-full h-full object-cover object-[65%_top] sm:object-top brightness-[1.14] contrast-[1.06] saturate-[1.08] transition-opacity duration-700 ease-out ${isDay ? 'opacity-100' : 'opacity-0'
+            }`}
+        />
+        {/* Night Image */}
+        <img
+          src="/assets/home_hero_surat_night.jpg"
+          alt="Surat Night Highway Skyline & Indian Flag"
+          className={`absolute inset-0 w-full h-full object-cover object-[65%_top] sm:object-top brightness-[1.22] contrast-[1.06] saturate-[1.12] transition-opacity duration-700 ease-out ${isDay ? 'opacity-0' : 'opacity-100'
+            }`}
+        />
+        {/* Balanced Directional Overlays: Strong dark scrim behind left copy for >= 8:1 contrast while keeping sky & Indian flag bright */}
+        <div
+          className="absolute inset-0 pointer-events-none transition-all duration-700 bg-gradient-to-r from-[#07080B]/92 via-[#07080B]/74 to-transparent lg:w-[68%]"
+        />
+        <div
+          className="absolute inset-0 pointer-events-none transition-all duration-700 bg-gradient-to-b from-transparent via-transparent to-[#07080B]/95"
+        />
       </div>
 
-      {/* 1. Real-Time Skyshot Fireworks Layer (Sky Shoots & Bursting Crackers Over Surat) */}
-      <FireworksCanvas />
+      {/* Clipped Hero Stage (strictly bounds all festival canvases above the bottom ticker & below navbar) */}
+      <div
+        ref={heroStageRef}
+        className="relative w-full flex-1 flex flex-col justify-center overflow-hidden pt-24 sm:pt-28 lg:pt-32"
+      >
+        {/* Subtle Ambient Sparks */}
+        <AmbientSparksCanvas />
 
-      {/* 2. Main Hero Content Stage (Open, Breathable, Ultra-Luxury Presentation) */}
-      <div className="relative z-20 w-full max-w-5xl mx-auto px-6 sm:px-10 lg:px-14 flex-1 flex flex-col justify-center items-center text-center py-6 sm:py-9 space-y-6">
-        
-        {/* Top Status Capsule Pill Badges (Happy Diwali Special Edition + 2-Counter Sync) */}
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#16130e]/90 border border-amber-500/50 shadow-[0_0_25px_rgba(245,158,11,0.35)] backdrop-blur-xl">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500" />
-            </span>
-            <span className="font-grotesk font-bold text-xs tracking-wider text-amber-300 uppercase flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-amber-400 animate-pulse" />
-              <span>Happy Diwali Special Edition</span>
-            </span>
-            <span className="text-amber-500/50">•</span>
-            <span className="font-mono text-[10px] text-amber-200 tracking-widest uppercase">
-              SBV1 ERP STOMS
-            </span>
+        {/* Main Balanced 3D Hero Stage */}
+        <div className="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-10 flex-1 flex items-center py-6 sm:py-10 lg:py-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center w-full">
+            {/* LEFT COLUMN: Crisp Aligned Copy & CTAs (always over dark directional scrim) */}
+            <div data-surface="dark" className="theme-preserve-dark lg:col-span-7 space-y-6 text-center lg:text-left flex flex-col items-center lg:items-start hero-headline-avoid">
+              {/* Status Pill Row */}
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#07080B]/88 border border-amber-500/40 shadow-[0_0_20px_rgba(245,158,11,0.18)] backdrop-blur-xl">
+                  <span className="relative flex h-2 w-2" aria-hidden="true">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500" />
+                  </span>
+                  <span className="font-mono font-bold text-[11px] sm:text-xs tracking-wider tk-amber uppercase flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5 tk-amber" />
+                    <span>STOMS SBV1 // v2.2.9</span>
+                  </span>
+                </div>
+
+                <button
+                  onClick={() => onNavigate && onNavigate('/multi-counter')}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#07080B]/88 hover:bg-sky-900/80 border border-sky-400/45 tk-sky text-[11px] sm:text-xs font-semibold transition-all cursor-pointer shadow-[0_0_15px_rgba(14,165,233,0.2)] hover:scale-105 active:scale-95"
+                >
+                  <Monitor className="w-3.5 h-3.5 tk-sky" />
+                  <span>2-Counter LAN Sync</span>
+                  <ArrowRight className="w-3 h-3 tk-sky" />
+                </button>
+              </div>
+
+              {/* Clean Typography Headline */}
+              <div className="space-y-4">
+                <h1 className="font-grotesk font-black text-3xl sm:text-5xl lg:text-[3.4rem] xl:text-[3.85rem] leading-[1.08] tracking-tight uppercase tk-text text-balance drop-shadow-[0_6px_28px_rgba(0,0,0,0.95)]">
+                  High-Speed Offline ERP. <br className="hidden sm:inline" />
+                  <span className="tk-gold-grad">
+                    0ms Speed. Zero Lag.
+                  </span>
+                </h1>
+
+                <p className="font-sans text-sm sm:text-base lg:text-[17px] tk-text-2 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
+                  Air-gapped desktop accounting, dual-counter LAN synchronization, 1-click CA GST returns (GSTR-1/2B/3B), and weaving mill automation. Built for Indian businesses who demand 100% data ownership.
+                </p>
+              </div>
+
+              {/* Action CTAs */}
+              <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-3 pt-1 w-full sm:w-auto">
+                <button
+                  onClick={() => {
+                    festivalManager.finale();
+                    if (onLaunchDemo) onLaunchDemo();
+                    else if (onNavigate) onNavigate('/demo');
+                  }}
+                  className="w-full sm:w-auto group relative inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full tk-btn-gold font-grotesk font-black text-xs sm:text-sm tracking-wider uppercase shadow-[0_0_30px_rgba(245,158,11,0.45)] hover:shadow-[0_0_50px_rgba(245,158,11,0.8)] hover:scale-[1.03] active:scale-95 transition-all duration-300 cursor-pointer overflow-hidden border border-amber-200"
+                >
+                  <div className="absolute inset-0 opacity-20 pointer-events-none bg-[radial-gradient(#000_1.5px,transparent_1.5px)] [background-size:6px_6px] animate-halftone" />
+                  <Zap className="w-4 h-4 fill-current animate-pulse" />
+                  <RollingText text="Launch Live Demo" charClassName="font-extrabold" />
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </button>
+
+                <button
+                  onClick={() => onNavigate && onNavigate('/download')}
+                  className="w-full sm:w-auto group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#0B0D13]/90 hover:bg-[#141824] border border-white/25 hover:border-amber-400/60 tk-text transition-all cursor-pointer backdrop-blur-xl shadow-md hover:scale-[1.02] active:scale-95 text-xs sm:text-sm font-grotesk font-bold"
+                >
+                  <Download className="w-4 h-4 tk-amber group-hover:translate-y-0.5 transition-transform" />
+                  <span>Download .exe</span>
+                </button>
+
+                <button
+                  onClick={() => {
+                    if (onExploreClick) onExploreClick();
+                    else {
+                      const el = document.getElementById('software-suite');
+                      if (el) el.scrollIntoView({ behavior: 'smooth' });
+                      else if (onNavigate) onNavigate('/product');
+                    }
+                  }}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-[#0B0D13]/88 hover:bg-[#141824] border border-white/20 hover:border-white/35 tk-text-2 hover:tk-text transition-all cursor-pointer text-xs sm:text-sm font-grotesk font-semibold"
+                >
+                  <span>5 Industry Apps ➜</span>
+                </button>
+              </div>
+
+              {/* Compact Aligned Architectural Metrics Strip */}
+              <div className="pt-2 w-full max-w-xl">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-left">
+                  {[
+                    { icon: CheckCircle2, color: 'tk-green', title: '0ms Query', sub: 'Local SQLite' },
+                    { icon: Monitor, color: 'tk-sky', title: '2 Counters', sub: '1 Shop LAN Sync' },
+                    { icon: Zap, color: 'tk-amber', title: '1-Click CA', sub: 'GSTR-1 / 2B / 3B' },
+                    { icon: ShieldCheck, color: 'tk-indigo', title: '35-Day Trial', sub: 'Zero Card Needed' },
+                  ].map((stat, i) => {
+                    const Icon = stat.icon;
+                    return (
+                      <div
+                        key={i}
+                        className="p-2.5 rounded-xl bg-[#07080B]/90 border border-white/18 backdrop-blur-xl flex items-center gap-2 shadow-lg"
+                      >
+                        <Icon className={`w-4 h-4 ${stat.color} shrink-0`} />
+                        <div className="min-w-0">
+                          <div className="text-xs font-grotesk font-bold tk-text truncate">{stat.title}</div>
+                          <div className="text-[11px] font-mono tk-muted truncate">{stat.sub}</div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* RIGHT COLUMN: Interactive 3D Floating Product Stage */}
+            <div className="lg:col-span-5 relative perspective-1000 w-full max-w-lg mx-auto lg:max-w-none hero-dashboard-avoid">
+              {/* Ambient 3D Floor Glow */}
+              <div
+                className={`absolute -inset-4 rounded-3xl blur-2xl opacity-75 pointer-events-none transition-all duration-500 ${isDay
+                  ? 'bg-gradient-to-tr from-white/50 via-sky-300/30 to-amber-300/25'
+                  : 'bg-gradient-to-tr from-amber-500/20 via-sky-500/15 to-emerald-500/15'
+                  }`}
+              />
+
+              <Spatial3DCard
+                accent="amber"
+                tiltIntensity={7}
+                data-no-fw="true"
+                data-surface={isDay ? 'light' : 'dark'}
+                className={`p-3 sm:p-4 transition-all duration-500 ${isDay
+                  ? '!bg-white/[0.97] !border-slate-200 !shadow-[0_25px_70px_rgba(15,23,42,0.28)]'
+                  : '!bg-[#0D1017]/[0.97] border-amber-500/30 shadow-[0_25px_70px_rgba(0,0,0,0.9)]'
+                  }`}
+              >
+                {/* Window Top Bar */}
+                <div className="flex items-center justify-between pb-3 mb-3 border-b border-[var(--border-subtle)] px-1 transition-colors duration-500">
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-2.5 h-2.5 rounded-full bg-rose-500/85" aria-hidden="true" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-amber-400/85" aria-hidden="true" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/85" aria-hidden="true" />
+                    <span className="ml-2 text-[11px] font-mono font-semibold uppercase tracking-wider tk-muted">
+                      SBV1_DESKTOP_KERNEL.EXE
+                    </span>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full tk-badge-green">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" aria-hidden="true" />
+                    <span>0ms LIVE</span>
+                  </span>
+                </div>
+
+                {/* 3D Software Frame Preview */}
+                <div
+                  onClick={() => {
+                    festivalManager.finale();
+                    if (onLaunchDemo) onLaunchDemo();
+                    else if (onNavigate) onNavigate('/demo');
+                  }}
+                  className="relative rounded-xl overflow-hidden border border-[var(--border-subtle)] cursor-pointer group transition-colors duration-500 tk-surface"
+                >
+                  <img
+                    src={isDay ? '/assets/desktop-dashboard-light.png' : '/assets/desktop-dashboard-dark.png'}
+                    alt="STOMS Signatures Light Bill ERP 3D Preview"
+                    className="w-full h-auto object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                  />
+
+                  {/* Hover Overlay Play Trigger */}
+                  <div
+                    className={`absolute inset-0 flex flex-col justify-between p-4 transition-colors duration-500 ${isDay
+                      ? 'bg-gradient-to-t from-white/[0.97] via-white/65 to-transparent'
+                      : 'bg-gradient-to-t from-[#090B10]/[0.96] via-[#090B10]/55 to-transparent'
+                      }`}
+                  >
+                    <div className="flex justify-end">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg backdrop-blur-md text-[11px] font-mono font-semibold tk-badge-amber shadow-sm">
+                        <Database className="w-3 h-3 tk-amber" />
+                        <span>SQLite WAL Encrypted</span>
+                      </span>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-3">
+                      <div>
+                        <div className="font-grotesk font-bold text-sm sm:text-base tk-text">
+                          Interactive Browser Sandbox
+                        </div>
+                        <div className="text-[11px] font-mono font-medium tk-text-2">
+                          Test Billing, GST &amp; Thermal Print Now
+                        </div>
+                      </div>
+                      <div className="w-10 h-10 rounded-full tk-btn-gold flex items-center justify-center shadow-[0_0_20px_rgba(245,158,11,0.6)] group-hover:scale-110 transition-transform shrink-0">
+                        <Play className="w-4 h-4 fill-current ml-0.5" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Bottom Telemetry Strip */}
+                <div className="grid grid-cols-3 gap-2 pt-3 mt-1 text-center font-mono text-[11px]">
+                  <div className="p-2 rounded-lg border border-[var(--border-subtle)] tk-pill">
+                    <div className="tk-muted">THERMAL PRINT</div>
+                    <div className="tk-text font-bold">80mm / A4 PDF</div>
+                  </div>
+                  <div className="p-2 rounded-lg border border-[var(--border-subtle)] tk-pill">
+                    <div className="tk-muted">ARCHITECTURE</div>
+                    <div className="tk-sky font-bold">.NET 8 Native</div>
+                  </div>
+                  <div className="p-2 rounded-lg border border-[var(--border-subtle)] tk-pill">
+                    <div className="tk-muted">OFFLINE VAULT</div>
+                    <div className="tk-green font-bold">100% Local DB</div>
+                  </div>
+                </div>
+              </Spatial3DCard>
+            </div>
           </div>
-
-          <button
-            onClick={() => onNavigate && onNavigate('/multi-counter')}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-950/80 hover:bg-sky-900/90 border border-sky-400/50 text-sky-300 text-xs font-bold transition-all cursor-pointer shadow-[0_0_20px_rgba(14,165,233,0.3)] hover:scale-105 active:scale-95"
-          >
-            <Monitor className="w-3.5 h-3.5 text-sky-400 animate-pulse" />
-            <span>New: 2-Counter Store LAN Sync</span>
-            <ArrowRight className="w-3.5 h-3.5 text-sky-400" />
-          </button>
         </div>
 
-        {/* Grand Centered Festive Headline */}
-        <div className="space-y-4 max-w-4xl mx-auto">
-          <h1 className="font-grotesk font-black text-4xl sm:text-6xl md:text-7xl lg:text-[5rem] leading-[1.02] tracking-tight uppercase text-white drop-shadow-[0_15px_40px_rgba(0,0,0,0.95)]">
-            Lighting Up India's <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-500 glow-gold">
-              Fastest Retail Counters
-            </span>
-          </h1>
+        {/* Dismissible Festival Greeting Chip (clipped strictly inside Hero stage) */}
+        <FestivalGreetingChip activeFestival={festivalSnapshot.active} theme={heroTheme} />
 
-          <p className="font-grotesk text-base sm:text-lg md:text-xl font-normal text-neutral-200 max-w-2xl mx-auto leading-relaxed drop-shadow-[0_3px_10px_rgba(0,0,0,0.9)]">
-            Air-gapped desktop ERP with autonomous dual-counter LAN synchronization. 
-            0ms SQLite speed, instant thermal billing, zero cloud lag, and zero monthly subscription fees.
-          </p>
-        </div>
-
-        {/* High-Converting Action CTAs */}
-        <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5 pt-2">
-          {/* Primary Action Button: Launch Live Simulator */}
-          <button
-            onClick={() => {
-              if (onLaunchDemo) onLaunchDemo();
-              else if (onNavigate) onNavigate('/demo');
-            }}
-            className="group relative inline-flex items-center gap-3 px-7 sm:px-9 py-4 sm:py-4.5 rounded-full bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 text-black font-grotesk font-black text-xs sm:text-sm tracking-wider uppercase shadow-[0_0_40px_rgba(245,158,11,0.6)] hover:shadow-[0_0_60px_rgba(245,158,11,0.9)] hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer overflow-hidden border border-amber-200"
-          >
-            <div className="absolute inset-0 opacity-20 pointer-events-none bg-[radial-gradient(#000_1.5px,transparent_1.5px)] [background-size:6px_6px] animate-halftone" />
-            <Zap className="w-4 h-4 text-black fill-black animate-pulse" />
-            <RollingText text="Launch Live Demo" charClassName="font-extrabold text-black" />
-            <ArrowRight className="w-4 h-4 text-black group-hover:translate-x-1.5 transition-transform" />
-          </button>
-
-          {/* Secondary Action Button: 2-Counter Tour */}
-          <button
-            onClick={() => onNavigate && onNavigate('/multi-counter')}
-            className="group inline-flex items-center gap-2.5 px-6 py-4 rounded-full bg-white/10 hover:bg-white/15 border border-white/20 hover:border-sky-400/60 text-white transition-all cursor-pointer backdrop-blur-xl shadow-[0_8px_25px_rgba(0,0,0,0.5)] hover:scale-105 active:scale-95"
-          >
-            <Monitor className="w-4 h-4 text-sky-400 group-hover:scale-110 transition-transform" />
-            <span className="font-grotesk font-bold text-xs sm:text-sm tracking-wide">
-              2-Counter LAN Sync
-            </span>
-          </button>
-
-          {/* Tertiary Action Button: Download Windows App */}
-          <button
-            onClick={() => onNavigate && onNavigate('/download')}
-            className="group inline-flex items-center gap-2 px-5 py-4 rounded-full bg-black/40 hover:bg-black/60 border border-white/10 hover:border-white/25 text-neutral-300 hover:text-white transition-all cursor-pointer backdrop-blur-xl hover:scale-105 active:scale-95 text-xs font-mono"
-          >
-            <Download className="w-3.5 h-3.5 text-neutral-400 group-hover:text-amber-400 transition-colors" />
-            <span>Download .exe (Win 10/11)</span>
-          </button>
-        </div>
-
-        {/* Slim Floating Architectural Metrics Dock */}
-        <div className="pt-2">
-          <div className="inline-flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 px-6 py-3 rounded-full bg-black/60 border border-white/10 backdrop-blur-2xl shadow-[0_15px_35px_rgba(0,0,0,0.7)] text-xs font-mono text-neutral-200">
-            <div className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-              <span><strong className="text-white font-semibold">0ms Query</strong> Local SQLite</span>
-            </div>
-            <span className="text-white/20 hidden sm:inline">•</span>
-            <div className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5 text-sky-400 shrink-0" />
-              <span><strong className="text-white font-semibold">2 Counters</strong> 1 Shop Sync</span>
-            </div>
-            <span className="text-white/20 hidden sm:inline">•</span>
-            <div className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-              <span><strong className="text-white font-semibold">Auto Series</strong> INV-A &amp; INV-B</span>
-            </div>
-            <span className="text-white/20 hidden md:inline">•</span>
-            <div className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
-              <span><strong className="text-white font-semibold">Panchang</strong> 2026–2040</span>
-            </div>
-          </div>
-        </div>
-
+        {/* Ctrl+Shift+F Festival Dev Panel (mounted only when Home Hero is active) */}
+        <FestivalDevPanel
+          snapshot={festivalSnapshot}
+          heroTheme={heroTheme}
+          onChangeTheme={(next) => onSetHeroTheme?.(next)}
+          onChangeOverrides={(fest, dateStr) => festivalManager.setOverrides(fest, dateStr)}
+        />
       </div>
 
-      {/* 3. Bottom Infinite Client & Technology Partner Marquee */}
-      <div className="relative z-20">
-        <ClientLogoMarquee />
+      {/* Bottom Infinite Partner Marquee */}
+      <div className="relative z-20 overflow-hidden w-full">
+        <ClientLogoMarquee heroTheme={heroTheme} />
       </div>
-
     </section>
   );
 };

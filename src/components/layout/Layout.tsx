@@ -1,48 +1,88 @@
 import React from 'react';
+import { ComponineNavbar } from './ComponineNavbar';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
+import { CinematicFooter } from '../cinema/CinematicFooter';
+import { PremiumSpaceBackdrop } from '../cinema/PremiumSpaceBackdrop';
 
 export interface LayoutProps {
   currentPath: string;
   onNavigate: (path: string) => void;
+  onLaunchDemo?: () => void;
+  heroTheme?: 'day' | 'night';
+  onToggleHeroTheme?: () => void;
   children: React.ReactNode;
 }
 
-export const Layout: React.FC<LayoutProps> = ({ currentPath, onNavigate, children }) => {
-  const isCinemaHome = currentPath === '/';
-  const is8PmPage = currentPath === '/8pm';
-  const isGymPage = currentPath === '/onyx-gym' || currentPath === '/gym' || currentPath === '/onyx';
+export const Layout: React.FC<LayoutProps> = ({
+  currentPath,
+  onNavigate,
+  onLaunchDemo,
+  heroTheme = 'night',
+  onToggleHeroTheme,
+  children,
+}) => {
+  const normalizedPath = currentPath.replace(/\/+$/, '') || '/';
+  const isCinemaHome = normalizedPath === '/';
+  const is8PmPage = normalizedPath === '/8pm';
+  const isGymPage = normalizedPath === '/onyx-gym' || normalizedPath === '/gym' || normalizedPath === '/onyx';
+  const isDemoOrPricing = normalizedPath === '/demo' || normalizedPath === '/pricing';
 
   if (isCinemaHome || is8PmPage || isGymPage) {
     return (
-      <div className="min-h-screen w-full bg-black text-white relative selection:bg-amber-500 selection:text-black">
-        <main className="w-full relative z-10">
+      <div className="theme-surface-root min-h-screen w-full relative overflow-x-hidden transition-colors duration-300 selection:bg-amber-500 selection:text-black">
+        <main className="w-full relative z-10 overflow-x-hidden">{children}</main>
+      </div>
+    );
+  }
+
+  // Adaptive Day / Night Spatial Layout for Live Demo (/demo) and Pricing (/pricing)
+  if (isDemoOrPricing) {
+    return (
+      <div className="theme-surface-root min-h-screen flex flex-col relative overflow-x-hidden font-sans transition-colors duration-300 selection:bg-amber-500 selection:text-black">
+        <PremiumSpaceBackdrop heroTheme={heroTheme} />
+
+        <Navbar
+          currentPath={currentPath}
+          onNavigate={onNavigate}
+          heroTheme={heroTheme}
+          onToggleHeroTheme={onToggleHeroTheme}
+        />
+
+        <main className="flex-1 relative z-10 pt-20 sm:pt-24 overflow-x-hidden">
           {children}
         </main>
+
+        <div className="relative z-10">
+          <Footer onNavigate={onNavigate} heroTheme={heroTheme} />
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 relative selection:bg-sky-500 selection:text-white">
-      {/* Subtle ambient lighting layers for secondary pages */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[1100px] h-[500px] bg-gradient-to-b from-sky-100/50 via-slate-100/30 to-transparent blur-3xl opacity-80" />
-        <div className="absolute top-1/3 -left-40 w-[600px] h-[600px] bg-sky-100/30 blur-[140px] opacity-40 rounded-full" />
-        <div className="absolute top-2/3 -right-40 w-[600px] h-[600px] bg-blue-100/30 blur-[140px] opacity-40 rounded-full" />
-        <div className="absolute inset-0 bg-subtle-grid bg-grid-sm opacity-40" />
-      </div>
+    <div className="theme-surface-root min-h-screen flex flex-col relative overflow-x-hidden font-sans transition-colors duration-300 selection:bg-amber-500 selection:text-black">
+      {/* Unified Dynamic 3D Spatial Backdrop across all pages */}
+      <PremiumSpaceBackdrop heroTheme={heroTheme} />
 
-      {/* Sticky Navigation */}
-      <Navbar currentPath={currentPath} onNavigate={onNavigate} />
+      {/* Unified Dynamic Floating Capsule Navbar */}
+      <ComponineNavbar
+        currentPath={currentPath}
+        onNavigate={onNavigate}
+        onLaunchDemo={onLaunchDemo}
+        heroTheme={heroTheme}
+        onToggleHeroTheme={onToggleHeroTheme}
+      />
 
-      {/* Main Content Area */}
-      <main className="flex-1 relative z-10 pt-20">
+      {/* Main Content Area with crisp top offset for fixed floating navbar */}
+      <main className="flex-1 relative z-10 pt-20 sm:pt-24 overflow-x-hidden">
         {children}
       </main>
 
-      {/* Footer */}
-      <Footer onNavigate={onNavigate} />
+      {/* Unified Cinematic Showroom Footer */}
+      <div className="relative z-10">
+        <CinematicFooter onNavigate={onNavigate} heroTheme={heroTheme} />
+      </div>
     </div>
   );
 };

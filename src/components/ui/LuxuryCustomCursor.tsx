@@ -62,6 +62,13 @@ export const LuxuryCustomCursor: React.FC = () => {
       const target = e.target as HTMLElement | null;
       if (!target) return;
 
+      // Allow natural native precision cursor inside desktop simulator
+      const inSimulator = target.closest('.simulator-scope');
+      if (inSimulator) {
+        setIsVisible(false);
+        return;
+      }
+
       const inputElement = target.closest('input, textarea, select, [contenteditable="true"]');
       setIsInput(!!inputElement);
 
@@ -117,7 +124,7 @@ export const LuxuryCustomCursor: React.FC = () => {
       }`}
       aria-hidden="true"
     >
-      {/* 1. Leading Center Black Dot (8px x 8px, top-left transformed to clientX - 4px) */}
+      {/* 1. Leading Center Dot (8px x 8px, top-left transformed to clientX - 4px) */}
       <div
         ref={dotRef}
         style={{
@@ -137,13 +144,22 @@ export const LuxuryCustomCursor: React.FC = () => {
               : isHovered
               ? 'bg-amber-400 border border-black shadow-[0_0_8px_rgba(245,158,11,0.9)] scale-75'
               : isClicked
-              ? 'bg-emerald-400 scale-90'
-              : 'bg-black border border-white/90 shadow-[0_0_4px_rgba(0,0,0,0.8)]'
+              ? 'bg-emerald-500 scale-90'
+              : 'scale-100'
           }`}
+          style={
+            !isInput && !isHovered && !isClicked
+              ? {
+                  backgroundColor: 'var(--text-primary)',
+                  border: '1px solid var(--bg-page)',
+                  boxShadow: '0 0 4px rgba(0, 0, 0, 0.45)',
+                }
+              : undefined
+          }
         />
       </div>
 
-      {/* 2. Trailing Follower Coral/Red Ring (38px x 38px, top-left transformed to ring.x - 19px) */}
+      {/* 2. Trailing Follower Ring (38px x 38px, token-based Night coral glow / Day dark amber #B45309 ring) */}
       <div
         ref={ringRef}
         style={{
@@ -157,19 +173,33 @@ export const LuxuryCustomCursor: React.FC = () => {
         }}
       >
         <div
-          className={`w-full h-full rounded-full border transition-all duration-300 ease-out flex items-center justify-center ${
+          className={`w-full h-full rounded-full transition-all duration-300 ease-out flex items-center justify-center ${
             isInput
-              ? 'border-slate-400/40 opacity-20 scale-50'
+              ? 'border border-slate-400/40 opacity-20 scale-50'
               : isClicked
-              ? 'border-[2px] border-emerald-400 bg-emerald-400/20 scale-75 shadow-[0_0_20px_rgba(52,211,153,0.7)]'
+              ? 'border-[2px] border-emerald-500 bg-emerald-500/20 scale-75 shadow-[0_0_20px_rgba(52,211,153,0.65)]'
               : isHovered
-              ? 'border-[2px] border-amber-400 bg-amber-500/15 backdrop-blur-[1px] scale-150 shadow-[0_0_25px_rgba(245,158,11,0.5)]'
-              : 'border-[1.5px] border-[#ff4742] bg-[#ff4742]/5 shadow-[0_0_14px_rgba(255,71,66,0.35)] scale-100'
+              ? 'border-[2px] border-amber-500 bg-amber-500/15 backdrop-blur-[1px] scale-150 shadow-[0_0_24px_rgba(180,83,9,0.38)]'
+              : 'scale-100'
           }`}
+          style={
+            !isInput && !isClicked && !isHovered
+              ? {
+                  borderWidth: '1.5px',
+                  borderStyle: 'solid',
+                  borderColor: 'var(--cursor-ring)',
+                  backgroundColor: 'var(--cursor-fill)',
+                  boxShadow: 'var(--cursor-glow)',
+                }
+              : undefined
+          }
         >
           {/* Micro pulse ring when hovered */}
           {isHovered && (
-            <div className="w-full h-full rounded-full border border-amber-300/50 animate-ping opacity-40" />
+            <div
+              className="w-full h-full rounded-full animate-ping opacity-40"
+              style={{ borderWidth: '1px', borderStyle: 'solid', borderColor: 'var(--cursor-ring)' }}
+            />
           )}
         </div>
       </div>

@@ -70,3 +70,13 @@
 * **GitHub Repository**: [Saumya25-hub/-Signatures-Bill-V1](https://github.com/Saumya25-hub/-Signatures-Bill-V1)
 * **Website Repository**: [Saumya25-hub/LIGHT-BILL-SOFFTWARES-SaaS-WEB](https://github.com/Saumya25-hub/LIGHT-BILL-SOFFTWARES-SaaS-WEB)
 * **WhatsApp Helpline**: +91 7862930700
+
+---
+
+## 🎨 Theming rules (Day & Night Mode Contrast)
+
+- **Always use surface-aware tokens:** Components and pages must use CSS variables and semantic classes from `src/index.css` (`.tk-text`, `.tk-text-2`, `.tk-muted`, `.tk-surface`, `.tk-glass`, `.tk-pill`, `.tk-amber`, `.tk-green`, `.tk-badge-*`, `.tk-btn-*`) instead of hard-coded `text-white`, `text-black`, `text-slate-*`, `text-gray-*`, or `#hex` classes.
+- **Scoped fixed dark surfaces:** Any element that intentionally keeps a dark surface in both Day and Night modes (such as hardware device frames, phone/KDS/PC bezels, terminal consoles, or image gradient scrims) MUST be wrapped with `data-surface="dark"` so all descendant text tokens resolve to high-contrast light colors.
+- **Automated checks:**
+  - `npm run check:colors` — verifies no hard-coded text or surface colors exist in UI components outside scoped `data-surface="dark"` containers, canvas effects, or SVG illustrations.
+  - `npm run audit:contrast` — runs Playwright across every route in both `day` and `night` themes at desktop (`1440px`) and mobile (`375px`), failing on any WCAG AA violation (`< 4.5:1` normal text, `< 3.0:1` large text / UI borders).
