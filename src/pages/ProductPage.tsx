@@ -35,6 +35,48 @@ import { MultiCompanySyncSection } from '../components/product/MultiCompanySyncS
 export const ProductPage: React.FC<PageProps> = ({ onNavigate, onLaunchDemo }) => {
   const verifiedDesktopModules = [
     {
+      title: '⚙️ P2SRS Gear (Party Product Sync Rate Smart)',
+      desc: 'Automatically remembers and applies the last billed rate per Party & Product (or separate rate per Buyer + Consignee Branch) on every new bill — without ever altering your master Product rate card.',
+      icon: <RefreshCw className="w-5 h-5 tk-amber" />,
+      tag: '⚡ NEW v7.2.0 Gear',
+    },
+    {
+      title: '🗂️ PCS Gear (Product Category System)',
+      desc: 'Built for businesses with 800+ product variants: guided multi-step Category Cards (e.g. MAIN → QUALITY → DESIGN) replace slow flat dropdowns and auto-link combined items directly inside Sales billing.',
+      icon: <Layers className="w-5 h-5 tk-indigo" />,
+      tag: '⚡ NEW v7.2.0 Gear',
+    },
+    {
+      title: '💳 P2PS Gear (Party Payment System)',
+      desc: 'Seamless settlement engine with OFF / Simple / Pro modes right inside billing. Supports instant Cash, UPI, and Saved Bank Account receipts with atomic Receipt Voucher & Party Ledger synchronization.',
+      icon: <ShieldCheck className="w-5 h-5 tk-green" />,
+      tag: '⚡ NEW v7.2.0 Gear',
+    },
+    {
+      title: '🧾 Buyer & Consignee Engine (Bill-To / Ship-To)',
+      desc: 'Switch cleanly between Single Party and Buyer + Consignee billing. Select Buyer (Bill To) and separate Branch/Consignee (Ship To) while keeping GST compliance, E-Way JSON, PDFs, and Ledgers strictly on the Buyer.',
+      icon: <Users className="w-5 h-5 tk-sky" />,
+      tag: '⚡ NEW v7.2.0',
+    },
+    {
+      title: '⚡ RCM & TDS Statutory Compliance + Ctrl+E Fast Voucher',
+      desc: 'Accountant-grade double-entry vouchers with built-in GST Reverse Charge (RCM), Income Tax TDS sections (194C / 194J), searchable Account Lookup Picker, English/Hindi Help Guide, and Ctrl+E keyboard-first flow.',
+      icon: <Keyboard className="w-5 h-5 tk-amber" />,
+      tag: '⚡ NEW v7.2.0',
+    },
+    {
+      title: '📑 4-Sheet GSTR-3B Live Reconciliation & IMI Engine',
+      desc: 'Export a 4-sheet live-linked GSTR-3B Excel workbook (3B, SUMMARY, FULL, PENDING) with automatic reconciliation — plus the precision IMI Engine for Yarn/Jari/Imitation billing with 3-decimal weights & bordered bills.',
+      icon: <BarChart3 className="w-5 h-5 tk-green" />,
+      tag: '⚡ NEW v7.2.0',
+    },
+    {
+      title: '🏪 Hardware Trader Preset & Party/Product Utilities Hub',
+      desc: '1-click Trader Business Profile setup with Hardware Trader presets, smart manual invoice number continuation (ignoring deleted demo bills), and a dedicated Settings → Party & Product Utilities workspace.',
+      icon: <Building2 className="w-5 h-5 tk-sky" />,
+      tag: '⚡ NEW v7.2.0',
+    },
+    {
       title: '📧 1-Click "Send to CA" (GSTR-1, 2B & 3B + Gmail/Outlook API)',
       desc: 'Send monthly GSTR-1, GSTR-2/2B reconciliation, and GSTR-3B returns directly to your Chartered Accountant in one click. Auto-generates both GST Portal JSON and formatted Excel (.xlsx), connects with Gmail or Outlook via 1-click browser sign-in, and falls back smoothly to Mail app.',
       icon: <Mail className="w-5 h-5 tk-green" />,
