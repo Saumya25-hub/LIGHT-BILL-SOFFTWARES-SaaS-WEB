@@ -13,6 +13,7 @@ import { createJanmashtamiEffect } from './effects/janmashtami';
 import { createGaneshEffect } from './effects/ganesh';
 import { createNavratriEffect } from './effects/navratri';
 import { createChristmasEffect } from './effects/christmas';
+import { createIndianFestivalEffect } from './effects/indianFestivals';
 
 export interface FestivalManagerConfig {
   leadDays?: number;
@@ -31,12 +32,19 @@ export interface FestivalSnapshot {
 }
 
 const EFFECT_FACTORIES: Record<FestivalId, () => FestivalEffect> = {
-  diwali: createDiwaliEffect,
+  newyear: () => createIndianFestivalEffect('newyear'),
   uttarayan: createUttarayanEffect,
+  republic: () => createIndianFestivalEffect('republic'),
+  mahashivratri: () => createIndianFestivalEffect('mahashivratri'),
   holi: createHoliEffect,
+  independence: () => createIndianFestivalEffect('independence'),
+  rakhi: () => createIndianFestivalEffect('rakhi'),
   janmashtami: createJanmashtamiEffect,
   ganesh: createGaneshEffect,
   navratri: createNavratriEffect,
+  dussehra: () => createIndianFestivalEffect('dussehra'),
+  diwali: createDiwaliEffect,
+  gurpurab: () => createIndianFestivalEffect('gurpurab'),
   christmas: createChristmasEffect,
 };
 

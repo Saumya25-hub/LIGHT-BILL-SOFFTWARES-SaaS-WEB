@@ -1,10 +1,17 @@
 export type FestivalId =
-  | 'diwali'
+  | 'newyear'
   | 'uttarayan'
+  | 'republic'
+  | 'mahashivratri'
   | 'holi'
+  | 'independence'
+  | 'rakhi'
   | 'janmashtami'
   | 'ganesh'
   | 'navratri'
+  | 'dussehra'
+  | 'diwali'
+  | 'gurpurab'
   | 'christmas';
 
 export type HeroTheme = 'night' | 'day';

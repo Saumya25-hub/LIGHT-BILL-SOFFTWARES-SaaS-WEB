@@ -302,7 +302,7 @@ export function createChristmasEffect(): FestivalEffect {
     ensureTreeBulbs();
 
     const isMobile = layer ? layer.isMobile : w < 640;
-    const height = isMobile ? 70 : Math.max(90, Math.min(170, Math.round(h * 0.132)));
+    const height = isMobile ? 86 : Math.max(150, Math.min(235, Math.round(h * 0.27)));
     const width = Math.round(height * 0.72);
     const avoids = getTreePlacementAvoidBoxes();
     const margin = isMobile ? Math.min(18, TREE_CONFIG.margin) : TREE_CONFIG.margin;
@@ -310,8 +310,12 @@ export function createChristmasEffect(): FestivalEffect {
 
     const dashEl = hostEl.querySelector('.hero-dashboard-avoid');
     const dashRect = dashEl ? dashEl.getBoundingClientRect() : null;
-    const dashLeft = dashRect ? dashRect.left - hostRect.left : w * 0.6;
-    const dashCenter = dashRect ? dashLeft + dashRect.width * 0.5 : w * 0.76;
+    const dashLeft = dashRect ? dashRect.left - hostRect.left : w * 0.56;
+    const dashRight = dashRect ? dashRect.right - hostRect.left : w * 0.84;
+    const dashBottom = dashRect ? dashRect.bottom - hostRect.top : h * 0.76;
+    const dashCenter = dashRect ? dashLeft + dashRect.width * 0.5 : w * 0.7;
+    const rightOpenMidX = Math.min(w - width * 0.5 - 16, Math.max(dashRight + width * 0.5 + 16, (dashRight + w) * 0.5));
+    const rightOpenBottomY = Math.min(h - 138, Math.max(height + 92, dashBottom));
 
     const fitsCleanly = (cx: number, bottomY: number, padMargin: number): boolean => {
       const box: AvoidBox = {
@@ -361,21 +365,17 @@ export function createChristmasEffect(): FestivalEffect {
     }
 
     const candidates: Array<{ spot: Exclude<TreePlacement, 'auto'>; x: number; y: number }> = [
-      // 1) Free space on bottom-right directly under dashboard preview card (avoiding Siggy chat dock/tip)
-      { spot: 'bottom-right', x: dashCenter, y: h + brOff.y },
-      { spot: 'bottom-right', x: dashCenter - width * 0.9, y: h + brOff.y },
-      { spot: 'bottom-right', x: dashLeft + width * 0.65, y: h + brOff.y },
+      // 1) Open right-side vertical sky beside dashboard card (above Siggy dock)
+      { spot: 'bottom-right', x: rightOpenMidX, y: rightOpenBottomY },
+      { spot: 'bottom-right', x: w - width * 0.5 - 22, y: rightOpenBottomY },
+      // 2) Fallback clear slots near dashboard bottom corners or left edge
       { spot: 'bottom-right', x: dashLeft - width * 0.65, y: h + brOff.y },
-      { spot: 'bottom-right', x: w - width * 0.5 + brOff.x, y: h + brOff.y },
-      // 2) Bottom-left under stat chips / beside greeting chip
+      { spot: 'bottom-right', x: dashCenter, y: h + brOff.y },
       { spot: 'bottom-left', x: width * 0.5 + blOff.x, y: h + blOff.y },
       { spot: 'bottom-left', x: 360, y: h + blOff.y },
       { spot: 'bottom-left', x: w * 0.48, y: h + blOff.y },
-      // 3) Top-left (and Top-right) clear sky below navbar
       { spot: 'top-left', x: width * 0.5 + tlOff.x, y: tlOff.y + height },
-      { spot: 'top-left', x: width * 0.5 + 12, y: 74 + height },
       { spot: 'top-right', x: w - width * 0.5 + trOff.x, y: trOff.y + height },
-      { spot: 'top-right', x: w - width * 0.5 - 12, y: 74 + height },
     ];
 
     const strictHit = pickFromCandidates(candidates, margin);
@@ -423,10 +423,11 @@ export function createChristmasEffect(): FestivalEffect {
   };
 
   const targetFlakeCount = (): number => {
-    if (!layer) return 90;
-    const baseMax = layer.isMobile ? 160 : 340;
-    const capRoom = Math.max(40, Math.floor(layer.particleCap * 0.45));
-    return Math.min(capRoom, Math.max(36, Math.round(baseMax * intensity * layer.qualityScale)));
+    const snowStrength = Math.max(0.72, intensity);
+    if (!layer) return 180;
+    const baseMax = layer.isMobile ? 220 : 440;
+    const capRoom = Math.max(80, Math.floor(layer.particleCap * 0.62));
+    return Math.min(capRoom, Math.max(70, Math.round(baseMax * snowStrength * layer.qualityScale)));
   };
 
   const makeFlake = (randomY: boolean): SnowFlake => {
@@ -902,27 +903,27 @@ export function createChristmasEffect(): FestivalEffect {
     const isMobile = layer?.isMobile ?? false;
     const patternIdx = Math.floor(clock / 20) % 5; // 5 patterns cycle every 20s
 
-    const garlandCount = isMobile ? 1 : 2;
+    const garlandCount = 1;
     for (let gIdx = 0; gIdx < garlandCount; gIdx++) {
-      const baseAnchorY = isMobile ? 66 : gIdx === 0 ? 74 : 80;
-      const spanDip = gIdx === 0 ? 18 : 26;
-      const anchors = isMobile ? 3 : 5;
-      const bulbTotal = Math.max(18, Math.round((isMobile ? 22 : gIdx === 0 ? 34 : 26) * Math.max(0.65, intensity)));
-      const swayX = (windGust + mouseWindImpulse * 0.15) * 0.06;
+      const baseAnchorY = isMobile ? 64 : 74;
+      const spanDip = 16;
+      const anchors = isMobile ? 4 : 6;
+      const bulbTotal = Math.max(24, Math.round((isMobile ? 24 : 42) * Math.max(0.78, intensity)));
+      const swayX = (windGust + mouseWindImpulse * 0.15) * 0.05;
 
       const evalWireY = (t: number) => {
         // Piecewise parabolic catenary between top hooks
         const seg = t * (anchors - 1);
         const localT = seg - Math.floor(seg);
         const sag = 4 * spanDip * localT * (1 - localT);
-        const windLift = Math.sin(clock * 1.4 + t * 8 + gIdx) * 1.8;
-        return Math.min(h * 0.15, baseAnchorY + sag + windLift);
+        const windLift = Math.sin(clock * 1.4 + t * 8 + gIdx) * 1.4;
+        return Math.min(h * 0.14, baseAnchorY + sag + windLift);
       };
 
-      // 1. Thin catenary wire
+      // 1. Subtle soft catenary wire (no harsh black lines across top corners)
       ctx.save();
-      ctx.strokeStyle = isDayMode ? 'rgba(30, 41, 59, 0.55)' : 'rgba(148, 163, 184, 0.42)';
-      ctx.lineWidth = isDayMode ? 1.3 : 1.1;
+      ctx.strokeStyle = isDayMode ? 'rgba(51, 65, 85, 0.28)' : 'rgba(148, 163, 184, 0.24)';
+      ctx.lineWidth = 1.0;
       ctx.beginPath();
       const steps = 64;
       for (let i = 0; i <= steps; i++) {
@@ -1148,6 +1149,21 @@ export function createChristmasEffect(): FestivalEffect {
   const drawSnowMoundsAndCap = (ctx: CanvasRenderingContext2D, w: number, h: number) => {
     const isDayMode = theme === 'day';
     const baseAlpha = (isDayMode ? 0.55 : 0.22) * intensity;
+
+    // 0. Cool wintry glacial atmosphere mist along top & edges (realistic cold feel)
+    ctx.save();
+    const topFrost = ctx.createLinearGradient(0, 0, 0, Math.min(240, h * 0.34));
+    topFrost.addColorStop(0, isDayMode ? `rgba(219, 234, 254, ${0.22 * intensity})` : `rgba(186, 230, 253, ${0.14 * intensity})`);
+    topFrost.addColorStop(1, 'rgba(224, 242, 254, 0)');
+    ctx.fillStyle = topFrost;
+    ctx.fillRect(0, 0, w, Math.min(240, h * 0.34));
+
+    const bottomMist = ctx.createLinearGradient(0, h - Math.min(180, h * 0.25), 0, h);
+    bottomMist.addColorStop(0, 'rgba(224, 242, 254, 0)');
+    bottomMist.addColorStop(1, isDayMode ? `rgba(226, 232, 240, ${0.24 * intensity})` : `rgba(148, 163, 184, ${0.14 * intensity})`);
+    ctx.fillStyle = bottomMist;
+    ctx.fillRect(0, h - Math.min(180, h * 0.25), w, Math.min(180, h * 0.25));
+    ctx.restore();
 
     // 1. Subtle soft snow drifts hugging the very bottom edge of hero stage
     ctx.save();
@@ -1628,10 +1644,11 @@ export function createChristmasEffect(): FestivalEffect {
     const dayShadowEdge = getRadialGlowSprite('rgba(100, 116, 139,', 24);
 
     // Snowflakes
+    const snowAlphaFloor = Math.max(0.72, intensity);
     for (let i = 0; i < flakes.length; i++) {
       const f = flakes[i];
       const avoidFade = inAnyAvoid(f.x, f.y, 4) ? 0.38 : 1;
-      const effAlpha = f.alpha * avoidFade * (0.45 + 0.55 * intensity);
+      const effAlpha = f.alpha * avoidFade * (0.55 + 0.45 * snowAlphaFloor);
 
       if (f.crystalline) {
         drawCrystalSnowflake(ctx, f.x, f.y, f.size, f.rot, effAlpha, isDayMode);

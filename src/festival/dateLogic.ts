@@ -8,12 +8,19 @@ import type {
 } from './types';
 
 export const FESTIVAL_MODES: Record<FestivalId, ReadonlyArray<HeroTheme>> = {
-  diwali: ['night'],
+  newyear: ['day', 'night'],
   uttarayan: ['day'],
+  republic: ['day', 'night'],
+  mahashivratri: ['day', 'night'],
   holi: ['day'],
+  independence: ['day', 'night'],
+  rakhi: ['day', 'night'],
   janmashtami: ['day', 'night'],
   ganesh: ['day', 'night'],
   navratri: ['night'],
+  dussehra: ['day', 'night'],
+  diwali: ['night'],
+  gurpurab: ['day', 'night'],
   christmas: ['day', 'night'],
 };
 
@@ -28,6 +35,41 @@ export const FESTIVAL_META: Record<
   FestivalId,
   { displayName: string; icon: string; peakGreeting: string }
 > = {
+  newyear: {
+    displayName: 'New Year',
+    icon: '🎆',
+    peakGreeting: 'Happy New Year from SBV1!',
+  },
+  republic: {
+    displayName: 'Republic Day',
+    icon: '🇮🇳',
+    peakGreeting: 'Happy Republic Day!',
+  },
+  mahashivratri: {
+    displayName: 'Maha Shivaratri',
+    icon: '🔱',
+    peakGreeting: 'Har Har Mahadev — Happy Maha Shivaratri!',
+  },
+  independence: {
+    displayName: 'Independence Day',
+    icon: '🇮🇳',
+    peakGreeting: 'Happy Independence Day!',
+  },
+  rakhi: {
+    displayName: 'Raksha Bandhan',
+    icon: '🧵',
+    peakGreeting: 'Happy Raksha Bandhan!',
+  },
+  dussehra: {
+    displayName: 'Dussehra',
+    icon: '🏹',
+    peakGreeting: 'Happy Vijayadashami / Dussehra!',
+  },
+  gurpurab: {
+    displayName: 'Guru Nanak Jayanti',
+    icon: '✨',
+    peakGreeting: 'Happy Gurpurab from SBV1!',
+  },
   diwali: {
     displayName: 'Diwali',
     icon: '🪔',
@@ -88,12 +130,19 @@ export function getNavratriColourOfDay(istIsoDate: string): NavratriDayColour {
 }
 
 export const VALID_FESTIVAL_IDS: FestivalId[] = [
-  'diwali',
+  'newyear',
   'uttarayan',
+  'republic',
+  'mahashivratri',
   'holi',
+  'independence',
+  'rakhi',
   'janmashtami',
   'ganesh',
   'navratri',
+  'dussehra',
+  'diwali',
+  'gurpurab',
   'christmas',
 ];
 
@@ -201,9 +250,22 @@ export function getActiveFestival(
     if (!ruleObj || ruleObj.rule !== 'fixed' || !ruleObj.peak?.length || !ruleObj.start || !ruleObj.end) {
       continue;
     }
-    const fStart = `${yearStr}-${ruleObj.start}`;
-    const fEnd = `${yearStr}-${ruleObj.end}`;
-    const fPeak = ruleObj.peak.map((mmdd) => `${yearStr}-${mmdd}`);
+    const ruleStart = ruleObj.start;
+    const ruleEnd = ruleObj.end;
+    let fStart = `${yearStr}-${ruleStart}`;
+    let fEnd = `${yearStr}-${ruleEnd}`;
+    let fPeak = ruleObj.peak.map((mmdd) => `${yearStr}-${mmdd}`);
+    // Handle year-boundary wrap (e.g. New Year 12-31 .. 01-02)
+    if (ruleStart > ruleEnd) {
+      const yr = Number(yearStr);
+      const todayMmDd = today.slice(5);
+      if (todayMmDd <= ruleEnd) {
+        fStart = `${yr - 1}-${ruleStart}`;
+      } else {
+        fEnd = `${yr + 1}-${ruleEnd}`;
+        fPeak = ruleObj.peak.map((mmdd) => (mmdd <= ruleEnd ? `${yr + 1}-${mmdd}` : `${yearStr}-${mmdd}`));
+      }
+    }
     const firstPeak = fPeak[0];
     const leadStart = subtractDaysISO(firstPeak, leadDays);
     const effectiveStart = fStart < leadStart ? fStart : leadStart;
