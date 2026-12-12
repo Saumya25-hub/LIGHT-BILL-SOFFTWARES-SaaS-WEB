@@ -29,11 +29,18 @@ import {
   Cpu,
   Mail,
   FileCode2,
+  Printer,
 } from 'lucide-react';
 import { MultiCompanySyncSection } from '../components/product/MultiCompanySyncSection';
 
 export const ProductPage: React.FC<PageProps> = ({ onNavigate, onLaunchDemo }) => {
   const verifiedDesktopModules = [
+    {
+      title: '🖨️ CPPS Gear (Cheque Printing & Party System)',
+      desc: 'Print Indian CTS-2010 cheques (20+ banks including SBI, HDFC, Kotak, ICICI, Axis & Custom) directly on laser/inkjet trays with vertical center-feed rotation, auto Lakh/Crore words, Party Ledger payee auto-fill, 0.5 mm calibration nudging, A4 Payment Vouchers, CSV history & 4-step placement guide.',
+      icon: <Printer className="w-5 h-5 tk-sky" />,
+      tag: '⚡ NEW v7.3.0 Gear',
+    },
     {
       title: '⚙️ P2SRS Gear (Party Product Sync Rate Smart)',
       desc: 'Automatically remembers and applies the last billed rate per Party & Product (or separate rate per Buyer + Consignee Branch) on every new bill — without ever altering your master Product rate card.',
