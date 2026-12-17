@@ -24,7 +24,7 @@ export const ComponineProjectShowcase: React.FC<ComponineProjectShowcaseProps> =
   onLaunchDemo,
   onNavigate,
 }) => {
-  const [activeTab, setActiveTab] = useState<'all' | '8pm' | 'sendtoca' | 'migration' | 'eway' | 'excelbulk' | 'billing' | 'aibill' | 'restaurant' | 'multicompany' | 'ems' | 'catalog' | 'panchang'>('all');
+  const [activeTab, setActiveTab] = useState<'all' | 'pharma' | '8pm' | 'sendtoca' | 'migration' | 'eway' | 'excelbulk' | 'billing' | 'aibill' | 'restaurant' | 'multicompany' | 'ems' | 'catalog' | 'panchang'>('all');
 
   const projects: ProjectItem[] = [
     {
@@ -116,6 +116,21 @@ export const ComponineProjectShowcase: React.FC<ComponineProjectShowcaseProps> =
         { label: 'Human Review', value: '100% Side-by-Side' },
       ],
       actionLabel: 'Launch In Simulator',
+    },
+    {
+      id: 'pharma',
+      category: 'MEDICAL PHARMACY & DISTRIBUTOR',
+      title: 'SBV1 Pharma ERP — Batch FEFO, DL 20B/21B & ATMS',
+      tagline: 'Per-batch PTS/PTR/MRP pricing, expiry blocking, Cold Storage (2–8°C) & staff audit',
+      description: 'Dedicated modes for Medical Retail (Trader) and Wholesale Pharma Distributor. Manages Salt, Company, Packing, Schedule H/H-1/Narcotics, atomic FEFO billing, Dump Expiry returns, 22-column Pharma Excel import, ATMS multi-staff login with EMS auto-attendance, and Option A Host-Client LAN.',
+      badge: 'v8.8.8 PHARMA',
+      image: '/assets/desktop-sales-invoice.png',
+      metrics: [
+        { label: 'Batch Engine', value: 'Strict FEFO' },
+        { label: 'Staff & Audit', value: 'ATMS + EMS Sync' },
+        { label: 'GST Core', value: '0% Impact Verified' },
+      ],
+      actionLabel: 'Open Pharma Overview',
     },
     {
       id: 'billing',
@@ -246,6 +261,7 @@ export const ComponineProjectShowcase: React.FC<ComponineProjectShowcaseProps> =
             <div className="inline-flex items-center gap-1.5 p-1.5 rounded-2xl sm:rounded-full tk-surface backdrop-blur-xl border border-amber-500/35 whitespace-nowrap shadow-lg">
               {[
                 { id: 'all', label: 'All Modules' },
+                { id: 'pharma', label: '💊 Pharma ERP' },
                 { id: 'sendtoca', label: '📧 Send to CA' },
                 { id: 'migration', label: '🔄 XML Migration' },
                 { id: 'eway', label: '🚚 E-Way Bill' },

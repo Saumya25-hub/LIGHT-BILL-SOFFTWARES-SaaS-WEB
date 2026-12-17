@@ -15,6 +15,7 @@ import { DeveloperRegistrationPage } from './pages/DeveloperRegistrationPage';
 import { MultiCounterPage } from './pages/MultiCounterPage';
 import { RestaurantHotelPage } from './pages/RestaurantHotelPage';
 import { InventoryProPage } from './pages/InventoryProPage';
+import { PharmaPage } from './pages/PharmaPage';
 import { CosmicWarpSplash } from './components/cinema/CosmicWarpSplash';
 import { LuxuryCustomCursor } from './components/ui/LuxuryCustomCursor';
 import { siteConfig } from './config/siteConfig';
@@ -129,6 +130,10 @@ export function App() {
       '/inventory-pro': 'Inventory Pro — Warehouse, Barcode & Multi-Godown ERP | STOMS',
       '/inventory': 'Inventory Pro — Warehouse, Barcode & Multi-Godown ERP | STOMS',
       '/warehouse': 'Inventory Pro — Warehouse, Barcode & Multi-Godown ERP | STOMS',
+      '/pharma': 'Pharma & Medical Store ERP (Batch FEFO, DL 20B/21B & ATMS) | SBV1 ERP STOMS',
+      '/medical': 'Pharma & Medical Store ERP (Batch FEFO, DL 20B/21B & ATMS) | SBV1 ERP STOMS',
+      '/pharmacy': 'Pharma & Medical Store ERP (Batch FEFO, DL 20B/21B & ATMS) | SBV1 ERP STOMS',
+      '/pharma-erp': 'Pharma & Medical Store ERP (Batch FEFO, DL 20B/21B & ATMS) | SBV1 ERP STOMS',
       '/developer-policy': 'Developer Policy & Engineering Standards — STOMS',
       '/policy': 'Company Engineering & Code Policy — STOMS',
       '/engineering-policy': 'Engineering Standards & IP Protection — STOMS',
@@ -223,6 +228,16 @@ export function App() {
             onNavigate={handleNavigate}
             onLaunchDemo={() => triggerWarpToDemo('/demo')}
             heroTheme={heroTheme}
+          />
+        );
+      case '/pharma':
+      case '/medical':
+      case '/pharmacy':
+      case '/pharma-erp':
+        return (
+          <PharmaPage
+            onNavigate={handleNavigate}
+            onLaunchDemo={() => triggerWarpToDemo('/demo')}
           />
         );
       case '/developer-policy':

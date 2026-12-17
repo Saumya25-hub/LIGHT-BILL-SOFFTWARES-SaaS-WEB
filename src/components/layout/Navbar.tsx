@@ -48,6 +48,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const navItems = [
     { label: 'Home', path: '/' },
     { label: 'Product', path: '/product' },
+    { label: 'Pharma & Medical', path: '/pharma' },
     { label: 'Restaurant & Hotel', path: '/restaurant' },
     { label: '2-Counter Sync', path: '/multi-counter' },
     { label: 'Pricing', path: '/pricing' },
@@ -141,18 +142,22 @@ export const Navbar: React.FC<NavbarProps> = ({
                       ? '🎱'
                       : currentPath === '/restaurant' || currentPath === '/hotel' || currentPath === '/restaurant-pos' || currentPath === '/hotel-restaurant'
                         ? '🍽️'
-                        : currentPath === '/onyx-gym' || currentPath === '/gym' || currentPath === '/onyx'
-                          ? '🏋️‍♂️'
-                          : '🧾'}
+                        : currentPath === '/pharma' || currentPath === '/medical' || currentPath === '/pharmacy' || currentPath === '/pharma-erp'
+                          ? '💊'
+                          : currentPath === '/onyx-gym' || currentPath === '/gym' || currentPath === '/onyx'
+                            ? '🏋️‍♂️'
+                            : '🧾'}
                   </span>
                   <span>
                     {currentPath === '/8pm'
                       ? '8PM Pool'
                       : currentPath === '/restaurant' || currentPath === '/hotel' || currentPath === '/restaurant-pos' || currentPath === '/hotel-restaurant'
                         ? 'Restaurant OS'
-                        : currentPath === '/onyx-gym' || currentPath === '/gym' || currentPath === '/onyx'
-                          ? 'ONYX Gym'
-                          : 'Full ERP'}
+                        : currentPath === '/pharma' || currentPath === '/medical' || currentPath === '/pharmacy' || currentPath === '/pharma-erp'
+                          ? 'Pharma ERP'
+                          : currentPath === '/onyx-gym' || currentPath === '/gym' || currentPath === '/onyx'
+                            ? 'ONYX Gym'
+                            : 'Full ERP'}
                   </span>
                 </span>
                 <ChevronDown className={`w-3.5 h-3.5 tk-muted transition-transform duration-200 shrink-0 ${softwareDropdownOpen ? 'rotate-180' : ''}`} />
@@ -303,6 +308,30 @@ export const Navbar: React.FC<NavbarProps> = ({
                           Go ➜
                         </span>
                       </div>
+                      {/* 6. Pharma & Medical ERP */}
+                      <div
+                        onClick={() => handleLinkClick('/pharma')}
+                        className={`flex items-center justify-between p-2.5 rounded-xl cursor-pointer transition-all ${currentPath === '/pharma' || currentPath === '/medical' || currentPath === '/pharmacy' || currentPath === '/pharma-erp'
+                          ? 'bg-[var(--accent-soft)] border border-[var(--accent-border)] shadow-xs'
+                          : 'hover:bg-[var(--bg-pill)] border border-transparent hover:border-[var(--accent-border)]'
+                          }`}
+                      >
+                        <div className="flex items-center gap-2.5">
+                          <div className="w-8 h-8 rounded-lg tk-badge-sky flex items-center justify-center text-base shrink-0">
+                            💊
+                          </div>
+                          <div>
+                            <div className="text-xs font-bold tk-sky flex items-center gap-1.5">
+                              <span>6. Pharma &amp; Medical</span>
+                              <span className="text-[11px] font-extrabold px-1.5 py-0.2 rounded tk-badge-sky">v8.8.8</span>
+                            </div>
+                            <div className="text-[11px] tk-muted font-medium">Batch FEFO, DL 20B/21B &amp; ATMS</div>
+                          </div>
+                        </div>
+                        <span className="text-[11px] font-bold tk-badge-sky px-2 py-0.5 rounded-md shrink-0">
+                          New ➜
+                        </span>
+                      </div>
                     </div>
                   </div>
                 </>
@@ -435,16 +464,24 @@ export const Navbar: React.FC<NavbarProps> = ({
 
               <button
                 onClick={() => handleLinkClick('/inventory-pro')}
-                className="col-span-2 flex items-center justify-between p-2 rounded-xl tk-badge-sky text-left cursor-pointer transition-colors"
+                className="flex items-center gap-2 p-2 rounded-xl tk-badge-sky text-left cursor-pointer transition-colors"
               >
-                <div className="flex items-center gap-2">
-                  <span className="text-base">📦</span>
-                  <div>
-                    <div className="text-xs font-bold tk-sky">5. Inventory Pro</div>
-                    <div className="text-[11px] tk-sky font-semibold">Warehouse &amp; Barcode Suite</div>
-                  </div>
+                <span className="text-base">📦</span>
+                <div>
+                  <div className="text-xs font-bold tk-sky">5. Inventory Pro</div>
+                  <div className="text-[11px] tk-sky font-semibold">Warehouse &amp; Barcode</div>
                 </div>
-                <span className="text-[11px] font-bold tk-sky">Go ➜</span>
+              </button>
+
+              <button
+                onClick={() => handleLinkClick('/pharma')}
+                className="flex items-center gap-2 p-2 rounded-xl tk-badge-sky text-left cursor-pointer transition-colors"
+              >
+                <span className="text-base">💊</span>
+                <div>
+                  <div className="text-xs font-bold tk-sky">6. Pharma ERP</div>
+                  <div className="text-[11px] tk-sky font-semibold">Batch FEFO &amp; ATMS</div>
+                </div>
               </button>
             </div>
           </div>

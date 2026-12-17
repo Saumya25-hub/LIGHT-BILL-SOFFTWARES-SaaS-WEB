@@ -93,6 +93,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 </button>
               </li>
               <li>
+                <button onClick={() => handleNav('/pharma')} className="tk-sky font-semibold transition-colors flex items-center gap-1">
+                  <span>Pharma &amp; Medical ERP</span>
+                  <span className="text-[11px] tk-badge-sky px-2 py-0.5 rounded-full">v8.8.8</span>
+                </button>
+              </li>
+              <li>
                 <button onClick={() => handleNav('/restaurant')} className="tk-sky font-semibold transition-colors flex items-center gap-1">
                   <span>Restaurant &amp; Hotel OS</span>
                   <span className="text-[11px] tk-badge-green px-2 py-0.5 rounded-full">3-Screen</span>

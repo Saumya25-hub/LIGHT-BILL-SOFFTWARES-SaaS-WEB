@@ -156,6 +156,15 @@ export const ComponineNavbar: React.FC<ComponineNavbarProps> = ({
       action: () => navigateAndScroll('/product'),
     },
     {
+      id: 'pharma',
+      title: 'Pharma & Medical ERP',
+      subtitle: 'Batch FEFO, DL 20B/21B & ATMS',
+      icon: '💊',
+      tag: 'v8.8.8',
+      tagColor: 'tk-badge-sky',
+      action: () => navigateAndScroll('/pharma'),
+    },
+    {
       id: '8pm',
       title: '8PM Pool Software',
       subtitle: 'Pool & Snooker Club OS',

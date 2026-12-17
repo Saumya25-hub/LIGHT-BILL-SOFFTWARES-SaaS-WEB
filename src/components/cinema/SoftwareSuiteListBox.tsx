@@ -11,7 +11,7 @@ export const SoftwareSuiteListBox: React.FC<SoftwareSuiteListBoxProps> = ({
   onNavigate,
   onLaunchDemo,
 }) => {
-  const [selectedSoftware, setSelectedSoftware] = useState<'erp' | '8pm' | 'restaurant' | 'gym' | 'multicounter'>('erp');
+  const [selectedSoftware, setSelectedSoftware] = useState<'erp' | 'pharma' | '8pm' | 'restaurant' | 'gym' | 'multicounter'>('erp');
 
   const products = [
     {
@@ -37,6 +37,30 @@ export const SoftwareSuiteListBox: React.FC<SoftwareSuiteListBoxProps> = ({
       previewImage: '/assets/desktop-sales-invoice.png',
       previewTitle: 'Signatures Light Bill ERP',
       previewSub: 'Explore Enterprise Billing & E-Way Dispatch ➜',
+    },
+    {
+      id: 'pharma' as const,
+      name: 'SBV1 Medical Pharmacy & Pharma Distributor ERP',
+      shortName: 'Pharma & Medical',
+      tagline: 'Batch FEFO, Per-Batch PTS/PTR/MRP, DL 20B/21B, ATMS Staff Login & Option A LAN',
+      icon: '💊',
+      status: 'v8.8.8 Pharma',
+      statusColor: 'tk-badge-sky',
+      description:
+        'Purpose-built for medical shops and wholesale pharma distributors inside SBV1. Manages Salt, Company, Packing (Tabs/Strip), Schedule H/H-1/Narcotics flags, per-batch PTS/PTR/MRP/Cost, strict FEFO expiry blocking, Main + Cold Storage (2–8°C) + Dump Expiry godowns, ATMS staff audit with EMS auto-attendance, and 7 built-in Pharma compliance reports.',
+      highlights: [
+        'Strict FEFO & Expired Batch Block',
+        'DL 20B / 21B / FSSAI + Batch Print',
+        'ATMS Staff Login + EMS Auto-Attendance',
+        'Cold Storage (2–8°C) & Dump Returns',
+      ],
+      primaryActionLabel: 'Explore Pharma ERP Page ➜',
+      primaryAction: () => onNavigate('/pharma'),
+      secondaryActionLabel: 'Start 35-Day Trial',
+      secondaryAction: () => onNavigate('/download'),
+      previewImage: '/assets/desktop-sales-invoice.png',
+      previewTitle: 'SBV1 Pharma Edition',
+      previewSub: 'Explore Batch FEFO, ATMS & Reports ➜',
     },
     {
       id: '8pm' as const,
@@ -163,8 +187,8 @@ export const SoftwareSuiteListBox: React.FC<SoftwareSuiteListBoxProps> = ({
           </p>
         </div>
 
-        {/* The 5 Software Tabs / List Box Header */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-3 mb-8">
+        {/* The 6 Software Tabs / List Box Header (STOMS Multi-Console) */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-3 mb-8">
           {products.map((item) => {
             const isSelected = selectedSoftware === item.id;
 
@@ -176,7 +200,7 @@ export const SoftwareSuiteListBox: React.FC<SoftwareSuiteListBoxProps> = ({
                   isSelected
                     ? item.id === '8pm'
                       ? 'tk-surface border-emerald-500/80 shadow-[0_0_25px_rgba(16,185,129,0.24)] scale-[1.02]'
-                      : item.id === 'restaurant'
+                      : item.id === 'restaurant' || item.id === 'pharma'
                       ? 'tk-surface border-sky-500/80 shadow-[0_0_25px_rgba(14,165,233,0.24)] scale-[1.02]'
                       : item.id === 'multicounter'
                       ? 'tk-surface border-indigo-500/80 shadow-[0_0_25px_rgba(99,102,241,0.24)] scale-[1.02]'
@@ -207,7 +231,7 @@ export const SoftwareSuiteListBox: React.FC<SoftwareSuiteListBoxProps> = ({
                     className={`w-2 h-2 rounded-full absolute top-3 right-3 animate-ping ${
                       item.id === '8pm' 
                         ? 'bg-emerald-500' 
-                        : item.id === 'restaurant'
+                        : item.id === 'restaurant' || item.id === 'pharma'
                         ? 'bg-sky-500'
                         : item.id === 'multicounter'
                         ? 'bg-indigo-500'
@@ -251,7 +275,7 @@ export const SoftwareSuiteListBox: React.FC<SoftwareSuiteListBoxProps> = ({
                     className={`w-4 h-4 shrink-0 ${
                       current.id === '8pm' 
                         ? 'tk-green' 
-                        : current.id === 'restaurant'
+                        : current.id === 'restaurant' || current.id === 'pharma'
                         ? 'tk-sky'
                         : current.id === 'multicounter'
                         ? 'tk-indigo'
@@ -270,7 +294,7 @@ export const SoftwareSuiteListBox: React.FC<SoftwareSuiteListBoxProps> = ({
                 className={`flex items-center gap-2 px-6 py-3 rounded-xl font-black text-xs uppercase tracking-wider shadow-lg hover:scale-105 active:scale-95 transition-all cursor-pointer ${
                   current.id === '8pm'
                     ? 'tk-btn-emerald shadow-[0_0_25px_rgba(16,185,129,0.4)]'
-                    : current.id === 'restaurant' || current.id === 'multicounter'
+                    : current.id === 'restaurant' || current.id === 'multicounter' || current.id === 'pharma'
                     ? 'tk-btn-primary shadow-[0_0_25px_rgba(14,165,233,0.4)]'
                     : 'tk-btn-gold shadow-[0_0_25px_rgba(245,158,11,0.4)]'
                 }`}
@@ -296,7 +320,7 @@ export const SoftwareSuiteListBox: React.FC<SoftwareSuiteListBoxProps> = ({
               accent={
                 current.id === '8pm'
                   ? 'emerald'
-                  : current.id === 'restaurant'
+                  : current.id === 'restaurant' || current.id === 'pharma'
                   ? 'sky'
                   : current.id === 'multicounter'
                   ? 'indigo'
