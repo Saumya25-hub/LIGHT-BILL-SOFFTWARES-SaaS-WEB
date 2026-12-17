@@ -36,6 +36,18 @@ import { MultiCompanySyncSection } from '../components/product/MultiCompanySyncS
 export const ProductPage: React.FC<PageProps> = ({ onNavigate, onLaunchDemo }) => {
   const verifiedDesktopModules = [
     {
+      title: '💊 SBV1 Pharma & Medical Distributor ERP (Trader + Wholesale)',
+      desc: 'Dedicated Medical Store & Distributor engine with Salt/Company/Packing master, Schedule H/H-1/C/Narcotics flags, per-batch PTS/PTR/MRP/Cost/Rack, strict FEFO & Expiry blocking, Main + Cold Storage (2–8°C) + Dump Expiry godowns, bucketed returns, DL 20B/21B/FSSAI print, 7 Pharma reports, and 22-column Excel batch import.',
+      icon: <ShieldCheck className="w-5 h-5 tk-sky" />,
+      tag: '⚡ NEW v8.8.8 Pharma',
+    },
+    {
+      title: '🔐 ATMS Gear (Multi-Staff Login, Immutable Audit & EMS Sync)',
+      desc: 'Two-step Firm + Staff session login (Owner, Admin, Accountant, Biller, Purchase, Viewer) with role permissions, max discount caps, trigger-protected SystemAuditLogs, Ctrl+Shift+U Quick Switch, Option A 3-PC LAN sync, and automatic EMS employee directory + daily attendance on login.',
+      icon: <Users className="w-5 h-5 tk-green" />,
+      tag: '⚡ NEW v8.8.8 ATMS',
+    },
+    {
       title: '🖨️ CPPS Gear (Cheque Printing & Party System)',
       desc: 'Print Indian CTS-2010 cheques (20+ banks including SBI, HDFC, Kotak, ICICI, Axis & Custom) directly on laser/inkjet trays with vertical center-feed rotation, auto Lakh/Crore words, Party Ledger payee auto-fill, 0.5 mm calibration nudging, A4 Payment Vouchers, CSV history & 4-step placement guide.',
       icon: <Printer className="w-5 h-5 tk-sky" />,
