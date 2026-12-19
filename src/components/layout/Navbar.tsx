@@ -54,6 +54,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     { label: 'Pricing', path: '/pricing' },
     { label: 'Demo', path: '/demo' },
     { label: 'Download', path: '/download' },
+    { label: 'Updates', path: '/updates' },
     { label: 'About', path: '/about' },
     { label: 'Support', path: '/support' },
   ];
@@ -510,7 +511,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <ShieldCheck className="w-4 h-4 tk-green" /> 35-Day Full Trial
               </span>
               <span className="flex items-center gap-1 tk-amber font-medium">
-                <Sparkles className="w-3.5 h-3.5" /> ₹1,999/yr Offer
+                <Sparkles className="w-3.5 h-3.5" /> ₹{siteConfig.pricing.annual.offerPrice.toLocaleString('en-IN')}/yr Offer
               </span>
             </div>
             <button

@@ -111,6 +111,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 </button>
               </li>
               <li>
+                <button onClick={() => handleNav('/updates')} className="tk-sky font-semibold transition-colors flex items-center gap-1">
+                  <span>Patch List &amp; Updates</span>
+                  <span className="text-[11px] tk-badge-green px-2 py-0.5 rounded-full">v7.4.0</span>
+                </button>
+              </li>
+              <li>
                 <button onClick={() => handleNav('/demo')} className="tk-muted hover:tk-text transition-colors">
                   Interactive Demo
                 </button>

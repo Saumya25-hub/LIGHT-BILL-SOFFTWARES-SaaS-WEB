@@ -16,6 +16,7 @@ import { MultiCounterPage } from './pages/MultiCounterPage';
 import { RestaurantHotelPage } from './pages/RestaurantHotelPage';
 import { InventoryProPage } from './pages/InventoryProPage';
 import { PharmaPage } from './pages/PharmaPage';
+import { UpdatesPage } from './pages/UpdatesPage';
 import { CosmicWarpSplash } from './components/cinema/CosmicWarpSplash';
 import { LuxuryCustomCursor } from './components/ui/LuxuryCustomCursor';
 import { siteConfig } from './config/siteConfig';
@@ -134,6 +135,9 @@ export function App() {
       '/medical': 'Pharma & Medical Store ERP (Batch FEFO, DL 20B/21B & ATMS) | SBV1 ERP STOMS',
       '/pharmacy': 'Pharma & Medical Store ERP (Batch FEFO, DL 20B/21B & ATMS) | SBV1 ERP STOMS',
       '/pharma-erp': 'Pharma & Medical Store ERP (Batch FEFO, DL 20B/21B & ATMS) | SBV1 ERP STOMS',
+      '/updates': 'Patch List & Updates (ENGINE, GEAR & CHAINS) — SBV1 ERP STOMS',
+      '/changelog': 'Patch List & Updates (ENGINE, GEAR & CHAINS) — SBV1 ERP STOMS',
+      '/patches': 'Patch List & Updates (ENGINE, GEAR & CHAINS) — SBV1 ERP STOMS',
       '/developer-policy': 'Developer Policy & Engineering Standards — STOMS',
       '/policy': 'Company Engineering & Code Policy — STOMS',
       '/engineering-policy': 'Engineering Standards & IP Protection — STOMS',
@@ -240,6 +244,10 @@ export function App() {
             onLaunchDemo={() => triggerWarpToDemo('/demo')}
           />
         );
+      case '/updates':
+      case '/changelog':
+      case '/patches':
+        return <UpdatesPage onNavigate={handleNavigate} heroTheme={heroTheme} />;
       case '/developer-policy':
       case '/policy':
       case '/engineering-policy':

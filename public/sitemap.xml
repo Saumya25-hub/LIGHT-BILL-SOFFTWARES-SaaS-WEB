@@ -25,6 +25,12 @@
     <priority>0.95</priority>
   </url>
   <url>
+    <loc>https://sbv1-sofftwares-saa-s-web.vercel.app/updates</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
     <loc>https://sbv1-sofftwares-saa-s-web.vercel.app/restaurant</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
@@ -32,9 +38,21 @@
   </url>
   <url>
     <loc>https://sbv1-sofftwares-saa-s-web.vercel.app/multi-counter</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://sbv1-sofftwares-saa-s-web.vercel.app/pharma</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://sbv1-sofftwares-saa-s-web.vercel.app/inventory-pro</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sbv1-sofftwares-saa-s-web.vercel.app/demo</loc>
