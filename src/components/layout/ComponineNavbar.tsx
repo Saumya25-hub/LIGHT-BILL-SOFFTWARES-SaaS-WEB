@@ -6,6 +6,7 @@ import {
   Zap,
   CreditCard,
   MessageSquare,
+  Sparkles,
   Menu,
   X,
   ChevronDown,
@@ -135,6 +136,13 @@ export const ComponineNavbar: React.FC<ComponineNavbarProps> = ({
       icon: CreditCard,
       isActive: currentPath === '/pricing',
       action: () => navigateAndScroll('/pricing'),
+    },
+    {
+      id: 'updates',
+      label: 'Updates',
+      icon: Sparkles,
+      isActive: currentPath === '/updates' || currentPath === '/changelog' || currentPath === '/patches',
+      action: () => navigateAndScroll('/updates'),
     },
     {
       id: 'support',

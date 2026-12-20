@@ -551,6 +551,12 @@ export const ProductPage: React.FC<PageProps> = ({ onNavigate, onLaunchDemo }) =
                 <span>Restaurant OS PDF</span>
               </a>
               <button
+                onClick={() => onNavigate('/updates')}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl tk-badge-amber text-xs font-grotesk font-extrabold uppercase tracking-wider cursor-pointer hover:opacity-90 transition"
+              >
+                <span>Patch List (ENGINE / GEAR)</span>
+              </button>
+              <button
                 onClick={() => onNavigate('/download')}
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl tk-pill border border-[var(--border-subtle)] text-xs font-grotesk font-semibold tk-text hover:opacity-90 transition cursor-pointer"
               >

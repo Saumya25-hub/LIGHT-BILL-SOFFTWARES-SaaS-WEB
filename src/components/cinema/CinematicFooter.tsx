@@ -99,6 +99,7 @@ export const CinematicFooter: React.FC<CinematicFooterProps> = ({
                   <li><button onClick={() => onNavigate('/pharma')} className="hover:tk-sky transition-colors tk-sky font-semibold flex items-center gap-1.5"><span>Pharma &amp; Medical ERP</span><span className="text-[11px] tk-badge-sky px-1.5 py-0.5 rounded-full">v8.8.8</span></button></li>
                   <li><button onClick={() => onNavigate('/multi-counter')} className="hover:tk-amber transition-colors tk-amber font-semibold flex items-center gap-1.5"><span>2-Counter LAN Sync</span><span className="text-[11px] tk-badge-amber px-1.5 py-0.5 rounded-full">New</span></button></li>
                   <li><button onClick={() => onNavigate('/pricing')} className="hover:tk-amber transition-colors">Commercial Plans</button></li>
+                  <li><button onClick={() => onNavigate('/updates')} className="hover:tk-amber transition-colors tk-amber font-semibold flex items-center gap-1.5"><span>Patch List &amp; Updates</span><span className="text-[10px] tk-badge-green px-1.5 py-0.5 rounded-full">v7.4.0</span></button></li>
                 </>
               )}
             </ul>

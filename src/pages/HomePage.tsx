@@ -10,6 +10,8 @@ import { ExperimentsPlayground } from '../components/cinema/ExperimentsPlaygroun
 import { CinematicFooter } from '../components/cinema/CinematicFooter';
 import { CuteRobotCopilot } from '../components/assistant/CuteRobotCopilot';
 import { RevealSection } from '../components/ui/RevealSection';
+import { Cpu, Wrench, Link2, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { PATCH_RELEASES } from '../data/patchNotes';
 
 export interface PageProps {
   onNavigate: (path: string) => void;
@@ -97,6 +99,85 @@ export const HomePage: React.FC<PageProps> = ({
         <div id="playground" className="relative z-10 border-t border-white/10">
           <ExperimentsPlayground />
         </div>
+      </RevealSection>
+
+      {/* 06.5 Bold ENGINE / GEAR / CHAINS Patch Notes Showcase */}
+      <RevealSection>
+        <section id="updates" className="relative z-10 border-t border-white/10 py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+          <div className="max-w-7xl mx-auto rounded-3xl tk-surface border border-[var(--border-strong)] p-7 sm:p-10 shadow-lg">
+            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+              <div className="space-y-2.5 max-w-2xl">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full tk-badge-amber text-xs font-extrabold uppercase tracking-wider">
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  <span>v7.4.0 Live Patch List • Engine • Gear • Chains</span>
+                </div>
+                <h2 className="font-display text-2xl sm:text-4xl font-extrabold tk-text tracking-tight">
+                  CORE ENGINES, NEW GEARS &amp; REAL FIXES
+                </h2>
+                <p className="text-sm tk-text-2 leading-relaxed">
+                  Every major engine upgrade, new module, and shopkeeper-reported bug fix shipped in SBV1 — completely transparent and updated continuously.
+                </p>
+              </div>
+              <button
+                onClick={() => {
+                  onNavigate('/updates');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="tk-btn-primary px-6 py-3 rounded-full text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer shrink-0 shadow-md"
+              >
+                <span>Open Full Patch List</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8">
+              {[
+                {
+                  kind: 'ENGINE',
+                  count: PATCH_RELEASES.flatMap((r) => r.items).filter((i) => i.kind === 'ENGINE').length,
+                  desc: 'Retail SNS Multi-PC, Restaurant Hardening, Pharma ERP & Universal ATMS',
+                  badge: 'tk-badge-amber',
+                  icon: Cpu,
+                },
+                {
+                  kind: 'GEAR',
+                  count: PATCH_RELEASES.flatMap((r) => r.items).filter((i) => i.kind === 'GEAR').length,
+                  desc: 'Thermal Designer Studio, Live Fleet Console, Photo Sync & Setup Pairing',
+                  badge: 'tk-badge-sky',
+                  icon: Wrench,
+                },
+                {
+                  kind: 'CHAINS',
+                  count: PATCH_RELEASES.flatMap((r) => r.items).filter((i) => i.kind === 'CHAINS').length,
+                  desc: '₹945 receipt fix, CurrentStock badge, phone lookup & single ATMS lock',
+                  badge: 'tk-badge-green',
+                  icon: Link2,
+                },
+              ].map((card) => {
+                const Icon = card.icon;
+                return (
+                  <button
+                    key={card.kind}
+                    onClick={() => {
+                      onNavigate('/updates');
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    className="text-left tk-pill border border-[var(--border-subtle)] hover:border-[var(--accent-amber)] rounded-2xl p-5 transition-all cursor-pointer"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold ${card.badge}`}>
+                        <Icon className="w-3.5 h-3.5" />
+                        {card.kind}
+                      </span>
+                      <span className="font-display text-2xl font-extrabold tk-text">{card.count}</span>
+                    </div>
+                    <p className="mt-3 text-xs tk-muted leading-relaxed">{card.desc}</p>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </section>
       </RevealSection>
 
       {/* 07. Unified Showroom Footer */}

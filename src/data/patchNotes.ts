@@ -46,8 +46,17 @@ export const PATCH_RELEASES: PatchRelease[] = [
     date: 'Dec 2026',
     status: 'LATEST',
     summary:
-      'Fixed high-priority real-user POS complaints (receipt total mismatch, stock badge mismatch, customer phone hijack), unified ATMS across Retail and Restaurant POS, added cross-PC product photo sync, and hardened Restaurant LAN/Wi-Fi reconnection.',
+      'Fixed high-priority real-user POS complaints (receipt total mismatch, stock badge mismatch, customer phone hijack), unified ATMS across Retail and Restaurant POS, added cross-PC product photo sync, launched the standalone Thermal Receipt Designer Studio, and hardened Restaurant LAN/Wi-Fi reconnection.',
     items: [
+      {
+        kind: 'GEAR',
+        title: 'Standalone 3-Column Thermal Receipt Designer Studio',
+        detail:
+          'Built a dedicated WinForms-style 2-inch & 3-inch Thermal Receipt Designer (separate from A4 PDF) with Toolbox section toggles/reorder, 5 presets (Classic, Rounded Card, Minimal Mono, GST 3-inch, Compact 2-inch), real outer borders (Solid/Double/Rounded/Dashed), divider styles, Total Box styles, fonts, true B&W thermal logo conversion, and 1:1 live canvas parity with real POS prints.',
+        area: 'Retail POS',
+        userFeedback: true,
+        refTag: 'THERMAL-STUDIO',
+      },
       {
         kind: 'CHAINS',
         title: 'Removed hardcoded ₹945.00 POS receipt preview',
