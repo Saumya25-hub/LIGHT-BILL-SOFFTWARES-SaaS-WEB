@@ -898,6 +898,23 @@ export function createChristmasEffect(): FestivalEffect {
     ctx.restore();
   };
 
+  const getGarlandPoint = (t: number, w: number, h: number): { x: number; y: number } => {
+    const isMobile = layer?.isMobile ?? false;
+    const baseAnchorY = isMobile ? 64 : 74;
+    const spanDip = 16;
+    const anchors = isMobile ? 4 : 6;
+    const swayX = (windGust + mouseWindImpulse * 0.15) * 0.05;
+    const clampedT = Math.max(0, Math.min(1, t));
+    const seg = clampedT * (anchors - 1);
+    const localT = seg - Math.floor(seg);
+    const sag = 4 * spanDip * localT * (1 - localT);
+    const windLift = Math.sin(clock * 1.4 + clampedT * 8) * 1.4;
+    return {
+      x: clampedT * w + swayX * Math.sin(clampedT * Math.PI * 2),
+      y: Math.min(h * 0.14, baseAnchorY + sag + windLift),
+    };
+  };
+
   const drawStringLights = (ctx: CanvasRenderingContext2D, w: number, h: number) => {
     const isDayMode = theme === 'day';
     const isMobile = layer?.isMobile ?? false;
@@ -905,41 +922,29 @@ export function createChristmasEffect(): FestivalEffect {
 
     const garlandCount = 1;
     for (let gIdx = 0; gIdx < garlandCount; gIdx++) {
-      const baseAnchorY = isMobile ? 64 : 74;
-      const spanDip = 16;
-      const anchors = isMobile ? 4 : 6;
       const bulbTotal = Math.max(24, Math.round((isMobile ? 24 : 42) * Math.max(0.78, intensity)));
-      const swayX = (windGust + mouseWindImpulse * 0.15) * 0.05;
 
-      const evalWireY = (t: number) => {
-        // Piecewise parabolic catenary between top hooks
-        const seg = t * (anchors - 1);
-        const localT = seg - Math.floor(seg);
-        const sag = 4 * spanDip * localT * (1 - localT);
-        const windLift = Math.sin(clock * 1.4 + t * 8 + gIdx) * 1.4;
-        return Math.min(h * 0.14, baseAnchorY + sag + windLift);
-      };
-
-      // 1. Subtle soft catenary wire (no harsh black lines across top corners)
+      // 1. Crisp smooth catenary wire (single source of truth shared with bulbs & ornaments)
       ctx.save();
-      ctx.strokeStyle = isDayMode ? 'rgba(51, 65, 85, 0.28)' : 'rgba(148, 163, 184, 0.24)';
-      ctx.lineWidth = 1.0;
+      ctx.strokeStyle = isDayMode ? 'rgba(51, 65, 85, 0.34)' : 'rgba(148, 163, 184, 0.32)';
+      ctx.lineWidth = 1.25;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
       ctx.beginPath();
-      const steps = 64;
+      const steps = 96;
       for (let i = 0; i <= steps; i++) {
-        const t = i / steps;
-        const px = t * w + swayX * Math.sin(t * Math.PI * 2);
-        const py = evalWireY(t);
-        if (i === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
+        const pt = getGarlandPoint(i / steps, w, h);
+        if (i === 0) ctx.moveTo(pt.x, pt.y);
+        else ctx.lineTo(pt.x, pt.y);
       }
       ctx.stroke();
 
-      // 2. Teardrop glass bulbs along wire
+      // 2. Teardrop glass bulbs along exact wire path
       for (let i = 0; i < bulbTotal; i++) {
         const t = (i + 0.5) / bulbTotal;
-        const bx = t * w + swayX * Math.sin(t * Math.PI * 2);
-        const by = evalWireY(t);
+        const pt = getGarlandPoint(t, w, h);
+        const bx = pt.x;
+        const by = pt.y;
         const pal = BULB_PALETTE[(i + gIdx * 2) % BULB_PALETTE.length];
 
         let lit = 0.85;
@@ -1012,7 +1017,7 @@ export function createChristmasEffect(): FestivalEffect {
     }
   };
 
-  const drawHangingOrnaments = (ctx: CanvasRenderingContext2D, w: number, dt: number) => {
+  const drawHangingOrnaments = (ctx: CanvasRenderingContext2D, w: number, h: number, dt: number) => {
     const isDayMode = theme === 'day';
     const windTorque = (windGust + mouseWindImpulse * 0.6) * 0.014;
 
@@ -1025,8 +1030,11 @@ export function createChristmasEffect(): FestivalEffect {
       o.angVel += angAcc * dt;
       o.angle = Math.max(-0.62, Math.min(0.62, o.angle + o.angVel * dt));
 
-      const ax = o.anchorXFrac * w;
-      const ay = o.anchorY;
+      // Lock ornament anchor directly onto the live garland wire curve (zero gap / zero misalignment)
+      const anchorPt = getGarlandPoint(o.anchorXFrac, w, h);
+      const ax = anchorPt.x;
+      const ay = anchorPt.y;
+      o.anchorY = ay;
       const bx = ax + Math.sin(o.angle) * o.ropeLen;
       const by = ay + Math.cos(o.angle) * o.ropeLen;
 
@@ -1044,8 +1052,14 @@ export function createChristmasEffect(): FestivalEffect {
       ctx.save();
       ctx.globalAlpha = Math.min(1, 0.55 + 0.45 * intensity);
 
-      // Thin gold hanging string
-      ctx.strokeStyle = isDayMode ? 'rgba(180, 83, 9, 0.75)' : 'rgba(251, 191, 36, 0.72)';
+      // Tiny gold clip bead seated directly on the garland wire
+      ctx.fillStyle = isDayMode ? '#B45309' : '#FBBF24';
+      ctx.beginPath();
+      ctx.arc(ax, ay, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Thin gold hanging string starting at exact wire contact point
+      ctx.strokeStyle = isDayMode ? 'rgba(180, 83, 9, 0.78)' : 'rgba(251, 191, 36, 0.78)';
       ctx.lineWidth = 1.1;
       ctx.beginPath();
       ctx.moveTo(ax, ay);
@@ -1053,7 +1067,8 @@ export function createChristmasEffect(): FestivalEffect {
       ctx.stroke();
 
       ctx.translate(bx, by);
-      ctx.rotate(-o.angle * 0.85);
+      // Match exact pendulum rope angle so the crown ring stays locked onto the string end
+      ctx.rotate(-o.angle);
 
       const pal = ORNAMENT_PALETTES[o.paletteIdx % ORNAMENT_PALETTES.length];
 
@@ -1829,8 +1844,9 @@ export function createChristmasEffect(): FestivalEffect {
         let bestDist = Infinity;
         for (let i = 0; i < ornaments.length; i++) {
           const o = ornaments[i];
-          const ox = o.anchorXFrac * layer.width + Math.sin(o.angle) * o.ropeLen;
-          const oy = o.anchorY + Math.cos(o.angle) * o.ropeLen;
+          const pt = getGarlandPoint(o.anchorXFrac, layer.width, layer.height);
+          const ox = pt.x + Math.sin(o.angle) * o.ropeLen;
+          const oy = pt.y + Math.cos(o.angle) * o.ropeLen;
           const d = Math.hypot(cx - ox, cy - oy);
           if (d < bestDist) {
             bestDist = d;
@@ -1839,8 +1855,8 @@ export function createChristmasEffect(): FestivalEffect {
         }
         if (bestIdx >= 0) {
           const o = ornaments[bestIdx];
-          const ox = o.anchorXFrac * layer.width;
-          o.angVel += (cx >= ox ? -1 : 1) * 1.9;
+          const pt = getGarlandPoint(o.anchorXFrac, layer.width, layer.height);
+          o.angVel += (cx >= pt.x ? -1 : 1) * 1.9;
         }
       };
       hostEl.addEventListener('pointerdown', onHostClick);
@@ -2017,7 +2033,7 @@ export function createChristmasEffect(): FestivalEffect {
         drawSnowMoundsAndCap(ctx, w, h);
         drawChristmasTree(ctx, w, h);
         drawStringLights(ctx, w, h);
-        drawHangingOrnaments(ctx, w, dt);
+        drawHangingOrnaments(ctx, w, h, dt);
         drawSnowAndSparkles(ctx);
       });
     },
