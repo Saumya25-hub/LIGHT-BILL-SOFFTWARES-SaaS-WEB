@@ -146,13 +146,44 @@ export function App() {
       '/apply': 'Developer Intake & Work Inquiry — STOMS',
     };
 
-    document.title = pageTitles[currentPath] || `SBV1 ERP STOMS — ${siteConfig.brand.productName}`;
+    const title = pageTitles[currentPath] || `SBV1 ERP STOMS — ${siteConfig.brand.productName}`;
+    document.title = title;
+
+    const pageDescriptions: Record<string, string> = {
+      '/': 'Official home of SBV1 ERP STOMS (Signatures Bill) — offline-first Windows GST Billing, Pharma, Retail Multi-Counter LAN Sync, Restaurant POS+KDS & Textile Mill ERP. ₹349/mo or ₹3,299/yr with 35-day free trial.',
+      '/product': 'Explore all SBV1 ERP STOMS engines, gears & modules: GST invoicing, 1-Click CA GSTR-1/2B/3B, Pharma FEFO, Retail SNS Sync, Universal ATMS Security, Thermal Receipt Studio & Textile Mill ERP.',
+      '/pricing': 'Simple, transparent pricing for SBV1 ERP STOMS: 35-day free trial, ₹349/mo or ₹3,299/yr (21% OFF regular ₹4,188), PRO Billing + GST API Bundle ₹3,999/yr.',
+      '/download': 'Download official SBV1 ERP STOMS Windows 10/11 installer (SIGNATURES-BILL-Setup.exe) and start your unrestricted 35-day free trial.',
+      '/updates': 'Latest SBV1 ERP STOMS patch list: new ENGINES, GEARS, CHAINS & real customer bug fixes including Thermal Receipt Studio, Universal ATMS Security, PDF report engine & Pharma Field Guide.',
+      '/pharma': 'SBV1 Pharma & Medical Store ERP: Batch-wise FEFO, hard expired-batch block, Schedule H/H1/C/C1/G/Anti-TB/Narcotics registers, dump godown & trilingual Field Guide.',
+      '/multi-counter': 'Run 2 to 5 retail billing PCs together on one local LAN/Wi-Fi router with zero internet dependency, 6-digit OTP pairing, offline SQLite outbox & live product photo sync.',
+      '/restaurant': 'SBV1 Restaurant & Hotel OS: Real-time 3-device sync between Windows POS Counter, Android Waiter App & Kitchen Display System (KDS) over local Wi-Fi.',
+      '/inventory-pro': 'Warehouse, barcode, multi-godown & batch-level stock control powered by offline SQLite WAL with instant search and valuation reports.',
+      '/demo': 'Test SBV1 ERP STOMS directly inside your browser — interactive billing, GST calculation & thermal receipt preview sandbox.',
+      '/about': 'Built by Udyam MSME-registered startup S TOM’S Enterprises & Signatures IT Groups in Surat, Gujarat. Bootstrapped, offline-first & trusted by real businesses.',
+      '/support': 'Same-day support hotline (+91 7862930700), setup guides & remote assistance for SBV1 ERP STOMS.',
+      '/privacy': 'Local-first privacy policy: your business SQLite database stays 100% on your PC with full Excel export anytime.',
+    };
+
+    const canonicalBase = 'https://www.stoms.in';
+    const cleanPath = currentPath === '/' ? '/' : currentPath;
+    const canonicalUrl = `${canonicalBase}${cleanPath}`;
+    const desc = pageDescriptions[currentPath] || pageDescriptions['/'];
+
+    const setMeta = (selector: string, content: string) => {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute('content', content);
+    };
 
     const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) {
-      const cleanPath = currentPath === '/' ? '/' : currentPath;
-      canonical.setAttribute('href', `https://sbv1-sofftwares-saa-s-web.vercel.app${cleanPath}`);
-    }
+    if (canonical) canonical.setAttribute('href', canonicalUrl);
+
+    setMeta('meta[name="description"]', desc);
+    setMeta('meta[property="og:title"]', title);
+    setMeta('meta[property="og:description"]', desc);
+    setMeta('meta[property="og:url"]', canonicalUrl);
+    setMeta('meta[name="twitter:title"]', title);
+    setMeta('meta[name="twitter:description"]', desc);
   }, [currentPath]);
 
   const renderCurrentPage = () => {

@@ -3,8 +3,8 @@ SBV1 (SIGNATURES LIGHT BILL ERP) — COMPLETE WORKFLOW & AI ADVISOR CATALOG
 ================================================================================
 Document Type : Official Plain-Text Product Catalog, Workflow Guide & AI Prompt
 Version       : Desktop Core v7.2.0-stable (Website Catalog Sync — Dec 2026)
-Official Site : https://sbv1-sofftwares-saa-s-web.vercel.app
-Product Page  : https://sbv1-sofftwares-saa-s-web.vercel.app/product
+Official Site : https://www.stoms.in
+Product Page  : https://www.stoms.in/product
 Contact       : +91 7862930700 (Call / WhatsApp) | signaturesltda@gmail.com
 Location      : Nanpura, Surat, Gujarat 395001, India
 Hours         : Monday – Saturday, 9:30 AM – 6:30 PM IST
@@ -397,8 +397,8 @@ System Requirements (Desktop):
   Mobile Relay sync, WhatsApp Web, or updates).
 
 Contact Us for Demo, Pilot Setup, or Questions:
-- Website  : https://sbv1-sofftwares-saa-s-web.vercel.app
-- Download : https://sbv1-sofftwares-saa-s-web.vercel.app/download
+- Website  : https://www.stoms.in
+- Download : https://www.stoms.in/download
 - Phone/WA : +91 7862930700
 - Email    : signaturesltda@gmail.com
 - Office   : Nanpura, Surat, Gujarat 395001, India

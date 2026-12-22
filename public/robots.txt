@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /BILL/
 
-Sitemap: https://sbv1-sofftwares-saa-s-web.vercel.app/sitemap.xml
+Sitemap: https://www.stoms.in/sitemap.xml
+Host: https://www.stoms.in

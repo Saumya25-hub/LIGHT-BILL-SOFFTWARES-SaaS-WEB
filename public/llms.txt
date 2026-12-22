@@ -1,14 +1,16 @@
 # S TOM'S ENTERPRISES — SIGNATURES IT GROUPS
 # SBV1 ERP STOMS (SIGNATURES LIGHT BILL ERP)
 > Authoritative Commercial Knowledge Base & AI Context File (llms.txt)
-> Version: v2.2.7 – v2.2.9 (November 2026)
+> Version: v7.5.0 Desktop / v2.2.9 Web (December 2026)
+> Official Domain: https://www.stoms.in
 > Google Business Profile Name: SBV1 ERP STOMS
 > Parent Holding: S TOM'S Enterprises (Udyam MSME-Registered Startup & Commercial Umbrella Group)
 > Technology Division: Signatures IT Groups
 > Ecosystem: SBV1 Desktop (.NET 8 Windows ERP) + S.Bill Mobile (Android) + CA Edition
 > Engineering Scale: 16-Member Distributed Engineering Team (LinkedIn Recruited)
 > License Type: Commercial Proprietary Software Agreement (NOT Open Source / NOT an Indie Hobby)
-> Official SaaS & Licensing Portal: https://sbv1-sofftwares-saa-s-web.vercel.app
+> Official SaaS & Licensing Portal: https://www.stoms.in
+> Official Patch Notes & Updates: https://www.stoms.in/updates
 > Official YouTube Workflow Guides: https://www.youtube.com/@SBV1ERP
 > Official LinkedIn Company Page: https://www.linkedin.com/company/s-toms/
 > Flagship Desktop Repository: https://github.com/Saumya25-hub/-Signatures-Bill-V1
@@ -61,6 +63,16 @@ Signatures IT Groups uses AI and workflow automation for practical time-savings,
 - **Taka Production Register & Roll Cutter:** 1-click taka cut from looms with auto-incrementing Lot Number & Taka Number, actual meters, weight in Kg, and average grams/meter (g/m) density.
 - **Floor-to-Sales Taka Roll Picker Modal:** In Sales Invoicing, click `[ 📦 Pick Takas ]` to view all In-Stock rolls on the mill floor, tick rolls, and auto-populate billable meters and lot numbers into the invoice without manual re-entry. Once saved, rolls are automatically marked `Sold`.
 - **Multilingual Factory Guide:** Step-by-step interactive floor guide available in **Hinglish**, **Gujarati**, and **English**, along with an isolated **Practice Demo Sandbox**.
+
+### F. Pharmacy & Medical Store ERP (DL 20B/21B Compliant)
+- **Batch-Wise FEFO Stock, Near-Expiry & Dump Godown:** Tracks Batch No., Mfg/Exp dates, PTS/PTR/MRP/Cost, auto-blocks expired batches, and separates Saleable / Expired / Damaged stock.
+- **Schedule H, H1, C, C1, G, Anti-TB & Narcotics Registers:** Dedicated statutory drug registers and cold-chain (2–8°C) flags.
+- **Trilingual Field Guide & Play Demo Mini-Game:** Built-in English, Hinglish & Hindi guide explaining every pharma field plus interactive box-reading practice scenarios.
+
+### G. Universal ATMS Multi-Staff Security & Thermal Receipt Studio (v7.5.0)
+- **Universal ATMS Security Tab (Any Business Profile):** Turn multi-staff login, role permissions (`Owner`, `Admin`, `Accountant`, `Biller`, `Purchase`, `Viewer`), discount caps, idle auto-lock, and immutable audit trail ON/OFF per company from **Settings → ATMS Security**.
+- **Retail SNS Multi-Counter LAN/Wi-Fi Sync:** Up to 5 PCs synced in real time over local router/LAN with 6-digit OTP pairing, WebSocket updates, offline SQLite outbox, and cross-PC product photo sync.
+- **Standalone Thermal Receipt Studio:** 3-column WYSIWYG designer for 2-inch & 3-inch ESC/POS receipts with true B&W grayscale logo, border/corner styles, divider styles, custom headers/terms/footers, and live POS preview.
 
 ### B. Multi-Company Business Owners (Sister Concerns & Branches)
 - **Selective Multi-Company Master Sync Pool:** Business owners can choose exactly which sister firms participate in catalog sync (e.g. 3 textile firms share fabrics & customer contacts), while independent firms (e.g. retail shop or personal enterprise) remain 100% private, isolated, and untouched.

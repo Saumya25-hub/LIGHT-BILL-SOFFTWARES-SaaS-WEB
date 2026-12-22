@@ -17,8 +17,31 @@
       "destination": "/sitemap.xml"
     },
     {
+      "source": "/llms.txt",
+      "destination": "/llms.txt"
+    },
+    {
+      "source": "/SBV1_COMPLETE_AI_CATALOG.txt",
+      "destination": "/SBV1_COMPLETE_AI_CATALOG.txt"
+    },
+    {
       "source": "/((?!.*\\.[^.]+).*)",
       "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    },
+    {
+      "source": "/(sitemap.xml|robots.txt|llms.txt)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=86400" }
+      ]
     }
   ]
 }
