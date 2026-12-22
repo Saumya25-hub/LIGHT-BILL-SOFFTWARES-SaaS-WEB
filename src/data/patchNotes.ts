@@ -4,7 +4,7 @@ export interface PatchItem {
   kind: PatchKind;
   title: string;
   detail: string;
-  area: 'Retail POS' | 'Restaurant' | 'Pharma' | 'ATMS / Security' | 'Networking' | 'Build / Core';
+  area: 'Retail POS' | 'Restaurant' | 'Pharma' | 'ATMS / Security' | 'Networking' | 'Accounts / Banking' | 'Build / Core';
   userFeedback?: boolean;
   refTag?: string;
 }
@@ -41,10 +41,89 @@ export const PATCH_KIND_META: Record<
 
 export const PATCH_RELEASES: PatchRelease[] = [
   {
+    version: 'v7.5.1',
+    codename: 'BSMS Bank Statement & BRS Reconciliation Engine',
+    date: 'Dec 2026',
+    status: 'LATEST',
+    summary:
+      'Introduced the complete 5-phase Bank Statement Management System (BSMS) with universal CSV/Excel/PDF import, running-balance verification, Green/Yellow/Red auto-matching, 1-click P2PS resolution, BRS PDF/Excel export, and period lock/reopen controls.',
+    items: [
+      {
+        kind: 'ENGINE',
+        title: 'BSMS Universal Bank Statement Importer (CSV, Excel & PDF)',
+        detail:
+          'Added full bank statement parsing across CSV/delimiter-detected files, Excel workbooks (with .xls guard & preview polish), and PDF bank statements with automatic running-balance verification.',
+        area: 'Accounts / Banking',
+        refTag: 'BSMS-P1/P5',
+      },
+      {
+        kind: 'GEAR',
+        title: 'Green / Yellow / Red Auto-Match & 1-Click Confirm Engine',
+        detail:
+          'Automatically classifies imported bank lines against book entries as Green (exact match), Yellow (review match), or Red (unmatched) with fast 1-click confirmation.',
+        area: 'Accounts / Banking',
+        refTag: 'BSMS-P2',
+      },
+      {
+        kind: 'GEAR',
+        title: 'Red Entry 1-Click Resolve, P2PS Sync & Party Alias Learning',
+        detail:
+          'Resolve unmatched bank lines directly into Receipts/Payments (P2PS synced), extract reusable party aliases from narration text, and manage entries with bulk actions and undo.',
+        area: 'Accounts / Banking',
+        refTag: 'BSMS-P3',
+      },
+      {
+        kind: 'GEAR',
+        title: 'BRS Report, PDF/Excel Export, Lock/Reopen & Ledger Ticks',
+        detail:
+          'Generates full Bank Reconciliation Statements (BRS) with PDF & Excel export, reconciliation period lock/reopen workflows, and verified ledger reconciliation ticks.',
+        area: 'Accounts / Banking',
+        refTag: 'BSMS-P4',
+      },
+    ],
+  },
+  {
+    version: 'v7.5.0',
+    codename: 'Universal ATMS, Clean PDF Reports & Pharma Field Guide',
+    date: 'Dec 2026',
+    status: 'STABLE',
+    summary:
+      'Added a universal ATMS Security tab in Settings for every business profile, rebuilt the generic PDF report renderer to eliminate all column overlaps, fixed GST KPI summary card mapping, added batch stock rate fallback, and launched the trilingual Pharma Field Guide & Play Demo.',
+    items: [
+      {
+        kind: 'GEAR',
+        title: 'Universal ATMS Security Tab in Settings (Any Business Profile)',
+        detail:
+          'Added Settings → ATMS Security right beside Party & Product Utilities so Trader, Retail, Pharma, Restaurant, Textile, or Service firms can toggle multi-staff login ON/OFF per company, pick idle auto-lock presets, view live staff/audit counts, and open the full ATMS Portal without losing history.',
+        area: 'ATMS / Security',
+        userFeedback: true,
+        refTag: 'ATMS-SETTINGS',
+      },
+      {
+        kind: 'CHAINS',
+        title: 'Eliminated PDF Report Overlaps & Fixed GST Summary Card Mapping',
+        detail:
+          'Rebuilt ReportExporter with proportional column widths, word/token wrapping, dynamic row heights, and clean cell borders for Stock Valuation, Purchase, Outstanding & Payment PDFs. Fixed swapped summary KPI mappings where Pending Balance was printed as Total GST, added batch weighted-average cost fallback when product master PurchaseRate is 0, and widened all 7 Pharma register grids.',
+        area: 'Build / Core',
+        userFeedback: true,
+        refTag: 'REPORTS-PDF',
+      },
+      {
+        kind: 'GEAR',
+        title: 'Pharma Trilingual Field Guide (EN / Hinglish / Hindi) & Play Demo',
+        detail:
+          'Added an interactive ? Guide & Demo window inside Pharma Add/Edit Product explaining Schedule H/H1/C/C1/G, Anti-TB, Narcotics, Cold 2-8°C, Item Type, Batch Tracked, Batch No./Mfg/Exp & PTS/PTR/MRP with box-reading tips and 6 practice quiz scenarios.',
+        area: 'Pharma',
+        userFeedback: true,
+        refTag: 'PHARMA-GUIDE',
+      },
+    ],
+  },
+  {
     version: 'v7.4.0',
     codename: 'POS Precision, ATMS Unity & Restaurant Resilience',
     date: 'Dec 2026',
-    status: 'LATEST',
+    status: 'STABLE',
     summary:
       'Fixed high-priority real-user POS complaints (receipt total mismatch, stock badge mismatch, customer phone hijack), unified ATMS across Retail and Restaurant POS, added cross-PC product photo sync, launched the standalone Thermal Receipt Designer Studio, and hardened Restaurant LAN/Wi-Fi reconnection.',
     items: [
